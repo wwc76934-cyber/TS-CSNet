@@ -9,6 +9,9 @@ venv/
 # Large local data caches & raw downloaded snapshots (regenerable via scripts/01 & scripts/05)
 data/
 figures/ppt_previews/
+outputs/paper_trading/**/.backup_last/
+outputs/paper_trading/**/txn_state.json
+*.tmp
 
 # OS / IDE clutter
 .DS_Store

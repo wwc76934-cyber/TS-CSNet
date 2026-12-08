@@ -1,0 +1,66 @@
+{
+  "strategy_name": "中证500量价与基本面融合增强策略",
+  "strategy_version": "V1.0",
+  "model_version": "TS-CSNet_2025end_3seed",
+  "initialized_at": "2026-12-08 21:17:04",
+  "frozen_plan": {
+    "frozen_at": "2026-12-08 21:16:55",
+    "strategy_name": "中证500量价与基本面融合增强策略",
+    "strategy_version": "V1.0",
+    "model_version": "TS-CSNet_2025end_3seed",
+    "signal_date": "2026-11-24",
+    "scheduled_initial_exec_date": "2026-11-25",
+    "initial_capital_rmb": 10000000.0,
+    "held_count": 422,
+    "unallocated_count": 78,
+    "total_universe_count": 500,
+    "invested_market_value_rmb": 9940037.0,
+    "est_buy_fee_rmb": 9940.037,
+    "est_cash_reserve_rmb": 50022.963,
+    "csi500_close_20261124": 6112.4347,
+    "reproduced_max_score_diff": 0.0,
+    "reproduced_max_price_diff": 0.0,
+    "reproduced_exact_shares_match": true,
+    "config_snapshot": {
+      "seq_len": 20,
+      "seq_features": [
+        "ret_1d",
+        "gap_oc",
+        "log_hl",
+        "close_pos",
+        "log_turn",
+        "amt_ratio"
+      ],
+      "static_features": [
+        "ep_ttm",
+        "bp_mrq",
+        "roe_ttm",
+        "roe_chg_60d",
+        "log_float_mv",
+        "mom_60d",
+        "vol_60d",
+        "turn_cv_20d"
+      ],
+      "hidden_dim": 32,
+      "num_heads": 2,
+      "dropout": 0.15,
+      "signal_ema_alpha": 0.5,
+      "buy_fee_rate": 0.001,
+      "sell_fee_after_stamp_cut": 0.0015,
+      "rebalance_period_trading_days": 10,
+      "gamma": 1.0,
+      "mv_scale": 0.6,
+      "cap_mult": 2.5
+    },
+    "sha256": {
+      "paper_portfolio_live_full.csv": "1490a0752d7c16e33cf3c9272dcf1f6792bb5c9f98bc4a16d251904512e25b26",
+      "frozen_universe_scores.csv": "8db673b901fdaf33388a1beb33c7c2aadb1a26350214c8549c74d0329b6b9788",
+      "live_tscsnet_2025end.pt": "c52cb325f9a042b7142f27772f7f2bb4103eca55481d9c0956e9665d8040eb26"
+    }
+  },
+  "notes": [
+    "2026-11-24 initial portfolio plan (422 stocks) frozen verbatim.",
+    "Execution starts from 2026-11-25 raw open prices (HISTORICAL_REPLAY).",
+    "Main benchmark is H00905 total return; 000905 is auxiliary only."
+  ]
+}
