@@ -465,7 +465,10 @@ def freeze_initial_plan_20261124(
     cfg = ExperimentConfig()
     live_dir = project_root / "data" / "live_202611"
     paper_mkt_dir = project_root / "data" / "paper_market"
-    market = LocalMarketStore(paper_mkt_dir if (paper_mkt_dir / "index_000905.parquet").exists() else live_dir, live_bootstrap_dir=live_dir)
+    # Prefer immutable 2026-11 PIT snapshot (live_202611) over later refreshed paper_market
+    # so subsequent BaoStock ex-dividend factor revisions on 2026-11-24 (e.g. sh.600369) never break freeze verification.
+    freeze_src_dir = live_dir if (live_dir / "index_000905.parquet").exists() else paper_mkt_dir
+    market = LocalMarketStore(freeze_src_dir, live_bootstrap_dir=live_dir)
     models = load_frozen_tscsnet_ensemble(orig_wt_p, cfg)
     shared_ind = Path(r"D:\QuantProjects\dfl-csi-alpha\data\incremental\industry_map.parquet")
 
