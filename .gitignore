@@ -11,6 +11,8 @@ data/
 figures/ppt_previews/
 outputs/paper_trading/**/.backup_last/
 outputs/paper_trading/**/txn_state.json
+outputs/v2_research/**/panel_*.npz
+outputs/v2_research/**/*.pt
 *.tmp
 
 # OS / IDE clutter

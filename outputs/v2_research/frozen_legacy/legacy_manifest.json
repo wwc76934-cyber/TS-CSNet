@@ -1,0 +1,62 @@
+{
+  "version": "B-Legacy",
+  "frozen_at": "2026-12-09 11:38:12",
+  "source_git_commit": "e93ae65",
+  "branch": "ts/v2-long-horizon-research",
+  "v1_paper_trading_ref": {
+    "anchor_signal_date": "2026-11-24",
+    "last_valuation_date": "2026-12-08",
+    "nav": 1.0793604692,
+    "positions": 422
+  },
+  "files": {
+    "ablation_summary.csv": {
+      "size_bytes": 2179,
+      "sha256": "40aa5e7c8cfb13da688f23b6d593e6ca9503d02295f497bb6ed3f2f8b1a70e6b"
+    },
+    "ablation_top50_summary.csv": {
+      "size_bytes": 2197,
+      "sha256": "b603920c839d0063bcd37ba99f5aa5b9f82d0ec868b917bf968517352bf1e8eb"
+    },
+    "yearly_breakdown.csv": {
+      "size_bytes": 6532,
+      "sha256": "f1d472aece2b44538d53e5f37a3f937922597ad09d4cd9b68c2982db27bb84f2"
+    },
+    "oos_scores.npz": {
+      "size_bytes": 4250991,
+      "sha256": "2e038831b0b36e8eccb5d19492d16b9198f7c0fe15a23c0990a329cc12d311f8"
+    },
+    "yearly_val_ic.json": {
+      "size_bytes": 1659,
+      "sha256": "7a9a1c7c3922c33bab2cc8fc2fbe222c01bbbd8376e49d3cb6ecd91f456eade0"
+    },
+    "tscsnet_gate_history.csv": {
+      "size_bytes": 14435,
+      "sha256": "4b10adb82cb35d838475ca421df03070724bf8d1bffb9619f6b585b7ea6ddd97"
+    },
+    "daily_nav.csv": {
+      "size_bytes": 313514,
+      "sha256": "0e6e8eb68334a02ca3b275767f8e08198d74aaf314c8726446179d1929824829"
+    },
+    "daily_excess_nav.csv": {
+      "size_bytes": 272187,
+      "sha256": "2a159c6c296ced8117b3b121abb8d25342af7e2f7ab5b46fba7a770cd895984b"
+    },
+    "holding_and_attribution_summary.json": {
+      "size_bytes": 658,
+      "sha256": "ff8ffa7cabde6ca5f246e22adb7cc101d76ba32abec7d6224a7257ee326a1eab"
+    },
+    "brinson_industry_table.csv": {
+      "size_bytes": 4721,
+      "sha256": "c536ff29e394e8ce2a15615ce496e2f6724ba40702408043d88aeeb329cadb19"
+    },
+    "brinson_yearly_table.csv": {
+      "size_bytes": 871,
+      "sha256": "c9ef408aabe816e4d72f0282d59955953055e9dda697913ce3bbc53e24168daf"
+    },
+    "style_exposure_table.csv": {
+      "size_bytes": 2220,
+      "sha256": "8c070059c1431c682a2689770da39f089a359f8ff2ac645bec93b04375dda17e"
+    }
+  }
+}

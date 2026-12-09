@@ -1,0 +1,51 @@
+{
+  "schema_version": "v2_panel_20261209_r1",
+  "config_hash": "f6c24d9d2d0b37be",
+  "version_tag": "B-Clean",
+  "generated_at": "2026-12-09 11:48:26",
+  "git_commit": "e93ae65",
+  "source_data_dir": "D:\\QuantProjects\\csi500-alpha\\data\\raw",
+  "industry_map_path": "D:\\QuantProjects\\dfl-csi-alpha\\data\\incremental\\industry_map.parquet",
+  "calendar_range": [
+    "2014-06-03",
+    "2025-12-31"
+  ],
+  "calendar_days": 2821,
+  "schedule_weeks": 562,
+  "signal_range": [
+    "2015-01-09",
+    "2025-12-26"
+  ],
+  "unique_historical_constituents_in_members": 1326,
+  "available_constituents": 1323,
+  "missing_constituents": [
+    "sz.001872",
+    "sz.001914",
+    "sz.302132"
+  ],
+  "test_years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "integrity_switches": {
+    "strip_weekend_calendar": true,
+    "ffill_suspended_valuation_limit": 20,
+    "strict_open_tradability": true,
+    "accurate_board_limits": true,
+    "separate_attention_mask": true,
+    "strict_purge_lt": true,
+    "no_open_lookahead_redistribution": true
+  },
+  "known_limitations": [
+    "PE_TTM/PB_MRQ/PS_TTM from BaoStock; vendor backfill audit relies on cross-checking consistency.",
+    "ROE_TTM = PB_MRQ / PE_TTM is valuation-implied ROE, not direct financial-statement ROE.",
+    "Benchmark base weight uses exp(mv_scale * z_log_mv) proxy where PIT official CSI 500 weights are unavailable."
+  ]
+}

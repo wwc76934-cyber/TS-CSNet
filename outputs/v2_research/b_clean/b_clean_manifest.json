@@ -1,0 +1,17 @@
+{
+  "version_tag": "B-Clean",
+  "elapsed_seconds": 1351.06,
+  "panel_cache": "D:\\QuantProjects\\tscs-alpha\\outputs\\v2_research\\b_clean\\panel_b_clean.npz",
+  "test_years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "rebal_periods": 230
+}
