@@ -13,6 +13,7 @@ outputs/paper_trading/**/.backup_last/
 outputs/paper_trading/**/txn_state.json
 outputs/v2_research/**/panel_*.npz
 outputs/v2_research/**/*.pt
+outputs/v2_research/**/checkpoints/
 *.tmp
 
 # OS / IDE clutter
