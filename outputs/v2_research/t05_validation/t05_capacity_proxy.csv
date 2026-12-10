@@ -1,0 +1,11 @@
+Variant,AUM_RMB_Million,Pct_Orders_GT_1pct_ADV,Pct_Orders_GT_5pct_ADV,Pct_Orders_GT_10pct_ADV,P99_Order_ADV_Ratio,Proxy_Ann_Sqrt_Impact_bps,Note
+P0_OrigSoftTilt,1.0,0.0,0.0,0.0,5.0693368460221336e-05,1.56134741386025,Approximate ADV & Almgren sqrt-impact proxy; not L2 orderbook simulation
+P0_OrigSoftTilt,10.0,1.4023966959533843e-05,0.0,0.0,0.0005069336846022133,4.937414046611941,Approximate ADV & Almgren sqrt-impact proxy; not L2 orderbook simulation
+P0_OrigSoftTilt,50.0,0.0004908388435836845,1.4023966959533843e-05,0.0,0.002534668423011067,11.040393441286618,Approximate ADV & Almgren sqrt-impact proxy; not L2 orderbook simulation
+P0_OrigSoftTilt,100.0,0.002489254135317257,4.207190087860153e-05,1.4023966959533843e-05,0.005069336846022134,15.613474138602498,Approximate ADV & Almgren sqrt-impact proxy; not L2 orderbook simulation
+P0_OrigSoftTilt,500.0,0.04972898683850701,0.002489254135317257,0.0004908388435836845,0.025346684230110668,34.912789538850156,Approximate ADV & Almgren sqrt-impact proxy; not L2 orderbook simulation
+V2_Candidate (P2_IndStd_SoftTilt),1.0,0.0,0.0,0.0,5.525547339520242e-05,1.763768655364188,Approximate ADV & Almgren sqrt-impact proxy; not L2 orderbook simulation
+V2_Candidate (P2_IndStd_SoftTilt),10.0,1.4070238631247186e-05,0.0,0.0,0.0005525547339520242,5.577526216563393,Approximate ADV & Almgren sqrt-impact proxy; not L2 orderbook simulation
+V2_Candidate (P2_IndStd_SoftTilt),50.0,0.0005487393066186402,1.4070238631247186e-05,0.0,0.002762773669760121,12.471727766522958,Approximate ADV & Almgren sqrt-impact proxy; not L2 orderbook simulation
+V2_Candidate (P2_IndStd_SoftTilt),100.0,0.002708520936515083,4.924583520936515e-05,1.4070238631247186e-05,0.005525547339520242,17.63768655364188,Approximate ADV & Almgren sqrt-impact proxy; not L2 orderbook simulation
+V2_Candidate (P2_IndStd_SoftTilt),500.0,0.058968370103556954,0.002708520936515083,0.0005487393066186402,0.02762773669760121,39.439066099777236,Approximate ADV & Almgren sqrt-impact proxy; not L2 orderbook simulation
