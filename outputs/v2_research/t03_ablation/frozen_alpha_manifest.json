@@ -1,0 +1,49 @@
+{
+  "frozen_variant": "F0_Full14",
+  "decision_rule": "DEV RankIC(F6) >= DEV RankIC(F0) + 0.0010 AND DEV IR(F6) >= DEV IR(F0) + 0.03",
+  "selection_split": "DEV_9y_2013_2021",
+  "dev_delta_f6_minus_f0": {
+    "RankIC": -0.003716,
+    "IR": -0.120991,
+    "threshold_met": false
+  },
+  "dev_metrics_f0": {
+    "RankIC": 0.09362309661105161,
+    "RankICIR_Ann": 3.649549455819006,
+    "Ann_Excess": 0.04750638837408938,
+    "IR": 1.0437633839975213,
+    "ExPost_Beta": 0.942640601291749,
+    "Rel_MaxDD": -0.08876211317666816
+  },
+  "dev_metrics_f6": {
+    "RankIC": 0.08990721916187919,
+    "RankICIR_Ann": 3.6009489387656526,
+    "Ann_Excess": 0.04292854978246896,
+    "IR": 0.9227724324165327,
+    "ExPost_Beta": 0.9411119499829728,
+    "Rel_MaxDD": -0.09323420960384798
+  },
+  "seq_feature_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "stat_feature_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "oos_scores_path": "outputs/v2_research/t03_ablation/frozen_alpha_oos_scores.npz",
+  "oos_scores_key": "oos_scores",
+  "oos_scores_sha256": "22177f199687f60b6cdeabf69a1ee9f2708374e0d4f08815e7a70f97aeb69d76",
+  "all_ablation_scores_path": "outputs/v2_research/t03_ablation/oos_scores_f0_f6.npz",
+  "created_at": "2026-12-10 12:15:32"
+}
