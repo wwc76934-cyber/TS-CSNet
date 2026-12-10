@@ -11,6 +11,17 @@ from .backtest import (
 )
 from .config import V2ResearchConfig
 from .panel import V2PanelData, build_v2_panel, compute_board_price_limits, load_v2_panel
+from .portfolio import (
+    QPResult,
+    compute_base_weights,
+    estimate_pit_covariance,
+    estimate_pit_stock_betas,
+    make_base_only_weight_fn,
+    make_qp_weight_fn,
+    make_soft_tilt_v2_weight_fn,
+    solve_alpha_risk_cost_qp,
+    standardize_scores,
+)
 from .trainer import (
     V2ModelRunResult,
     compute_rolling_splits_v2,
@@ -37,4 +48,13 @@ __all__ = [
     "make_equal_weight_fn",
     "make_soft_tilt_weight_fn",
     "run_v2_backtest",
+    "QPResult",
+    "compute_base_weights",
+    "estimate_pit_covariance",
+    "estimate_pit_stock_betas",
+    "make_base_only_weight_fn",
+    "make_qp_weight_fn",
+    "make_soft_tilt_v2_weight_fn",
+    "solve_alpha_risk_cost_qp",
+    "standardize_scores",
 ]

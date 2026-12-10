@@ -1,0 +1,32 @@
+{
+  "v2_candidate_name": "P2_IndStd_SoftTilt",
+  "frozen_alpha_variant": "F0_Full14",
+  "frozen_alpha_manifest": "outputs/v2_research/t03_ablation/frozen_alpha_manifest.json",
+  "selection_split": "DEV_9y_2013_2021",
+  "selection_reason": "Parsimony & robustness: selected simpler rule P2_IndStd_SoftTilt (DEV IR=1.348) since QP best (P6_QP_IndStd_lam3.0_kap0.03, DEV IR=1.002) did not clear +0.05 IR margin.",
+  "beta_lookback_days": 120,
+  "dev_metrics": {
+    "Ann_Excess": 0.04705998667992195,
+    "IR": 1.347753266765271,
+    "ExPost_Beta": 0.9640054874335626,
+    "TE": 0.0327909485589145,
+    "Rel_MaxDD": -0.044651426919520065,
+    "Avg_Max_Ind_Dev": 0.011059456103604514,
+    "Ann_OneWay_Turnover": 3.695309842418914
+  },
+  "confirm_metrics_post_selection": {
+    "Ann_Excess": 0.01676515625374364,
+    "IR": 0.2666155370440012,
+    "ExPost_Beta": 0.8861295494182194,
+    "TE": 0.047006086581666585,
+    "Rel_MaxDD": -0.1020153804344539
+  },
+  "full_13y_metrics_post_selection": {
+    "Ann_Excess": 0.03540184070403085,
+    "IR": 0.8334322383268683,
+    "ExPost_Beta": 0.9396679202678301,
+    "TE": 0.03836007031111214,
+    "Rel_MaxDD": -0.1103605710884007
+  },
+  "created_at": "2026-12-10 12:39:29"
+}
