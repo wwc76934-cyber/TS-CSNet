@@ -1,0 +1,131 @@
+{
+  "events_evaluated": 116,
+  "mean_abs_ret_diff": 0.0002975044713045377,
+  "median_abs_ret_diff": 0.00013786029432349967,
+  "max_abs_ret_diff": 0.0026143369416005147,
+  "pct_within_5bp": 0.8448275862068966,
+  "pct_within_20bp": 0.9827586206896551,
+  "mean_unadjusted_drop_gap": 0.046429877494501885,
+  "samples": [
+    {
+      "code": "sh.600038",
+      "ex_date": "2010-07-12",
+      "cash_ps": 0.1,
+      "split_ps": 0.0,
+      "raw_price_ret": -0.005864,
+      "hfq_ret": -0.001359,
+      "theoretical_tr_ret": -0.001353,
+      "abs_diff": 6e-06
+    },
+    {
+      "code": "sh.600038",
+      "ex_date": "2011-07-11",
+      "cash_ps": 0.1,
+      "split_ps": 0.0,
+      "raw_price_ret": 0.017394,
+      "hfq_ret": 0.021019,
+      "theoretical_tr_ret": 0.020944,
+      "abs_diff": 7.5e-05
+    },
+    {
+      "code": "sh.600038",
+      "ex_date": "2012-08-13",
+      "cash_ps": 0.1,
+      "split_ps": 0.0,
+      "raw_price_ret": -0.026281,
+      "hfq_ret": -0.019841,
+      "theoretical_tr_ret": -0.019711,
+      "abs_diff": 0.00013
+    },
+    {
+      "code": "sh.600038",
+      "ex_date": "2013-06-14",
+      "cash_ps": 0.16,
+      "split_ps": 0.0,
+      "raw_price_ret": 0.010032,
+      "hfq_ret": 0.016559,
+      "theoretical_tr_ret": 0.016453,
+      "abs_diff": 0.000106
+    },
+    {
+      "code": "sh.600038",
+      "ex_date": "2014-08-15",
+      "cash_ps": 0.13,
+      "split_ps": 0.0,
+      "raw_price_ret": 0.005039,
+      "hfq_ret": 0.009447,
+      "theoretical_tr_ret": 0.009405,
+      "abs_diff": 4.1e-05
+    },
+    {
+      "code": "sh.600038",
+      "ex_date": "2015-07-09",
+      "cash_ps": 0.14,
+      "split_ps": 0.0,
+      "raw_price_ret": 0.095983,
+      "hfq_ret": 0.1,
+      "theoretical_tr_ret": 0.099635,
+      "abs_diff": 0.000365
+    },
+    {
+      "code": "sh.600038",
+      "ex_date": "2016-07-20",
+      "cash_ps": 0.25,
+      "split_ps": 0.0,
+      "raw_price_ret": -0.005401,
+      "hfq_ret": 0.000226,
+      "theoretical_tr_ret": 0.000225,
+      "abs_diff": 1e-06
+    },
+    {
+      "code": "sh.600038",
+      "ex_date": "2017-06-26",
+      "cash_ps": 0.23,
+      "split_ps": 0.0,
+      "raw_price_ret": 0.021793,
+      "hfq_ret": 0.027156,
+      "theoretical_tr_ret": 0.027015,
+      "abs_diff": 0.000142
+    },
+    {
+      "code": "sh.600038",
+      "ex_date": "2018-07-11",
+      "cash_ps": 0.233,
+      "split_ps": 0.0,
+      "raw_price_ret": -0.044603,
+      "hfq_ret": -0.039157,
+      "theoretical_tr_ret": -0.038862,
+      "abs_diff": 0.000296
+    },
+    {
+      "code": "sh.600038",
+      "ex_date": "2019-07-16",
+      "cash_ps": 0.26,
+      "split_ps": 0.0,
+      "raw_price_ret": -0.006409,
+      "hfq_ret": -0.000239,
+      "theoretical_tr_ret": -0.000237,
+      "abs_diff": 2e-06
+    },
+    {
+      "code": "sh.600038",
+      "ex_date": "2020-08-12",
+      "cash_ps": 0.3,
+      "split_ps": 0.0,
+      "raw_price_ret": -0.07081,
+      "hfq_ret": -0.066403,
+      "theoretical_tr_ret": -0.06609,
+      "abs_diff": 0.000313
+    },
+    {
+      "code": "sh.600038",
+      "ex_date": "2021-06-30",
+      "cash_ps": 0.388,
+      "split_ps": 0.0,
+      "raw_price_ret": -0.00678,
+      "hfq_ret": 0.000569,
+      "theoretical_tr_ret": 0.000527,
+      "abs_diff": 4.2e-05
+    }
+  ]
+}

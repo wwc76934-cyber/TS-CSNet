@@ -1,0 +1,284 @@
+{
+  "data_dir": "D:\\QuantProjects\\tscs-alpha\\data\\v2_extended",
+  "calendar": {
+    "rows": 4130,
+    "min_date": "2009-01-05",
+    "max_date": "2025-12-31",
+    "weekend_rows": 0
+  },
+  "indices": {
+    "000905_rows": 4130,
+    "000905_missing_cal_days": 0,
+    "H00905_rows": 4130,
+    "H00905_missing_cal_days": 0,
+    "H00905_complete_years": [
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "members": {
+    "total_snapshots": 869,
+    "first_snapshot": "2009-01-09",
+    "last_snapshot": "2025-12-26",
+    "unique_historical_codes": 1681,
+    "by_year": {
+      "2009": {
+        "snapshots": 51,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2010": {
+        "snapshots": 51,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2011": {
+        "snapshots": 51,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2012": {
+        "snapshots": 50,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2013": {
+        "snapshots": 51,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2014": {
+        "snapshots": 53,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2015": {
+        "snapshots": 52,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2016": {
+        "snapshots": 50,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2017": {
+        "snapshots": 51,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2018": {
+        "snapshots": 51,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2019": {
+        "snapshots": 51,
+        "min_cnt": 499,
+        "max_cnt": 500
+      },
+      "2020": {
+        "snapshots": 52,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2021": {
+        "snapshots": 52,
+        "min_cnt": 499,
+        "max_cnt": 500
+      },
+      "2022": {
+        "snapshots": 50,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2023": {
+        "snapshots": 50,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2024": {
+        "snapshots": 51,
+        "min_cnt": 500,
+        "max_cnt": 500
+      },
+      "2025": {
+        "snapshots": 52,
+        "min_cnt": 500,
+        "max_cnt": 500
+      }
+    }
+  },
+  "bars": {
+    "missing_codes_count": 0,
+    "missing_codes_sample": [],
+    "row_mismatch_count": 0,
+    "row_mismatch_sample": [],
+    "by_year": {
+      "2009": {
+        "codes_needed": 552,
+        "codes_present": 552,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9767
+      },
+      "2010": {
+        "codes_needed": 551,
+        "codes_present": 551,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9741
+      },
+      "2011": {
+        "codes_needed": 600,
+        "codes_present": 600,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9681
+      },
+      "2012": {
+        "codes_needed": 601,
+        "codes_present": 601,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9698
+      },
+      "2013": {
+        "codes_needed": 640,
+        "codes_present": 640,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9752
+      },
+      "2014": {
+        "codes_needed": 599,
+        "codes_present": 599,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 0.9997,
+        "mean_fmv_nonnull": 0.9514
+      },
+      "2015": {
+        "codes_needed": 596,
+        "codes_present": 596,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.887
+      },
+      "2016": {
+        "codes_needed": 597,
+        "codes_present": 597,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9393
+      },
+      "2017": {
+        "codes_needed": 599,
+        "codes_present": 599,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9453
+      },
+      "2018": {
+        "codes_needed": 598,
+        "codes_present": 598,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9523
+      },
+      "2019": {
+        "codes_needed": 598,
+        "codes_present": 597,
+        "coverage_ratio": 0.9983,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.998
+      },
+      "2020": {
+        "codes_needed": 601,
+        "codes_present": 601,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9981
+      },
+      "2021": {
+        "codes_needed": 554,
+        "codes_present": 554,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9985
+      },
+      "2022": {
+        "codes_needed": 599,
+        "codes_present": 599,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9986
+      },
+      "2023": {
+        "codes_needed": 644,
+        "codes_present": 644,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9984
+      },
+      "2024": {
+        "codes_needed": 598,
+        "codes_present": 598,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.9991
+      },
+      "2025": {
+        "codes_needed": 597,
+        "codes_present": 597,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.999
+      }
+    }
+  },
+  "industry": {
+    "path": "D:\\QuantProjects\\tscs-alpha\\data\\v2_extended\\reference\\industry_map_pit.parquet",
+    "unique_codes_in_map": 5859,
+    "constituent_coverage_count": 1664,
+    "constituent_coverage_ratio": 0.9899
+  },
+  "eligible_horizon": {
+    "label": "13y_OOS_2013_2025",
+    "data_start_year": 2010,
+    "oos_start_year": 2013,
+    "oos_end_year": 2025,
+    "oos_years": 13
+  }
+}

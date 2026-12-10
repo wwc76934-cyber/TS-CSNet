@@ -1,0 +1,55 @@
+{
+  "data_dir": "data\\v2_holdout_2026",
+  "calendar": {
+    "rows": 468,
+    "min_date": "2025-01-02",
+    "max_date": "2026-12-08",
+    "weekend_rows": 0
+  },
+  "indices": {
+    "000905_rows": 468,
+    "000905_missing_cal_days": 0,
+    "H00905_rows": 468,
+    "H00905_missing_cal_days": 0,
+    "H00905_complete_years": [
+      2025,
+      2026
+    ]
+  },
+  "members": {
+    "total_snapshots": 47,
+    "first_snapshot": "2026-01-09",
+    "last_snapshot": "2026-12-04",
+    "unique_historical_codes": 553,
+    "by_year": {
+      "2026": {
+        "snapshots": 47,
+        "min_cnt": 500,
+        "max_cnt": 500
+      }
+    }
+  },
+  "bars": {
+    "missing_codes_count": 0,
+    "missing_codes_sample": [],
+    "row_mismatch_count": 0,
+    "row_mismatch_sample": [],
+    "by_year": {
+      "2026": {
+        "codes_needed": 553,
+        "codes_present": 553,
+        "coverage_ratio": 1.0,
+        "mean_pe_nonnull": 1.0,
+        "mean_pb_nonnull": 1.0,
+        "mean_fmv_nonnull": 0.999
+      }
+    }
+  },
+  "industry": {
+    "path": "D:\\QuantProjects\\dfl-csi-alpha\\data\\incremental\\industry_map.parquet",
+    "unique_codes_in_map": 5859,
+    "constituent_coverage_count": 553,
+    "constituent_coverage_ratio": 1.0
+  },
+  "eligible_horizon": null
+}

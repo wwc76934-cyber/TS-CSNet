@@ -1,0 +1,45 @@
+{
+  "official_snapshot_date": "2026-11-30",
+  "pit_historical": false,
+  "constituents": 500,
+  "official_hhi": 0.003099390831334656,
+  "official_max_w": 0.012820641032051602,
+  "proxy_comparison": {
+    "EqualWeight": {
+      "pearson_corr": NaN,
+      "spearman_corr": NaN,
+      "active_share_vs_official": 0.2452,
+      "rmse_bps": 14.83,
+      "max_abs_diff_bps": 108.21
+    },
+    "Proxy_Legacy": {
+      "pearson_corr": 0.7947,
+      "spearman_corr": 0.6935,
+      "active_share_vs_official": 0.1565,
+      "rmse_bps": 9.15,
+      "max_abs_diff_bps": 58.96
+    },
+    "Proxy_SqrtFloatMV": {
+      "pearson_corr": 0.7556,
+      "spearman_corr": 0.6935,
+      "active_share_vs_official": 0.1889,
+      "rmse_bps": 11.58,
+      "max_abs_diff_bps": 86.18
+    },
+    "Proxy_RawFloatMV": {
+      "pearson_corr": 0.794,
+      "spearman_corr": 0.6935,
+      "active_share_vs_official": 0.1569,
+      "rmse_bps": 9.09,
+      "max_abs_diff_bps": 46.65
+    },
+    "Proxy_CappedFloatMV_2pct": {
+      "pearson_corr": 0.794,
+      "spearman_corr": 0.6935,
+      "active_share_vs_official": 0.1569,
+      "rmse_bps": 9.09,
+      "max_abs_diff_bps": 46.65
+    }
+  },
+  "disclosure": "CSIndex official snapshot is non-PIT latest weight only; used solely to calibrate base-weight proxy functional form, NOT as historical weights."
+}
