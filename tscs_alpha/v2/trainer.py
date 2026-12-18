@@ -102,6 +102,93 @@ def _rank_ic(pred: np.ndarray, target: np.ndarray) -> float:
     return 0.0 if not np.isfinite(r) else float(r)
 
 
+def _symmetric_rank_target(vals: np.ndarray) -> np.ndarray:
+    """Map finite 1D array to symmetric rank target in [-1, 1] matching panel.y_rank."""
+    n = len(vals)
+    if n < 2:
+        return np.zeros(n, dtype=np.float32)
+    order = np.argsort(vals, kind="mergesort")
+    ranks = np.empty(n, dtype=np.float64)
+    ranks[order] = np.arange(n, dtype=np.float64)
+    return (2.0 * ranks / float(n - 1) - 1.0).astype(np.float32)
+
+
+def compute_residual_label_matrices(
+    panel: V2PanelData,
+    include_beta: bool = True,
+    beta_lookback: int = 120,
+    ridge_eps: float = 1e-3,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """Compute strictly PIT cross-sectional residual targets (y_res_raw, y_res_rank).
+
+    At each schedule date k, regresses winsorized forward return y_raw[k, lbl] on
+    strictly PIT date-k exposures: Shenwan L1 industry dummies + log_float_mv + vol_60d
+    (+ trailing 120d Vasicek-shrunk Beta when include_beta=True).
+    """
+    from .portfolio import estimate_pit_stock_betas
+
+    n_sched, max_m = panel.y_raw.shape
+    y_res_raw = np.full((n_sched, max_m), np.nan, dtype=np.float32)
+    y_res_rank = np.full((n_sched, max_m), np.nan, dtype=np.float32)
+
+    for k in range(n_sched):
+        lbl = panel.label_valid[k]
+        slots = np.where(lbl)[0]
+        n = len(slots)
+        if n < 30:
+            continue
+
+        y = panel.y_raw[k, slots].astype(np.float64)
+        if not np.all(np.isfinite(y)):
+            fin = np.isfinite(y)
+            if int(np.sum(fin)) < 30:
+                continue
+            slots = slots[fin]
+            y = y[fin]
+            n = len(slots)
+
+        lo_q, hi_q = np.percentile(y, [1.0, 99.0])
+        y_w = np.clip(y, lo_q, hi_q)
+
+        # Industry dummies (group rare <3 or missing <0 into residual bucket)
+        ind = panel.industry_id[k, slots].astype(np.int64)
+        uniq, cnts = np.unique(ind, return_counts=True)
+        valid_inds = [int(u) for u, c in zip(uniq, cnts) if u >= 0 and c >= 3]
+        ind_cols = []
+        covered = np.zeros(n, dtype=bool)
+        for u in valid_inds:
+            col = (ind == u).astype(np.float64)
+            ind_cols.append(col)
+            covered |= (ind == u)
+        if not np.all(covered) or len(ind_cols) == 0:
+            ind_cols.append((~covered).astype(np.float64))
+
+        # PIT style controls: log_float_mv (idx 4), vol_60d (idx 6), optional beta_120d
+        mv = panel.X_stat[k, slots, 4].astype(np.float64)
+        vol = panel.X_stat[k, slots, 6].astype(np.float64)
+        mv = np.where(np.isfinite(mv), np.clip(mv, -3.0, 3.0), 0.0)
+        vol = np.where(np.isfinite(vol), np.clip(vol, -3.0, 3.0), 0.0)
+        mv = (mv - np.mean(mv)) / (np.std(mv) + 1e-8)
+        vol = (vol - np.mean(vol)) / (np.std(vol) + 1e-8)
+
+        style_cols = [mv, vol]
+        if include_beta:
+            b120 = estimate_pit_stock_betas(panel, k, slots, lookback_days=beta_lookback)
+            b120 = np.where(np.isfinite(b120), b120, 1.0)
+            b120 = (b120 - np.mean(b120)) / (np.std(b120) + 1e-8)
+            style_cols.append(np.clip(b120, -3.0, 3.0))
+
+        X = np.column_stack(ind_cols + style_cols)
+        p_dim = X.shape[1]
+        coef = np.linalg.solve(X.T @ X + ridge_eps * np.eye(p_dim, dtype=np.float64), X.T @ y_w)
+        resid = y_w - X @ coef
+
+        y_res_raw[k, slots] = resid.astype(np.float32)
+        y_res_rank[k, slots] = _symmetric_rank_target(resid)
+
+    return y_res_raw, y_res_rank
+
+
 def _effective_dims(cfg: V2ResearchConfig) -> Tuple[int, int, int]:
     seq_c = len(cfg.seq_features) if cfg.seq_feature_indices is None else max(1, len(cfg.seq_feature_indices))
     stat_c = len(cfg.static_features) if cfg.stat_feature_indices is None else max(1, len(cfg.stat_feature_indices))
@@ -237,6 +324,8 @@ def _train_single_seed_year_v2(
     test_idx: np.ndarray,
     cfg: V2ResearchConfig,
     seed: int,
+    custom_y_rank: Optional[np.ndarray] = None,
+    custom_y_val: Optional[np.ndarray] = None,
 ) -> Tuple[Dict[int, np.ndarray], Dict[str, float], float, int]:
     """Train one neural model using separated attention visibility & label masks."""
     torch.manual_seed(seed)
@@ -250,12 +339,18 @@ def _train_single_seed_year_v2(
     )
 
     use_rank_target = model_name in ("M4_GRU_ICRank", "M5_TSCSNet")
-    target_mat = panel.y_rank if use_rank_target else panel.y_norm
+    if custom_y_rank is not None:
+        target_mat = custom_y_rank
+    else:
+        target_mat = panel.y_rank if use_rank_target else panel.y_norm
+    val_target_mat = custom_y_val if custom_y_val is not None else panel.y_raw
 
     train_batches = []
     for k in train_idx:
         vis = panel.valid_mask[k] if cfg.separate_attention_mask else panel.label_valid[k]
-        lbl_sub = panel.label_valid[k, vis]
+        lbl_sub = panel.label_valid[k, vis] & np.isfinite(target_mat[k, vis])
+        if int(np.sum(lbl_sub)) < 20:
+            continue
         xs, xst, xt = extract_cross_section_features(panel, int(k), vis, cfg)
         train_batches.append((
             torch.from_numpy(xs),
@@ -268,13 +363,15 @@ def _train_single_seed_year_v2(
     val_batches = []
     for k in val_idx:
         vis = panel.valid_mask[k] if cfg.separate_attention_mask else panel.label_valid[k]
-        lbl_sub = panel.label_valid[k, vis]
+        lbl_sub = panel.label_valid[k, vis] & np.isfinite(val_target_mat[k, vis])
+        if int(np.sum(lbl_sub)) < 20:
+            continue
         xs, xst, xt = extract_cross_section_features(panel, int(k), vis, cfg)
         val_batches.append((
             torch.from_numpy(xs),
             torch.from_numpy(xst),
             torch.from_numpy(xt),
-            panel.y_raw[k, vis][lbl_sub],
+            val_target_mat[k, vis][lbl_sub],
             lbl_sub,
         ))
 
@@ -344,12 +441,28 @@ def _train_single_seed_year_v2(
 
 
 _WORKER_PANEL_V2: Optional[V2PanelData] = None
+_WORKER_CUSTOM_Y_RANK: Optional[np.ndarray] = None
+_WORKER_CUSTOM_Y_VAL: Optional[np.ndarray] = None
 
 
-def _init_worker_v2(cache_path_str: str) -> None:
-    global _WORKER_PANEL_V2
+def _init_worker_v2(cache_path_str: str, target_mode: str = "raw", target_cache_str: str = "") -> None:
+    global _WORKER_PANEL_V2, _WORKER_CUSTOM_Y_RANK, _WORKER_CUSTOM_Y_VAL
     torch.set_num_threads(1)
     _WORKER_PANEL_V2 = load_v2_panel(Path(cache_path_str))
+    _WORKER_CUSTOM_Y_RANK = None
+    _WORKER_CUSTOM_Y_VAL = None
+    if target_cache_str and Path(target_cache_str).exists():
+        z = np.load(target_cache_str)
+        _WORKER_CUSTOM_Y_RANK = z["y_res_rank"]
+        _WORKER_CUSTOM_Y_VAL = z["y_res_raw"]
+    elif target_mode == "residual_ind_mv_vol_beta":
+        y_res_raw, y_res_rank = compute_residual_label_matrices(_WORKER_PANEL_V2, include_beta=True)
+        _WORKER_CUSTOM_Y_RANK = y_res_rank
+        _WORKER_CUSTOM_Y_VAL = y_res_raw
+    elif target_mode == "residual_ind_mv_vol":
+        y_res_raw, y_res_rank = compute_residual_label_matrices(_WORKER_PANEL_V2, include_beta=False)
+        _WORKER_CUSTOM_Y_RANK = y_res_rank
+        _WORKER_CUSTOM_Y_VAL = y_res_raw
 
 
 def _worker_train_job_v2(
@@ -369,6 +482,8 @@ def _worker_train_job_v2(
         test_idx=test_idx,
         cfg=cfg,
         seed=seed + year,
+        custom_y_rank=_WORKER_CUSTOM_Y_RANK,
+        custom_y_val=_WORKER_CUSTOM_Y_VAL,
     )
     return year, seed, preds, gates, val_ic, n_params
 
@@ -395,20 +510,38 @@ def run_neural_rolling_v2(
     year_val_ics: Dict[int, List[float]] = {y: [] for y in cfg.test_years}
 
     if n_workers > 1 and cfg.cache_path.exists():
+        target_cache_str = ""
+        if cfg.target_mode in ("residual_ind_mv_vol_beta", "residual_ind_mv_vol"):
+            inc_b = cfg.target_mode == "residual_ind_mv_vol_beta"
+            y_res_raw, y_res_rank = compute_residual_label_matrices(panel, include_beta=inc_b)
+            tc_path = cfg.output_dir / f"_tmp_{cfg.target_mode}_targets.npz"
+            tc_path.parent.mkdir(parents=True, exist_ok=True)
+            np.savez(tc_path, y_res_raw=y_res_raw, y_res_rank=y_res_rank)
+            target_cache_str = str(tc_path)
         with ProcessPoolExecutor(
             max_workers=n_workers,
             initializer=_init_worker_v2,
-            initargs=(str(cfg.cache_path),),
+            initargs=(str(cfg.cache_path), cfg.target_mode, target_cache_str),
         ) as pool:
+            done_cnt = 0
             for year, _seed, preds, gates, val_ic, n_p in pool.map(_worker_train_job_v2, jobs):
                 n_params = n_p
+                done_cnt += 1
                 year_val_ics[year].append(val_ic)
                 for k_int, arr in preds.items():
                     year_seed_preds[year].setdefault(k_int, []).append(arr)
                 for d_str, g_val in gates.items():
                     gate_accum.setdefault(d_str, []).append(g_val)
+                if verbose and (done_cnt % len(cfg.seeds) == 0):
+                    print(f"    -> completed {done_cnt}/{len(jobs)} jobs (year {year} done, elapsed {time.time()-t0:.0f}s)", flush=True)
     else:
         torch.set_num_threads(1)
+        custom_y_rank = None
+        custom_y_val = None
+        if cfg.target_mode == "residual_ind_mv_vol_beta":
+            custom_y_val, custom_y_rank = compute_residual_label_matrices(panel, include_beta=True)
+        elif cfg.target_mode == "residual_ind_mv_vol":
+            custom_y_val, custom_y_rank = compute_residual_label_matrices(panel, include_beta=False)
         for year in cfg.test_years:
             train_idx, val_idx, test_idx = compute_rolling_splits_v2(
                 panel, year, cfg.train_years_window, cfg.val_weeks, strict_lt=cfg.strict_purge_lt
@@ -422,6 +555,8 @@ def run_neural_rolling_v2(
                     test_idx=test_idx,
                     cfg=cfg,
                     seed=seed + year,
+                    custom_y_rank=custom_y_rank,
+                    custom_y_val=custom_y_val,
                 )
                 year_val_ics[year].append(val_ic)
                 for k_int, arr in preds.items():

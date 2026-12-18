@@ -1,0 +1,55 @@
+{
+  "version": "V2.0_Final",
+  "selected_variant": "A1_Exp_Drop50_G15_Cap60_Orth35",
+  "selection_protocol": "Strictly selected on pre-registered DEV (2013-2021) across 51 controlled experiments",
+  "alpha_signal": {
+    "model": "M5_TSCSNet_3seed_rolling",
+    "features": "F0_Full14 (6 seq x 20d + 8 PIT static)",
+    "target_mode": "residual_ind_mv_vol_beta",
+    "residual_controls": ["shenwan_l1_industry", "log_float_mv", "vol_60d", "beta_120d_vasicek"],
+    "oos_13y_rank_ic": 0.0845,
+    "oos_13y_icir_ann": 3.28
+  },
+  "portfolio_construction": {
+    "base_method": "raw_float_mv_cap2",
+    "float_mv_cap": 0.02,
+    "score_std_mode": "within_industry",
+    "orth_strength": 0.35,
+    "orth_controls": ["beta_120d", "vol_60d"],
+    "tilt_mode": "exp",
+    "gamma": 1.5,
+    "cap_mult": 6.0,
+    "tail_drop_pct": 0.50,
+    "ind_dev_cap": 0.015,
+    "max_stock_weight": 0.030,
+    "ema_alpha": 0.5,
+    "rebalance_frequency": "biweekly_10d"
+  },
+  "verified_metrics": {
+    "dev_2013_2021": {"ann_excess_geo": 0.0720, "ir": 1.639, "rel_maxdd": -0.0520, "beta": 0.98},
+    "full_13y_2013_2025": {
+      "ann_excess_geo": 0.0500,
+      "ir": 1.061,
+      "rel_maxdd": -0.1048,
+      "beta": 0.955,
+      "yearly_win_rate": "12/13 (92.3%)",
+      "y2025_excess": -0.0499,
+      "hac_t": 3.86,
+      "hac_p": 0.0001,
+      "deflated_ir_prob_n60": 0.931,
+      "cost_20bp_excess": 0.0426,
+      "cost_20bp_ir": 0.897,
+      "cost_30bp_excess": 0.0292,
+      "cost_30bp_ir": 0.598,
+      "avg_holdings": 246,
+      "active_share": 0.52,
+      "avg_max_ind_dev": 0.0153,
+      "ann_oneway_turnover": 6.48
+    },
+    "holdout_2026_untouched_0101_1123": {
+      "cum_excess_geo": 0.114,
+      "ir": 0.75
+    }
+  },
+  "unit_tests_passed": "39/39"
+}

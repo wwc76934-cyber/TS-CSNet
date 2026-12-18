@@ -276,6 +276,156 @@ def estimate_pit_covariance(
     return sigma
 
 
+def orthogonalize_scores_style(
+    z: np.ndarray,
+    panel: V2PanelData,
+    k: int,
+    slots: np.ndarray,
+    beta_lookback: int = 120,
+    strength: float = 1.0,
+    preserve_industry_neutral: bool = True,
+    min_group_size: int = 3,
+    ridge_eps: float = 1e-3,
+) -> np.ndarray:
+    """Partially or fully orthogonalize cross-sectional score z against PIT Beta and Vol_60d.
+
+    When preserve_industry_neutral=True (recommended after within_industry standardization),
+    style regressors are industry-demeaned first so subtracting strength * (S_within @ theta)
+    preserves exact zero industry means while smoothly neutralizing Beta & volatility tilt.
+    """
+    n = len(slots)
+    if strength <= 0.0 or n < 10:
+        return z.astype(np.float64, copy=True)
+
+    betas = estimate_pit_stock_betas(panel, k, slots, lookback_days=beta_lookback)
+    vol = panel.X_stat[k, slots, 6].astype(np.float64)
+    betas = np.where(np.isfinite(betas), betas, 1.0)
+    vol = np.where(np.isfinite(vol), np.clip(vol, -3.0, 3.0), 0.0)
+
+    b_z = np.clip((betas - np.mean(betas)) / (np.std(betas) + 1e-8), -3.0, 3.0)
+    v_z = np.clip((vol - np.mean(vol)) / (np.std(vol) + 1e-8), -3.0, 3.0)
+    S = np.column_stack([b_z, v_z])
+
+    if preserve_industry_neutral:
+        ind = panel.industry_id[k, slots].astype(np.int64)
+        S_w = S.copy()
+        for u in np.unique(ind):
+            grp = ind == u
+            if u >= 0 and int(np.sum(grp)) >= min_group_size:
+                S_w[grp] -= S_w[grp].mean(axis=0, keepdims=True)
+            else:
+                S_w[grp] -= S.mean(axis=0, keepdims=True)
+        S_use = S_w
+    else:
+        S_use = S - S.mean(axis=0, keepdims=True)
+
+    gram = S_use.T @ S_use + ridge_eps * np.eye(S_use.shape[1], dtype=np.float64)
+    theta = np.linalg.solve(gram, S_use.T @ z.astype(np.float64))
+    z_orth = z.astype(np.float64) - float(np.clip(strength, 0.0, 1.0)) * (S_use @ theta)
+    z_std = float(np.std(z_orth))
+    if z_std > 1e-8:
+        z_orth = (z_orth - float(np.mean(z_orth))) / z_std
+    return z_orth
+
+
+def estimate_pit_structured_covariance(
+    panel: V2PanelData,
+    k: int,
+    slot_indices: np.ndarray,
+    lookback_days: int = 120,
+    min_obs: int = 30,
+    annualize_days: float = 252.0,
+    ridge_b: float = 1e-2,
+) -> np.ndarray:
+    """Estimate causal Barra-style structured factor risk model: Sigma = B F B^T + D.
+
+    Factors in B (N x K, strictly PIT at signal date k):
+      - Shenwan L1 industry dummies (grouping rare <3 or missing into residual bucket)
+      - 4 standardized styles: log_float_mv, beta_120d, vol_60d, log_turn_20d
+    Factor covariance F (K x K) uses Ledoit-Wolf shrinkage on trailing daily OLS factor returns.
+    Specific variance D (N x N diagonal) uses trailing idiosyncratic residual variances.
+    """
+    n = len(slot_indices)
+    fallback_var = 0.35 ** 2
+    if n == 0:
+        return np.empty((0, 0), dtype=np.float64)
+
+    s_ret, _ = _pit_daily_returns(panel, k, slot_indices, lookback_days)
+    t_len = s_ret.shape[0]
+    if t_len < min_obs or n < 15:
+        return estimate_pit_covariance(panel, k, slot_indices, lookback_days, min_obs, annualize_days)
+
+    # 1. Build strictly PIT factor exposure matrix B (N x K)
+    ind = panel.industry_id[k, slot_indices].astype(np.int64)
+    uniq, cnts = np.unique(ind, return_counts=True)
+    valid_inds = [int(u) for u, c in zip(uniq, cnts) if u >= 0 and c >= 3]
+    ind_cols = []
+    covered = np.zeros(n, dtype=bool)
+    for u in valid_inds:
+        ind_cols.append((ind == u).astype(np.float64))
+        covered |= (ind == u)
+    if not np.all(covered) or len(ind_cols) == 0:
+        ind_cols.append((~covered).astype(np.float64))
+
+    def _clean_style(arr: np.ndarray) -> np.ndarray:
+        a = np.where(np.isfinite(arr), arr, 0.0).astype(np.float64)
+        a = np.clip(a, -3.0, 3.0)
+        s = float(np.std(a))
+        return (a - float(np.mean(a))) / (s + 1e-8)
+
+    mv = _clean_style(panel.X_stat[k, slot_indices, 4])
+    vol = _clean_style(panel.X_stat[k, slot_indices, 6])
+    betas = estimate_pit_stock_betas(panel, k, slot_indices, lookback_days=lookback_days)
+    beta_s = _clean_style((betas - np.mean(betas)) / (np.std(betas) + 1e-8))
+    turn20 = _clean_style(np.nanmean(panel.X_seq[k, slot_indices, :, 4], axis=1))
+
+    B = np.column_stack(ind_cols + [mv, beta_s, vol, turn20])  # (N, K)
+    k_dim = B.shape[1]
+
+    # 2. Daily cross-sectional factor returns F_daily (T x K)
+    obs = np.isfinite(s_ret)
+    cnt = obs.sum(axis=0)
+    # Impute unobserved stock-days with that day's cross-sectional mean so regression is unbiased
+    day_cnt = np.maximum(obs.sum(axis=1), 1)
+    day_mean = np.where(obs, s_ret, 0.0).sum(axis=1) / day_cnt
+    R_fill = np.where(obs, s_ret, day_mean[:, None])
+
+    proj = np.linalg.solve(B.T @ B + ridge_b * np.eye(k_dim, dtype=np.float64), B.T)  # (K, N)
+    F_daily = R_fill @ proj.T  # (T, K)
+
+    # 3. Ledoit-Wolf shrinkage on low-dim factor covariance F (K x K)
+    F_c = F_daily - F_daily.mean(axis=0, keepdims=True)
+    S_f = (F_c.T @ F_c) / float(t_len)
+    mu_f = float(np.trace(S_f)) / float(k_dim)
+    tgt_f = mu_f * np.eye(k_dim, dtype=np.float64)
+    delta_f = float(np.sum((S_f - tgt_f) ** 2))
+    row_sq_f = np.sum(F_c * F_c, axis=1)
+    phi_f = float(np.mean(row_sq_f ** 2) - float(np.sum(S_f * S_f))) / float(t_len)
+    shrink_f = 1.0 if delta_f <= 1e-18 else float(np.clip(phi_f / delta_f, 0.05, 1.0))
+    F_cov = ((1.0 - shrink_f) * S_f + shrink_f * tgt_f) * annualize_days
+    F_cov = 0.5 * (F_cov + F_cov.T)
+
+    # 4. Idiosyncratic diagonal variance D (N,) computed strictly on observed stock-days
+    resid = s_ret - (F_daily @ B.T)
+    resid_obs = np.where(obs, resid, 0.0)
+    resid_mean = resid_obs.sum(axis=0) / np.maximum(cnt, 1)
+    resid_c = np.where(obs, resid - resid_mean[None, :], 0.0)
+    spec_var = (resid_c * resid_c).sum(axis=0) / np.maximum(cnt - 1, 1) * annualize_days
+
+    valid_col = cnt >= min_obs
+    med_spec = float(np.median(spec_var[valid_col])) if np.any(valid_col) else 0.09
+    spec_var = np.where(valid_col, spec_var, med_spec)
+    # Gentle shrinkage of extreme specific variances toward cross-sectional median
+    spec_var = 0.85 * spec_var + 0.15 * med_spec
+    spec_var = np.clip(spec_var, 0.05 ** 2, 1.20 ** 2)
+
+    sigma = B @ F_cov @ B.T + np.diag(spec_var)
+    sigma = 0.5 * (sigma + sigma.T)
+    idx_diag = np.arange(n)
+    sigma[idx_diag, idx_diag] = np.maximum(sigma[idx_diag, idx_diag], 1e-4)
+    return sigma
+
+
 @dataclass
 class QPResult:
     weights: np.ndarray
@@ -626,6 +776,8 @@ def make_soft_tilt_v2_weight_fn(
     rebalance_stride: int = 1,
     max_stock_weight: float = 0.02,
     apply_max_cap: bool = False,
+    orth_strength: float = 0.0,
+    tilt_mode: str = "linear",
 ) -> WeightFn:
     """
     Create unified rule-based Soft-Tilt WeightFn matching make_soft_tilt_weight_fn exactly at defaults:
@@ -676,11 +828,24 @@ def make_soft_tilt_v2_weight_fn(
             mode=score_std_mode,
         )
         z = z_full[slots]
+        if orth_strength > 0.0:
+            z = orthogonalize_scores_style(
+                z,
+                panel=panel,
+                k=k,
+                slots=slots,
+                beta_lookback=beta_lookback,
+                strength=orth_strength,
+                preserve_industry_neutral=(score_std_mode == "within_industry"),
+            )
 
         wb_full = compute_base_weights(panel, k, vm, method=base_method, float_mv_cap=float_mv_cap)
         wb = wb_full[slots]
 
-        mult = np.clip(1.0 + float(gamma) * z, float(min_mult), float(cap_mult))
+        if tilt_mode == "exp":
+            mult = np.clip(np.exp(float(gamma) * np.clip(z, -2.5, 2.5)), float(min_mult), float(cap_mult))
+        else:
+            mult = np.clip(1.0 + float(gamma) * z, float(min_mult), float(cap_mult))
         if tail_drop_pct is not None and tail_drop_pct > 0.0:
             cut = float(np.percentile(z, float(tail_drop_pct) * 100.0))
             mult = np.where(z > cut, mult, 0.0)
@@ -758,6 +923,8 @@ def make_qp_weight_fn(
     max_stock_weight: float = 0.02,
     clip_z: float = 3.0,
     diag_log: Optional[List[Dict[str, Any]]] = None,
+    cov_mode: str = "ledoit_wolf",
+    orth_strength: float = 0.0,
 ) -> WeightFn:
     """Create Alpha-Risk-Cost ADMM QP WeightFn and log solver diagnostics into diag_log / state."""
     alpha_ema = float(cfg.signal_ema_alpha if ema_alpha is None else ema_alpha)
@@ -800,7 +967,18 @@ def make_qp_weight_fn(
             industry_id=panel.industry_id[k],
             mode=score_std_mode,
         )
-        z = np.clip(z_full[slots], -clip_z, clip_z)
+        z_raw = z_full[slots]
+        if orth_strength > 0.0:
+            z_raw = orthogonalize_scores_style(
+                z_raw,
+                panel=panel,
+                k=k,
+                slots=slots,
+                beta_lookback=beta_lookback,
+                strength=orth_strength,
+                preserve_industry_neutral=(score_std_mode == "within_industry"),
+            )
+        z = np.clip(z_raw, -clip_z, clip_z)
         alpha_vec = float(alpha_scale) * z
 
         wb_full = compute_base_weights(panel, k, mask, method=base_method, float_mv_cap=float_mv_cap)
@@ -821,7 +999,10 @@ def make_qp_weight_fn(
             ub = np.full(len(slots), max_stock_weight, dtype=np.float64)
 
         betas = estimate_pit_stock_betas(panel, k, slots, lookback_days=beta_lookback) if beta_bounds is not None else None
-        sigma = estimate_pit_covariance(panel, k, slots, lookback_days=cov_lookback)
+        if cov_mode == "structured_barra":
+            sigma = estimate_pit_structured_covariance(panel, k, slots, lookback_days=cov_lookback)
+        else:
+            sigma = estimate_pit_covariance(panel, k, slots, lookback_days=cov_lookback)
         ind_sub = panel.industry_id[k, slots]
         ind_mat = _build_ind_matrix(ind_sub) if ind_dev_cap is not None else None
 

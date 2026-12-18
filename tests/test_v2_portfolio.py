@@ -14,11 +14,14 @@ from tscs_alpha.v2.portfolio import (
     compute_base_weights,
     estimate_pit_covariance,
     estimate_pit_stock_betas,
+    estimate_pit_structured_covariance,
     make_qp_weight_fn,
     make_soft_tilt_v2_weight_fn,
+    orthogonalize_scores_style,
     solve_alpha_risk_cost_qp,
     standardize_scores,
 )
+from tscs_alpha.v2.trainer import compute_residual_label_matrices
 
 
 def _make_mock_panel(n_days: int = 160, n_stocks: int = 36, seed: int = 7) -> SimpleNamespace:
@@ -41,6 +44,10 @@ def _make_mock_panel(n_days: int = 160, n_stocks: int = 36, seed: int = 7) -> Si
     sig_eligible[:, -2:] = False  # 2 ineligible stocks
     raw_float_mv = np.tile(rng.uniform(3e9, 4e10, size=n_stocks), (k_len, 1))
     industry_id = np.tile(np.arange(n_stocks) % 4, (k_len, 1)).astype(np.int16)
+    X_stat = rng.normal(0.0, 1.0, size=(k_len, n_stocks, 8)).astype(np.float32)
+    X_seq = rng.normal(0.0, 1.0, size=(k_len, n_stocks, 20, 6)).astype(np.float32)
+    y_raw = rng.normal(0.0, 0.05, size=(k_len, n_stocks)).astype(np.float32)
+    label_valid = np.ones((k_len, n_stocks), dtype=bool)
 
     return SimpleNamespace(
         signal_cal_idx=sig_cal,
@@ -51,6 +58,10 @@ def _make_mock_panel(n_days: int = 160, n_stocks: int = 36, seed: int = 7) -> Si
         industry_id=industry_id,
         hfq_close=hfq_close,
         bench_h00905=bench,
+        X_stat=X_stat,
+        X_seq=X_seq,
+        y_raw=y_raw,
+        label_valid=label_valid,
     )
 
 
@@ -255,6 +266,54 @@ class TestV2Portfolio(unittest.TestCase):
         self.assertAlmostEqual(sum(w_qp.values()), 1.0, places=5)
         self.assertEqual(len(diag_log), 1)
         self.assertLessEqual(diag_log[0]["max_ind_dev"], 0.025 + 5e-4)
+
+    def test_residual_labels_orthogonality_and_no_future_leakage(self) -> None:
+        panel_clean = _make_mock_panel(n_stocks=40, seed=11)
+        panel_corrupt = _make_mock_panel(n_stocks=40, seed=11)
+        sig_idx = int(panel_clean.signal_cal_idx[0])
+        panel_corrupt.hfq_close[sig_idx + 1 :, :] = 99999.0
+        panel_corrupt.bench_h00905[sig_idx + 1 :] = 1e-6
+
+        y_res_c, y_rank_c = compute_residual_label_matrices(panel_clean, include_beta=True, beta_lookback=100)
+        y_res_x, y_rank_x = compute_residual_label_matrices(panel_corrupt, include_beta=True, beta_lookback=100)
+        np.testing.assert_allclose(y_res_c[0], y_res_x[0], atol=1e-6)
+        np.testing.assert_allclose(y_rank_c[0], y_rank_x[0], atol=1e-6)
+
+        # Residual at k=0 must be nearly orthogonal to log_float_mv, vol_60d, beta_120d and industry means
+        res0 = y_res_c[0].astype(np.float64)
+        for u in range(4):
+            self.assertLess(abs(float(np.mean(res0[panel_clean.industry_id[0] == u]))), 1e-3)
+        vol0 = panel_clean.X_stat[0, :, 6].astype(np.float64)
+        self.assertLess(abs(float(np.corrcoef(res0, vol0)[0, 1])), 1e-2)
+
+    def test_signal_style_orthogonalization_and_barra_cov_causal(self) -> None:
+        panel_clean = _make_mock_panel(n_stocks=40, seed=19)
+        panel_corrupt = _make_mock_panel(n_stocks=40, seed=19)
+        sig_idx = int(panel_clean.signal_cal_idx[0])
+        panel_corrupt.hfq_close[sig_idx + 1 :, :] = 88888.0
+        panel_corrupt.bench_h00905[sig_idx + 1 :] = 1e-5
+
+        slots = np.arange(40)
+        betas = estimate_pit_stock_betas(panel_clean, 0, slots, lookback_days=100)
+        vol = panel_clean.X_stat[0, slots, 6].astype(np.float64)
+        # Construct deliberately Beta/Vol-biased raw score
+        raw_s = -1.5 * betas - 1.2 * vol + np.random.default_rng(3).normal(0.0, 0.5, size=40)
+        z_ind = standardize_scores(raw_s, np.ones(40, dtype=bool), industry_id=panel_clean.industry_id[0], mode="within_industry")
+        z_orth = orthogonalize_scores_style(
+            z_ind, panel_clean, 0, slots, beta_lookback=100, strength=1.0, preserve_industry_neutral=True
+        )
+        # Industry means stay zero and correlation with vol/beta drops near zero
+        for u in range(4):
+            self.assertLess(abs(float(np.mean(z_orth[panel_clean.industry_id[0] == u]))), 1e-5)
+        self.assertLess(abs(float(np.corrcoef(z_orth, vol)[0, 1])), 0.15)
+        self.assertLess(abs(float(np.corrcoef(z_orth, betas)[0, 1])), 0.15)
+
+        # Barra structured covariance: symmetric PSD and strictly causal
+        cov_b_clean = estimate_pit_structured_covariance(panel_clean, 0, slots, lookback_days=100)
+        cov_b_corrupt = estimate_pit_structured_covariance(panel_corrupt, 0, slots, lookback_days=100)
+        np.testing.assert_allclose(cov_b_clean, cov_b_corrupt, atol=1e-12)
+        np.testing.assert_allclose(cov_b_clean, cov_b_clean.T, atol=1e-12)
+        self.assertTrue(np.all(np.linalg.eigvalsh(cov_b_clean) > 0.0))
 
 
 if __name__ == "__main__":

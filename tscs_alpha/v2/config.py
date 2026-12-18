@@ -43,6 +43,8 @@ class V2ResearchConfig:
     # Optional feature subset indices for TS-T03 ablation experiments (None = use all)
     seq_feature_indices: Optional[Tuple[int, ...]] = None
     stat_feature_indices: Optional[Tuple[int, ...]] = None
+    # Training target mode: "raw" (original) or "residual_ind_mv_vol_beta" (double-orthogonalized residual label)
+    target_mode: str = "raw"
 
     # Horizon & Rolling Protocol
     horizon_steps: int = 2
@@ -101,6 +103,8 @@ class V2ResearchConfig:
         payload: Dict[str, Any] = {}
         for k, v in asdict(self).items():
             if k in ("output_dir", "cache_path"):
+                continue
+            if k == "target_mode" and v == "raw":
                 continue
             payload[k] = str(v) if isinstance(v, Path) else v
         raw = json.dumps(payload, sort_keys=True, ensure_ascii=False)
