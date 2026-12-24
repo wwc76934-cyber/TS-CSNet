@@ -1,0 +1,37 @@
+{
+  "version": "v0.1-draft-2026-12-24",
+  "status": "to be frozen at TS-T07 kickoff",
+  "questions": {
+    "Q1": "event/announcement DATA adds information beyond V2 (structured numbers)",
+    "Q2": "TEXT adds information beyond the numbers",
+    "Q3": "LLM beats simple text methods"
+  },
+  "periods": {
+    "text_dev": ["2013-01-01", "2021-12-31"],
+    "text_confirm_once": ["2022-01-01", "2025-12-31"],
+    "describe_only": ["2026-01-01", "2026-12-31"],
+    "prospective": ["2027-01-04", null]
+  },
+  "llm_clean_sample_rule": "only announcements published after the model release date (training cutoff not disclosed); final LLM verdict only on prospective sample",
+  "primary_metric": "incremental cost-adjusted IR vs B0prime",
+  "secondary_metric": "incremental RankIC controlling V2 score + industry (Fama-MacBeth, NW)",
+  "experiments": [
+    {"id": "B0", "desc": "frozen V2.0"},
+    {"id": "B0prime", "desc": "V2.0 + corrected evaluation; turnover-constrained and benchmark-fixed variants reported separately"},
+    {"id": "B1", "desc": "+ structured forecast numbers F-S1..F-S4", "answers": "Q1"},
+    {"id": "B2", "desc": "+ dictionary / TF-IDF on change-reason text F-T1, F-T2", "answers": "Q2"},
+    {"id": "B3", "desc": "+ embedding (Qwen3-Embedding-0.6B; control bge-m3) F-E1", "answers": "Q2"},
+    {"id": "B4", "desc": "+ LLM evidence-constrained extraction F-L1 (Qwen3-4B-Instruct-2507)", "answers": "Q3", "gate": "B2 or B3 positive in text_dev"},
+    {"id": "B5", "desc": "+ negative-event risk filter F-R1", "answers": "H3"},
+    {"id": "B6", "desc": "multimodal joint model", "status": "deferred"},
+    {"id": "B7", "desc": "final candidate chosen by pre-registered rule from B1-B5"}
+  ],
+  "placebos": ["P1 random other-firm text", "P2 same firm text shifted one year", "P3 availability +1/+5 trading days",
+               "P4 anonymised text", "P5 numbers-only", "P6 type+timestamp only", "P7 equal-capacity comparison",
+               "P8 missingness indicator", "P9 raw text vs structured extraction"],
+  "event_windows_td": [1, 2, 5, 10, 20, 60],
+  "multiple_testing": "Holm within question family",
+  "search_budget_per_model": 20,
+  "seeds": [42, 102, 202],
+  "decision_thresholds": {"Q1_incremental_IR": 0.15, "Q2_incremental_IR": 0.10, "H3_tail_prob_diff_pp": 3.0, "p_adjusted": 0.05}
+}

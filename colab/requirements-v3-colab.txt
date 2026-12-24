@@ -1,0 +1,9 @@
+# TS-CSNet V3 Colab environment (pinned; verified locally on 2026-12-24 with the embedding smoke test)
+# torch: use the version preinstalled in the Colab runtime (record it in the run manifest)
+transformers==4.57.6
+tokenizers==0.22.2
+huggingface_hub==0.36.2
+safetensors
+pyarrow
+pandas
+pymupdf

@@ -1,0 +1,76 @@
+{
+ "n_index_rows": 42818,
+ "n_unique_documents": 37791,
+ "share_time_00_00": 0.8389929468914943,
+ "time_of_day_top": {
+  "00:00": 35924,
+  "06:30": 1976,
+  "06:35": 552,
+  "06:31": 339,
+  "06:33": 279,
+  "06:32": 196,
+  "06:34": 52,
+  "11:40": 47
+ },
+ "share_time_00_00_by_year": {
+  "2010": 0.0,
+  "2011": 0.0,
+  "2012": 0.049,
+  "2013": 0.94,
+  "2014": 0.909,
+  "2015": 0.902,
+  "2016": 0.883,
+  "2017": 0.908,
+  "2018": 0.882,
+  "2019": 0.895,
+  "2020": 0.914,
+  "2021": 0.912,
+  "2022": 0.929,
+  "2023": 0.931,
+  "2024": 0.938,
+  "2025": 0.957
+ },
+ "dup_same_title_same_day_distinct_ids": 130,
+ "dup_rate": 0.0034399724802201583,
+ "revised_flag_share": 0.05556878621894102,
+ "cancelled_flag_share": 0.0014553729724008362,
+ "category_counts": {
+  "rcjy": 28635,
+  "all": 10745,
+  "ndbg": 1266,
+  "yjyg": 1196,
+  "fxts": 476,
+  "bcgz": 374,
+  "cqdq": 70,
+  "tbclts": 56
+ },
+ "pdf_link_share": 0.9995501574448943,
+ "first_year_by_stock_median": 2010.0,
+ "all_subset_docs_per_stock_year": 107.45,
+ "pe_check": {
+  "reports": 441,
+  "matched": 394,
+  "lag_td_counts": {
+   "-13": 1,
+   "-8": 4,
+   "-5": 3,
+   "-4": 2,
+   "-2": 1,
+   "-1": 3,
+   "0": 375,
+   "6": 2,
+   "7": 1,
+   "10": 2
+  },
+  "share_change_before_publication": 0.03553299492385787,
+  "share_change_on_publication_day": 0.9517766497461929,
+  "share_change_next_day": 0.0
+ },
+ "eastmoney_revision_check": {
+  "pairs": 26,
+  "em_keeps_original_date": 0.3076923076923077,
+  "em_keeps_revision_date": 0.8461538461538461,
+  "em_keeps_both": 0.2692307692307692
+ },
+ "eastmoney_notice_found_in_cninfo_yjyg": 0.8062265163714439
+}

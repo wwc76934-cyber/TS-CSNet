@@ -1,0 +1,62 @@
+{
+ "sample": {
+  "events": 7017,
+  "stocks": 889,
+  "good": 4658,
+  "bad": 2263,
+  "notice_month_share": {
+   "01": 0.204,
+   "02": 0.008,
+   "03": 0.057,
+   "04": 0.228,
+   "05": 0.001,
+   "06": 0.007,
+   "07": 0.154,
+   "08": 0.134,
+   "09": 0.007,
+   "10": 0.198,
+   "11": 0.001,
+   "12": 0.003
+  }
+ },
+ "incremental_fama_macbeth_rank_return": {
+  "coef_score": {
+   "mean": 0.02840401994154419,
+   "nw_t": 16.24042475294643,
+   "periods": 232
+  },
+  "coef_good": {
+   "mean": -0.00872817103448577,
+   "nw_t": -1.0612560207442123,
+   "periods": 232
+  },
+  "coef_bad": {
+   "mean": 0.01806355312780525,
+   "nw_t": 2.2278229956936033,
+   "periods": 232
+  },
+  "ic_amp_among_events": {
+   "mean": 0.010473854172458308,
+   "nw_t": 0.4738955834835533,
+   "periods": 91
+  },
+  "ic_amp_on_resid_events": {
+   "mean": 0.002499798019440874,
+   "nw_t": 0.13208188441425245,
+   "periods": 91
+  },
+  "mean_score_z_good": {
+   "mean": -0.29785948451671973,
+   "nw_t": -6.76407215301221,
+   "periods": 183
+  },
+  "mean_score_z_bad": {
+   "mean": -0.3450691555848398,
+   "nw_t": -4.692391448375285,
+   "periods": 141
+  },
+  "avg_event_stocks_per_rebalance": 29.219827586206897,
+  "share_rebalances_with_20plus_events": 0.41379310344827586
+ },
+ "notes": "EXPLORATORY; 2013-2021 only; Eastmoney keeps latest version only; t-stats cluster by month (event study) or NW over rebalances"
+}

@@ -1,0 +1,47 @@
+{
+ "stock_news_em": {
+  "status": "ERROR",
+  "error": "SSLError: Failed to perform, curl: (35) BoringSSL SSL_connect: Connection closed abruptly (SSL_ERROR_SYSCALL; error queue empty) in connection to search-api-web.eastmoney.com:443. See https://curl.se/libcurl/c/",
+  "sec": 0.2
+ },
+ "stock_irm_cninfo": {
+  "status": "ERROR",
+  "error": "SSLError: HTTPSConnectionPool(host='irm.cninfo.com.cn', port=443): Max retries exceeded with url: /newircs/index/queryKeyboardInfo?_t=1691144074 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_RE",
+  "sec": 1.7
+ },
+ "stock_sns_sseinfo": {
+  "status": "ERROR",
+  "error": "SSLError: HTTPSConnectionPool(host='sns.sseinfo.com', port=443): Max retries exceeded with url: /allcompany.do (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation o",
+  "sec": 0.7
+ },
+ "stock_yjyg_em": {
+  "status": "OK",
+  "rows": 2430,
+  "columns": [
+   "序号",
+   "股票代码",
+   "股票简称",
+   "预测指标",
+   "业绩变动",
+   "预测数值",
+   "业绩变动幅度",
+   "业绩变动原因",
+   "预告类型",
+   "上年同期值",
+   "公告日期"
+  ],
+  "date_col": [
+   "公告日期"
+  ],
+  "date_range": [
+   "2015-04-24",
+   "2016-04-25"
+  ],
+  "sec": 14.7
+ },
+ "stock_info_global_cls": {
+  "status": "ERROR",
+  "error": "AttributeError: stock_info_global_cls 已在 1.20.41 更名为 stock_news_global_cls，请改用 ak.stock_news_global_cls；参数与返回的列也可能有调整，用 ak.interface_info(\"stock_news_global_cls\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#",
+  "sec": 0.0
+ }
+}

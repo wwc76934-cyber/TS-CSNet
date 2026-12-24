@@ -1,0 +1,24 @@
+{
+ "model": "BAAI/bge-small-zh-v1.5",
+ "revision_resolved": "7999e1d3359715c523056ef9478215996d62a620",
+ "device": "cpu",
+ "dtype": "float32",
+ "n_docs": 72,
+ "first_run": {
+  "docs": 72,
+  "chunks": 109,
+  "tokens": 29861,
+  "seconds": 12.579507112503052,
+  "skipped_shards": 0,
+  "errors": 0,
+  "docs_per_s": 5.723594681101424,
+  "tokens_per_s": 2373.781399616245,
+  "final_batch_size": 8
+ },
+ "second_run_skipped_shards": 3,
+ "second_run_docs_processed": 0,
+ "integrity": {
+  "shards": 3,
+  "bad_shards": []
+ }
+}

@@ -1,0 +1,39 @@
+{
+  "v2_engine": {
+    "Days": 3156.0,
+    "Total_Ret": 4.090596029260651,
+    "Bench_Total_Ret": 1.6952559097494135,
+    "Total_Excess_Geo": 0.8887245588987283,
+    "Ann_Excess_Geo": 0.049968882712987384,
+    "Ann_Arith_Excess": 0.04713338775981812,
+    "TE": 0.04443560513894736,
+    "IR": 1.0607121836742173,
+    "Beta": 0.9552780067306782,
+    "CAPM_Alpha_Ann": 0.051863815495314235,
+    "Alpha_IR": 1.2036998081952783,
+    "Beta_Contribution_Ann": -0.004730427735496123,
+    "Rel_MaxDD": -0.10476300061258281,
+    "HAC_t_excess": 3.8570203163677728,
+    "HAC_p_excess": 0.00011477762585587747
+  },
+  "independent_engine": {
+    "Days": 3156.0,
+    "Total_Ret": 4.095764687940945,
+    "Bench_Total_Ret": 1.6952559097494135,
+    "Total_Excess_Geo": 0.8906422464406041,
+    "Ann_Excess_Geo": 0.05005058995152867,
+    "Ann_Arith_Excess": 0.04724755426597652,
+    "TE": 0.044461049533433154,
+    "IR": 1.0626729409625837,
+    "Beta": 0.9558629926972533,
+    "CAPM_Alpha_Ann": 0.051916105648500216,
+    "Alpha_IR": 1.2031875901447386,
+    "Beta_Contribution_Ann": -0.004668551382523704,
+    "Rel_MaxDD": -0.10469906351576619,
+    "HAC_t_excess": 3.8672572121765456,
+    "HAC_p_excess": 0.00011006631962207081
+  },
+  "max_abs_daily_nav_rel_diff": 0.001846186842939579,
+  "turnover_v2_engine_ann": 6.483043887686409,
+  "turnover_independent_ann": 6.480107172401939
+}
