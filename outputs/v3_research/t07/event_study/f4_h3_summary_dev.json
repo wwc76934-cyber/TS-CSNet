@@ -1,0 +1,65 @@
+{
+  "tail_risk_analysis_dev": {
+    "n_high_v2_stock_periods": 57235,
+    "n_high_v2_with_risk_20d": 113,
+    "risk_rate_in_high_v2_pct": 0.197,
+    "mean_ex20_risk": -0.004196179201463233,
+    "mean_ex20_clean": 0.0054734713104219405,
+    "tail_loss_15pct_prob_risk": 0.09734513274336283,
+    "tail_loss_15pct_prob_clean": 0.02667973810440811,
+    "tail_loss_15pct_diff_pp": 7.066539463895472,
+    "tail_loss_10pct_diff_pp": 10.508373166825361,
+    "fwd_vol20_risk": 0.34483965150240614,
+    "fwd_vol20_clean": 0.3596371480481376,
+    "unsellable_lock_rate_risk_pct": 26.380109565950278,
+    "unsellable_lock_rate_clean_pct": 4.973565351353244,
+    "risk_ex20_t_twoway": -0.1560408333050615,
+    "risk_ex20_t_datehac": -0.1549007293941646
+  },
+  "portfolio_treatments_dev": [
+    {
+      "Variant": "H3_NoFilter",
+      "DEV_Net_Excess": 0.07190787171389834,
+      "DEV_IR": 1.634832903307492,
+      "DEV_RelDD": -0.05203662104149598,
+      "DEV_Active_CVaR5": -0.005562055374974901,
+      "DEV_Turnover": 6.65751812070188,
+      "Pair_NetDiff_vs_Base": 0.0,
+      "Pair_IR_Diff": 0.0,
+      "Pair_NW_t": 0.0
+    },
+    {
+      "Variant": "H3_Downweight50",
+      "DEV_Net_Excess": 0.0722078031247535,
+      "DEV_IR": 1.6462894774502161,
+      "DEV_RelDD": -0.05098000737951491,
+      "DEV_Active_CVaR5": -0.0055457306811230265,
+      "DEV_Turnover": 6.666748977489385,
+      "Pair_NetDiff_vs_Base": 0.0003298615993591959,
+      "Pair_IR_Diff": 0.011456574142366671,
+      "Pair_NW_t": 1.0755292287731755
+    },
+    {
+      "Variant": "H3_NoNewEntry",
+      "DEV_Net_Excess": 0.07123553695746665,
+      "DEV_IR": 1.6201182265387388,
+      "DEV_RelDD": -0.05220945037097957,
+      "DEV_Active_CVaR5": -0.0055651150417657174,
+      "DEV_Turnover": 6.656096035409921,
+      "Pair_NetDiff_vs_Base": -0.0006487887992865904,
+      "Pair_IR_Diff": -0.014714676768419865,
+      "Pair_NW_t": -1.2730808888602896
+    },
+    {
+      "Variant": "H3_Exclude",
+      "DEV_Net_Excess": 0.07246816251094423,
+      "DEV_IR": 1.6565251683536604,
+      "DEV_RelDD": -0.049875061003058274,
+      "DEV_Active_CVaR5": -0.005530382820666864,
+      "DEV_Turnover": 6.679716414507007,
+      "Pair_NetDiff_vs_Base": 0.0006243313016461244,
+      "Pair_IR_Diff": 0.02169226504549071,
+      "Pair_NW_t": 0.9601094908579572
+    }
+  ]
+}

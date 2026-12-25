@@ -1,0 +1,101 @@
+{
+  "preregistration_version": "TS-T07-v1.0-FROZEN",
+  "frozen_at": "2026-12-25",
+  "git_base_commit": "014867c8ee7d07068a29af9c3dac467d74d7da18",
+  "branch": "ts/v3-t07-baseline-and-text",
+  "sample_taxonomy": {
+    "DEV": {
+      "range": ["2013-01-01", "2021-12-31"],
+      "label": "DEV / Historical Development",
+      "permitted_use": "Diagnosis, ablation, model/portfolio parameter selection, text exploration (strict label-end <= 2021-12-31)"
+    },
+    "REUSED_EVAL": {
+      "range": ["2022-01-01", "2025-12-31"],
+      "label": "Reused Historical Evaluation (strategy layer) / Untouched Text Confirmation (text layer)",
+      "permitted_use": "For pure-quant portfolio variants: descriptive out-of-DEV verification explicitly marked REUSED (never used for selection). For text hypotheses (E0/H1/H5/H3): STRICTLY HELD UNTOUCHED in TS-T07 pending independent review!"
+    },
+    "PREVIOUSLY_OBSERVED": {
+      "range": ["2026-01-01", "2026-11-23"],
+      "label": "Previously Observed Historical Evaluation",
+      "permitted_use": "Descriptive diagnostics only (especially Beta/Alpha forensics); NEVER used for selection or blind-test claims."
+    },
+    "PROSPECTIVE_OOS": {
+      "range": ["2027-01-04", null],
+      "label": "Prospective Out-of-Sample",
+      "permitted_use": "True blind out-of-sample evaluation via SHA-256 frozen Forward Paper Trading ledger."
+    }
+  },
+  "data_and_feature_versions": {
+    "quant_panel": "v2_panel_20261209_r1 (panel_extended_2009_2025.npz, 1,681 historical CSI 500 constituents)",
+    "frozen_alpha": "A1 residual-label 3-seed TS-CSNet (res_label_oos_scores_13y.npz, NOT retrained in T07)",
+    "benchmark_return": "Official H00905 CSI 500 Total Return Index",
+    "cost_assumptions": {
+      "base": "buy 10bp, sell 20bp (<2023-08-28) / 15bp (>=2023-08-28)",
+      "stress_levels_single_side": [0.0, 0.0010, 0.0015, 0.0020, 0.0030]
+    },
+    "annualization": "242 trading days/year; rf = 0.0",
+    "random_seeds": [42, 102, 202]
+  },
+  "registered_studies": [
+    {
+      "research_id": "T07-R1-TURNOVER",
+      "hypothesis": "Reducing non-informative churn near the 50% drop boundary and tiny weight adjustments via signal smoothing, rebalancing cadence/staggering, rank hysteresis, no-trade region, ADMM QP L1 penalty, or marginal net-benefit gating reduces annualized one-way turnover from 6.48x while preserving >85% of gross active return and improving net IR.",
+      "economic_mechanism": "Garleanu & Pedersen (2013) dynamic trading with slow-decaying alpha (A1 RankIC remains ~9-10% at 20-60d) and Constantinides (1986) / Davis & Norman (1990) No-Trade Region & hysteresis.",
+      "primary_metric": "Paired net IR difference vs B0-Clean on DEV (2013-2021) + walk-forward rolling 3y stability + cost stress (20bp/30bp) robustness",
+      "secondary_metrics": ["Net Ann Geo Excess", "Gross Ann Geo Excess retention ratio", "Ann One-Way Turnover", "Net bps gained per 1x turnover reduced", "Paired active return diff NW t-stat & block-bootstrap 95% CI"],
+      "baseline": "B0 (Frozen V2.0) and B0-Clean (V2.0 with exact <=1.50% industry projection fix)",
+      "candidate_configurations": [
+        "C1_EMA_030", "C1_EMA_020", "C1_EMA_015",
+        "C2_Freq_4w", "C2_Freq_6w", "C2_Staggered_2tranche_4w",
+        "C3_Hyst_40_60", "C3_Hyst_35_65", "C3_NoDrop_G15",
+        "C4_NTR_25bp", "C4_NTR_50bp", "C4_NTR_Rel30pct",
+        "C5_BarraQP_lam3_kap003", "C5_BarraQP_lam3_kap006",
+        "C6_MarginalNetBenefit_Gate",
+        "C_Combo_1_EMA_Hyst_NTR", "C_Combo_2_Stagger_Hyst_NTR", "C_Combo_3_EMA_Hyst_NTR_ExactInd"
+      ],
+      "statistical_tests": "Same-date paired Newey-West HAC (lag=10) + circular block bootstrap (block=20, B=1500) + walk-forward 3y rolling subperiods + neighbor parameter stability",
+      "multiple_testing_correction": "Holm-Bonferroni across single-factor ablation family (m=15)",
+      "selection_rule": "Select at most ONE B0-Efficient candidate on DEV stability (positive or non-inferior DEV net IR, >=30% turnover reduction, >=85% gross excess retention, positive 30bp stress improvement, stable across rolling 3y DEV windows and neighbor perturbations). Never select on 2022-2025 or 2026!",
+      "rejection_rule": "Reject any candidate that loses >25% of DEV gross excess, fails neighbor stability, or underperforms B0-Clean at 20bp/30bp cost stress on DEV.",
+      "compute_budget": "CPU < 15 minutes total"
+    },
+    {
+      "research_id": "T07-R2-RISK-BENCHMARK",
+      "hypothesis": "Ex-post Beta collapse in 2025 (0.779) and 2026 (0.624) stems jointly from low-Beta/low-turnover/low-vol selection tilt, 120d Beta estimation lag, insufficient 35% partial orthogonalization, and float-mv proxy Beta drift (~0.91). Causal ex-ante EWMA/shrunk Beta estimation paired with portfolio-level Beta band control [0.95, 1.05] stabilizes realized Beta near 1.0 without destroying CAPM Alpha.",
+      "economic_mechanism": "Vasicek (1973) Bayesian Beta shrinkage, EWMA fast-adaptation Beta during regime shifts, and index-enhancement active-risk/Beta budgeting.",
+      "primary_metric": "Ex-post Beta tracking accuracy (|Beta - 1.0| across rolling 1y windows) and CAPM Alpha / Net IR trade-off on DEV (2013-2021)",
+      "secondary_metrics": ["Ex-ante vs ex-post Beta RMSE", "Annual CAPM Alpha", "Tracking Error", "Rel MaxDD", "Turnover impact", "Max industry deviation <= 1.50%", "Proxy tracking error vs H00905"],
+      "baseline": "B0-Clean and B0-Efficient",
+      "candidate_configurations": [
+        "D_BetaEst_60d", "D_BetaEst_120d_Vasicek", "D_BetaEst_240d_Vasicek", "D_BetaEst_EWMA_hl40",
+        "D_BetaCtrl_Orth75", "D_BetaCtrl_Orth100", "D_BetaCtrl_Band_095_105_Soft", "D_BetaCtrl_Band_095_105_Hard", "D_BetaCtrl_Band_097_103_Hard", "D_BetaCtrl_BarraQP_BetaBand",
+        "D_Style_LowTurnOrth35", "D_Style_LowTurnOrth70",
+        "D_Proxy_Equal", "D_Proxy_LegacyExp", "D_Proxy_FloatMV_Uncapped", "D_Proxy_FloatMV_Cap2", "D_Proxy_CSI_Tiered_Approx", "D_Proxy_SemiAnnual_Drifted"
+      ],
+      "statistical_tests": "Rolling ex-ante vs ex-post Beta error, paired NW HAC & block bootstrap vs B0-Clean/B0-Efficient, Barra style attribution decomposition",
+      "multiple_testing_correction": "Holm-Bonferroni within Beta control family",
+      "selection_rule": "Include Beta control in B0-Prime ONLY if it stabilizes ex-post Beta across DEV rolling windows without severe CAPM Alpha degradation or turnover explosion.",
+      "rejection_rule": "Reject if Beta control degrades DEV CAPM Alpha IR by >20% or fails to tighten ex-post Beta error.",
+      "compute_budget": "CPU < 20 minutes total"
+    },
+    {
+      "research_id": "T07-R3-EVENTS-TEXT-DEV",
+      "hypothesis": "After fixing A1-A5 defects: (E0) structured earnings forecast numbers add weak incremental biweekly value beyond V2; (H1) earnings change-reason semantics (sustainable operating drivers vs one-off/non-recurring items) add incremental value beyond forecast numbers and V2; (H5) exempting positive-forecast / operating-improvement stocks from V2's 50% tail drop improves risk-adjusted performance even after controlling for size/Beta/volatility/turnover/Active Share; (H3) severe risk announcements predict tail losses among high-V2 stocks.",
+      "economic_mechanism": "Post-Earnings Announcement Drift (Ball & Brown 1968; Bernard & Thomas 1989; Truong 2011), earnings persistence/accruals quality (Sloan 1996), textual surprise drift (Chen, Kelly & Xiu 2026), and V2's systematic penalization of high-volatility/high-turnover event stocks.",
+      "primary_metric": "DEV (2013-2021, strict label-end <= 2021-12-31) matched-estimand incremental CAR, identifiable Fama-MacBeth slope, incremental RankIC controlling V2 + industry + style, and controlled portfolio paired IR diff",
+      "secondary_metrics": ["Two-way clustered & horizon-HAC t-stats", "Buildable calendar-time event portfolio net return", "Future operating metric predictability (next-period ROE/EPS change)", "H5 controlled counterfactual gap (B4/B5 vs B1/B2/B3)", "H3 tail-loss probability reduction"],
+      "baseline": "V2 frozen score (A1) + B1 structured forecast numbers",
+      "candidate_configurations": [
+        "E0_Structured_004_and_005",
+        "H1_B1_Structured", "H1_B2_Lexicon", "H1_B3_TFIDF_Ridge_WalkForward", "H1_B4_FrozenEmbedding_Interface",
+        "H5_B0_Drop50", "H5_B1_UniformLowerDrop", "H5_B2_RandomMatchedExemption", "H5_B3_AnyNoticeExemption", "H5_B4_GoodForecastExemption", "H5_B5_OperatingDriverExemption",
+        "H3_Risk_NoFilter", "H3_Risk_Downweight50", "H3_Risk_NoNewEntry", "H3_Risk_Exclude"
+      ],
+      "statistical_tests": "Matched Event/Date/Month/Buildable-Portfolio inference; identifiable Fama-MacBeth with NaN for unidentified columns; P1/P2/P3/P8 placebos; Holm-Bonferroni within each hypothesis family",
+      "multiple_testing_correction": "Holm-Bonferroni within each hypothesis family (E0, H1, H5, H3)",
+      "selection_rule": "Exploratory DEV-only gate: advance to 2022-2025 one-shot text confirmation ONLY after independent TS-T07 review AND DEV incremental t > 2.0 surviving P1-P3 placebos.",
+      "rejection_rule": "If DEV incremental t < 2.0 or fails matched-style placebo (H5-B2/B3) or lag-1 sensitivity (P3), mark hypothesis NOT SUPPORTED / REJECTED in DEV and record honestly.",
+      "compute_budget": "Local CPU < 20 minutes; Colab GPU package prepared separately (80 CU budget safeguarded)"
+    }
+  ]
+}

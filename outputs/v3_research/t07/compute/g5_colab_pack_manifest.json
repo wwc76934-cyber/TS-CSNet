@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-25 12:03:07",
+  "upload_dir": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t07\\colab_upload",
+  "privacy_guarantee": "Public corporate disclosures only; zero prices, zero private data, zero credentials.",
+  "corpora": {
+    "corpus_em_reasons_2010_2025_csi500.jsonl": {
+      "file": "corpus_em_reasons_2010_2025_csi500.jsonl",
+      "n_docs": 28656,
+      "bytes": 23616131,
+      "size_mb": 23.616,
+      "sha256": "8c4a593fcae0e06c2195169f152fa9c61de68a48683bb792bc0a4f93bd2e7d92"
+    },
+    "corpus_em_reasons_2010_2025_anonymized.jsonl": {
+      "file": "corpus_em_reasons_2010_2025_anonymized.jsonl",
+      "n_docs": 28656,
+      "bytes": 22055638,
+      "size_mb": 22.056,
+      "sha256": "2ef48cfe0c43822be0423e54cb0eff76d45b6765fdc79c5c445be1856e5f6e25"
+    },
+    "corpus_em_reasons_2026_isolated.jsonl": {
+      "file": "corpus_em_reasons_2026_isolated.jsonl",
+      "n_docs": 1625,
+      "bytes": 1672307,
+      "size_mb": 1.672,
+      "sha256": "1e64eacc9a550ce0ffbd02e8e4632824c4c99cb45ae71a88739ba57df222bc1b"
+    },
+    "corpus_cninfo_pdfs_parsed.jsonl": {
+      "file": "corpus_cninfo_pdfs_parsed.jsonl",
+      "n_docs": 367,
+      "bytes": 5766361,
+      "size_mb": 5.766,
+      "sha256": "924b0e34a973c56ef10dc2889f88cbb3fbbdd870e6083ba5312c37fff9c931d9"
+    },
+    "corpus_llm_audit_200.jsonl": {
+      "file": "corpus_llm_audit_200.jsonl",
+      "n_docs": 300,
+      "bytes": 227037,
+      "size_mb": 0.227,
+      "sha256": "1a403f272c1fa243a016d63fefdd1a561cb2558e82c5c92892bd876ad9a8a3b7"
+    }
+  }
+}

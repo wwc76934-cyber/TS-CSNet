@@ -1,0 +1,19 @@
+{
+  "audit_item": "T07-A1",
+  "t06_2012_2021_raw_rows": 66504,
+  "t06_2012_2021_exact_duplicates": 4096,
+  "t06_2012_2021_deduped_rows": 62408,
+  "t06_dup_groups_cross_page": 4096,
+  "t06_dup_groups_same_page": 0,
+  "t07_2012_2021_api_reported_sum": 66504,
+  "t07_2012_2021_fixed_unique_rows": 66504,
+  "t07_2012_2021_exact_duplicates_during_fetch": 0,
+  "t07_2012_2021_complete_shards": 40,
+  "t07_2012_2021_total_shards": 40,
+  "recovered_missing_records_vs_t06_dedup": 4096,
+  "recovered_in_csi500_historical_pool": 1460,
+  "keys_only_in_t06_e_g_vendor_updated": 0,
+  "t07_full_2010_2026_rows": 97471,
+  "root_cause": "Single-key non-deterministic sort (NOTICE_DATE DESC) caused SQL pagination tie-breaks to shift rows across pages, producing 4,096 cross-page duplicates AND silently dropping thousands of real records.",
+  "fix_verified": true
+}

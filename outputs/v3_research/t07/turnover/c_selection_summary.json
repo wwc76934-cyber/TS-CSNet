@@ -1,0 +1,14 @@
+{
+  "best_dev_qualified_variant": "C_Combo_1_EMA030_Hyst35_65",
+  "b0_clean_dev_ir": 1.634832903307492,
+  "b0_clean_dev_turnover": 6.65751812070188,
+  "b0_clean_dev_gross_excess": 0.09356544529049882,
+  "neighbor_dev_ir_min": 1.3595000354404578,
+  "neighbor_dev_ir_max": 1.5564445600288679,
+  "neighbor_dev_ir_std": 0.054837433154505316,
+  "neighbor_dev_to_range": [
+    2.327572057818477,
+    4.7847936455007165
+  ],
+  "elapsed_s": 1586.2
+}

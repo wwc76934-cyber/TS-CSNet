@@ -1,0 +1,53 @@
+{
+  "n_selected": 195,
+  "n_downloaded_valid_pdf": 195,
+  "n_parse_ok": 195,
+  "parse_success_rate": 1.0,
+  "empty_text_rate": 0.0,
+  "mean_garbled_rate": 0.000113,
+  "stock_code_first2_pages_rate": 0.9949,
+  "yjyg_reason_section_extracted_rate": 0.675,
+  "yjyg_mentions_non_recurring_rate": 0.425,
+  "by_era": {
+    "2010_2014": {
+      "n": 80,
+      "parse_ok_rate": 1.0,
+      "median_chars": 818.5,
+      "median_pages": 2.0
+    },
+    "2015_2019": {
+      "n": 64,
+      "parse_ok_rate": 1.0,
+      "median_chars": 947.5,
+      "median_pages": 2.0
+    },
+    "2020_2025": {
+      "n": 51,
+      "parse_ok_rate": 1.0,
+      "median_chars": 1209.0,
+      "median_pages": 2.0
+    }
+  },
+  "by_category": {
+    "bcgz": {
+      "n": 20,
+      "parse_ok_rate": 1.0,
+      "median_chars": 842.0
+    },
+    "fxts": {
+      "n": 35,
+      "parse_ok_rate": 1.0,
+      "median_chars": 1167.0
+    },
+    "tbclts": {
+      "n": 20,
+      "parse_ok_rate": 1.0,
+      "median_chars": 1402.0
+    },
+    "yjyg": {
+      "n": 120,
+      "parse_ok_rate": 1.0,
+      "median_chars": 870.0
+    }
+  }
+}

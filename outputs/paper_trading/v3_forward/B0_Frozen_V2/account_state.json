@@ -1,0 +1,14 @@
+{
+  "strategy_id": "B0_Frozen_V2",
+  "record_type": "FORWARD_PAPER_V3",
+  "initial_capital": 1000000.0,
+  "cash": 1000000.0,
+  "positions": {},
+  "total_equity": 1000000.0,
+  "nav": 1.0,
+  "bench_base_close": null,
+  "bench_nav": 1.0,
+  "cumulative_fees": 0.0,
+  "last_exec_date": null,
+  "last_val_date": null
+}

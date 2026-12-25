@@ -1,0 +1,15 @@
+{
+  "sample_security_id": "sz.000557",
+  "asof": "2018-06-30",
+  "docs_table_rows_total": 85611,
+  "events_table_rows_total": 52973,
+  "forecasts_table_rows_total": 122992,
+  "features_table_rows_total": 92103,
+  "query_docs_returned": 0,
+  "query_events_returned": 0,
+  "query_latest_forecast_status": "OK_WITH_TEXT",
+  "query_latest_forecast_notice_date": "2018-04-13",
+  "query_features_returned": 1,
+  "post_asof_leakage_count": 0,
+  "passed": true
+}

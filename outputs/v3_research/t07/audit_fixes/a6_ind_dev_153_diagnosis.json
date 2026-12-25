@@ -1,0 +1,10 @@
+{
+  "n_rebalances": 333,
+  "target_pretrade_avg_max_ind_dev": 0.014405948371176393,
+  "target_pretrade_max_ind_dev": 0.015000099971755824,
+  "target_pretrade_exceed_150bp_count": 0,
+  "posttrade_realized_avg_max_ind_dev": 0.015281305261419506,
+  "posttrade_realized_max_ind_dev": 0.039007381681863754,
+  "posttrade_exceed_150bp_count": 176,
+  "root_cause": "EMPIRICALLY VERIFIED: Pre-trade target weights obey the 1.50% cap tightly (avg max dev = 1.441%, max = 1.50001%, 0/333 exceedances above 1.5001%). The reported 1.528% average max industry deviation (176/333 rebalances > 1.50%, peaking at 3.90%) occurs strictly POST-TRADE due to: (1) locked unsellable holdings (suspended or limit-down at open) preventing trims, (2) unbuyable target buys (limit-up or suspended at open) leaving cash and distorting realized equity industry shares when re-normalized, and (3) non-member locked names carried over from prior periods."
+}

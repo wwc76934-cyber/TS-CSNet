@@ -1,0 +1,19 @@
+{
+  "strategy_id": "B0_Frozen_V2",
+  "strategy_version": "TS-CSNet-V3-T07",
+  "record_type": "FORWARD_PAPER_V3",
+  "config_hash": "77beb43d70628b9397e43f26bcca7f9e43e44de70bbe87c2b8dac1dc7f4c149d",
+  "config": {
+    "type": "frozen_v2",
+    "ema_alpha": 0.5,
+    "tail_drop_pct": 0.5,
+    "orth": 0.35,
+    "ind_cap": 0.015,
+    "exact_ind": false
+  },
+  "git_commit": "014867c8ee7d07068a29af9c3dac467d74d7da18",
+  "initial_capital": 1000000.0,
+  "created_at_bj": "2026-12-25 11:36:00",
+  "status": "FROZEN_AWAITING_FORWARD_TRADING",
+  "note": "Zero historical replay records permitted in this ledger."
+}

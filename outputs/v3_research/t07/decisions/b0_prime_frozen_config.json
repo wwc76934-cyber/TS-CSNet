@@ -1,0 +1,20 @@
+{
+  "selected_b0_prime": "B0_Prime_C_DeepEff_HardBeta",
+  "selection_basis": "Strictly DEV (2013-2021) multi-objective trade-off (cost-stressed IR, turnover reduction, ex-ante Beta control, exact <=1.50% pre-trade industry cap); 2022-2025 & 2026 reported purely for transparent out-of-DEV verification.",
+  "config": {
+    "type": "b0_prime_cand",
+    "ema_alpha": 0.3,
+    "hyst_buy_pct": 0.65,
+    "hyst_sell_pct": 0.35,
+    "ntr_rel": 0.2,
+    "beta_method": "ewma_shrunk",
+    "beta_bounds": [
+      0.95,
+      1.05
+    ],
+    "beta_ctrl_mode": "hard_qp",
+    "exact_ind": true
+  },
+  "git_commit": "014867c8ee7d07068a29af9c3dac467d74d7da18",
+  "frozen_at": "2026-12-25 11:36:00"
+}

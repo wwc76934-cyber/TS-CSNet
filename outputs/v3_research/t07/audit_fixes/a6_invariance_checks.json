@@ -1,0 +1,14 @@
+{
+  "time_truncation_2013_2018_vs_2013_2025": {
+    "days_compared": 1457,
+    "max_abs_nav_diff": 0.0,
+    "max_abs_turnover_diff": 0.0,
+    "passed": true
+  },
+  "future_data_mutation_invariance_post_2018": {
+    "days_compared": 1457,
+    "max_abs_nav_diff": 0.0,
+    "max_l1_target_weight_diff": 0.0,
+    "passed": true
+  }
+}

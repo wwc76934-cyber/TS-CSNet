@@ -1,0 +1,70 @@
+{
+  "audit_item": "T07-A4",
+  "t06_buggy_baseline": {
+    "method": "blind 200-day lookback without report_period matching (matched Q3 revisions to H1 originals!)",
+    "pairs_reported": 26,
+    "em_keeps_original_date_reported": 0.3077,
+    "em_missing_original_reported": 0.6923
+  },
+  "t07_sample48_reverified": {
+    "total_revision_filings": 52,
+    "match_confidence_counts": {
+      "HIGH_CONFIDENCE_CANDIDATE": 22,
+      "ORIGINAL_MISSING": 21,
+      "UNMATCHED": 5,
+      "CONFIRMED_MATCH": 2,
+      "ORIGINAL_EMBEDDED_IN_PERIODIC": 2
+    },
+    "confirmed_or_high_conf_pairs": 24,
+    "among_confirmed_pairs_em_has_original_rate": 0.5,
+    "among_confirmed_pairs_em_has_revision_rate": 0.75,
+    "among_confirmed_pairs_em_has_both_rate": 0.375,
+    "among_confirmed_pairs_em_missing_original_rate": 0.5
+  },
+  "t07_full_universe_reverified": {
+    "total_revision_filings": 2456,
+    "match_confidence_counts": {
+      "ORIGINAL_MISSING": 1614,
+      "HIGH_CONFIDENCE_CANDIDATE": 625,
+      "UNMATCHED": 183,
+      "ORIGINAL_EMBEDDED_IN_PERIODIC": 28,
+      "CONFIRMED_MATCH": 6
+    },
+    "confirmed_or_high_conf_pairs": 631,
+    "among_confirmed_pairs_em_has_original_rate": 0.29,
+    "among_confirmed_pairs_em_has_revision_rate": 0.7448,
+    "among_confirmed_pairs_em_has_both_rate": 0.2108,
+    "among_confirmed_pairs_em_missing_original_rate": 0.71
+  },
+  "full_forecast_chain_status_counts": {
+    "FINAL_ONLY": 24016,
+    "ORIGINAL_MISSING": 1642,
+    "ORIGINAL": 979,
+    "REVISION_1": 799,
+    "CORRECTION_1": 230,
+    "UNMATCHED": 183,
+    "REVISION_2": 110,
+    "REVISION_3": 26,
+    "CANCELLED_NO_PARENT": 22,
+    "CORRECTION_2": 12,
+    "REVISION_4": 6,
+    "CORRECTION_3": 5,
+    "CANCELLED": 2,
+    "REVISION_5": 1,
+    "REVISION_6": 1,
+    "CORRECTION_5": 1,
+    "CORRECTION_6": 1,
+    "CORRECTION_4": 1
+  },
+  "full_forecast_match_confidence_counts": {
+    "FINAL_ONLY": 20390,
+    "UNPARSED_PERIOD": 3639,
+    "ORIGINAL_MISSING": 1636,
+    "HIGH_CONFIDENCE_CANDIDATE": 1189,
+    "CONFIRMED_ROOT": 966,
+    "UNMATCHED": 183,
+    "ORIGINAL_EMBEDDED_IN_PERIODIC": 28,
+    "CONFIRMED_MATCH": 6
+  },
+  "report_period_parse_rate_among_forecasts": 0.8637
+}

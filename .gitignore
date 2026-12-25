@@ -14,6 +14,7 @@ outputs/paper_trading/**/txn_state.json
 outputs/v2_research/**/panel_*.npz
 outputs/v2_research/**/*.pt
 outputs/v2_research/**/checkpoints/
+outputs/v3_research/t07/event_study/e0_remediated_events_dev_2013_2021.csv
 *.tmp
 
 # OS / IDE clutter
