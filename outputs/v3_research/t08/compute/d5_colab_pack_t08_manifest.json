@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-25 12:44:08",
+  "upload_dir": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_upload",
+  "drive_target_dir": "MyDrive/tscs_v3/t08_pack/",
+  "total_size_mb": 76.74,
+  "privacy_guarantee": "100% public corporate disclosures + self-contained open code zip; ZERO prices, ZERO private data, ZERO credentials.",
+  "corpora": {
+    "tscs_v3_colab_code.zip": {
+      "file": "tscs_v3_colab_code.zip",
+      "n_files": 7,
+      "bytes": 12186,
+      "size_mb": 0.0122,
+      "sha256": "2215d238bd94a988c7d5c8ad6a9a6a0057883f40c4d2dc0dde6377248336718b"
+    },
+    "corpus_em_reasons_2010_2025_csi500.jsonl": {
+      "file": "corpus_em_reasons_2010_2025_csi500.jsonl",
+      "n_docs": 28656,
+      "bytes": 23616131,
+      "size_mb": 23.616,
+      "sha256": "8c4a593fcae0e06c2195169f152fa9c61de68a48683bb792bc0a4f93bd2e7d92"
+    },
+    "corpus_em_reasons_2010_2025_anonymized.jsonl": {
+      "file": "corpus_em_reasons_2010_2025_anonymized.jsonl",
+      "n_docs": 28656,
+      "bytes": 22055638,
+      "size_mb": 22.056,
+      "sha256": "2ef48cfe0c43822be0423e54cb0eff76d45b6765fdc79c5c445be1856e5f6e25"
+    },
+    "corpus_em_reasons_2026_isolated.jsonl": {
+      "file": "corpus_em_reasons_2026_isolated.jsonl",
+      "n_docs": 1625,
+      "bytes": 1672307,
+      "size_mb": 1.672,
+      "sha256": "1e64eacc9a550ce0ffbd02e8e4632824c4c99cb45ae71a88739ba57df222bc1b"
+    },
+    "corpus_cninfo_pdfs_parsed.jsonl": {
+      "file": "corpus_cninfo_pdfs_parsed.jsonl",
+      "n_docs": 367,
+      "bytes": 5766361,
+      "size_mb": 5.766,
+      "sha256": "924b0e34a973c56ef10dc2889f88cbb3fbbdd870e6083ba5312c37fff9c931d9"
+    },
+    "corpus_em_reasons_2010_2025_denumeric.jsonl": {
+      "file": "corpus_em_reasons_2010_2025_denumeric.jsonl",
+      "n_docs": 28656,
+      "bytes": 21934397,
+      "size_mb": 21.934,
+      "sha256": "cc4680e7d9fd1c16b11e20bd59b406ff4563d211cf56f72baf3a10bbe5c330bb"
+    },
+    "corpus_risk_notices_dev_2013_2021.jsonl": {
+      "file": "corpus_risk_notices_dev_2013_2021.jsonl",
+      "n_docs": 3599,
+      "bytes": 1351125,
+      "size_mb": 1.351,
+      "sha256": "f5c6c66069345bdb6c8312c3a4a3051b3f3e15516403f49126a66a6b47c22391"
+    },
+    "corpus_llm_audit_t08_400.jsonl": {
+      "file": "corpus_llm_audit_t08_400.jsonl",
+      "n_docs": 400,
+      "bytes": 335881,
+      "size_mb": 0.336,
+      "sha256": "2dc44d2dde350f974f4707e265e3c4505b4b313d50dd3efc61e902b0f2837b22"
+    }
+  }
+}

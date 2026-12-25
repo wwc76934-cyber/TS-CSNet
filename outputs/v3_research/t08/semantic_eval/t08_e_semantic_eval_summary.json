@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-12-25 13:21:29",
+  "local_embedding_model": "BAAI/bge-small-zh-v1.5",
+  "local_embedding_release_date": "2023-09-12",
+  "pretraining_contamination_warning": "BAAI/bge-small-zh-v1.5 was released on 2023-09-12 (after 2013-2021 DEV). Must carry PRETRAINING_CONTAMINATION_RISK=TRUE; P4/P5/Counterfactual/Identity-Swap audits quantify sensitivity.",
+  "colab_llm_status": "PENDING_USER_COLAB_EXECUTION (pack & audited notebooks delivered in T08-D5; auto-import hook ready)",
+  "e3_review_pack_rows": 100,
+  "e3_review_strata_counts": {
+    "01_main_business_growth": 10,
+    "02_profit_decline": 10,
+    "03_one_off_gains": 10,
+    "04_multi_driver_mixed": 10,
+    "05_turnaround_to_profit": 10,
+    "06_loss_expansion_or_first_loss": 10,
+    "07_forecast_revision": 10,
+    "08_negation_expressions": 10,
+    "09_operating_risk_impairment": 10,
+    "10_insufficient_or_short": 10
+  },
+  "e4_rule_baseline_4level_metrics": {
+    "n_docs": 400,
+    "level1_json_valid_rate": 1.0,
+    "level2_schema_valid_rate": 1.0,
+    "level2b_field_completeness": 1.0,
+    "level3_citation_exists_rate": 1.0,
+    "level3b_exact_offset_rate": 1.0,
+    "level4_semantic_consistency_rate": 1.0,
+    "counterfactual_driver_swap_rule_shift": -0.0373,
+    "identity_swap_rule_exact_invariance_rate": 1.0
+  },
+  "e5_local_embedding_contamination_audit": {
+    "p4_anonymized_vs_orig": {
+      "n_pairs": 50,
+      "mean_cosine_sim": 0.9879,
+      "p10_cosine_sim": 0.9613,
+      "mean_quality_axis_orig": 0.0921,
+      "mean_quality_axis_pert": 0.0877,
+      "mean_quality_axis_shift": -0.0044,
+      "axis_rank_corr": 0.9934,
+      "drop_on_perturbation_rate": 0.38
+    },
+    "p5_denumeric_vs_orig": {
+      "n_pairs": 50,
+      "mean_cosine_sim": 0.9688,
+      "p10_cosine_sim": 0.9198,
+      "mean_quality_axis_orig": 0.0921,
+      "mean_quality_axis_pert": 0.0844,
+      "mean_quality_axis_shift": -0.0077,
+      "axis_rank_corr": 0.9761,
+      "drop_on_perturbation_rate": 0.56
+    },
+    "counterfactual_driver_swap_vs_orig": {
+      "n_pairs": 50,
+      "mean_cosine_sim": 0.9341,
+      "p10_cosine_sim": 0.8703,
+      "mean_quality_axis_orig": 0.0921,
+      "mean_quality_axis_pert": 0.0393,
+      "mean_quality_axis_shift": -0.0527,
+      "axis_rank_corr": 0.5698,
+      "drop_on_perturbation_rate": 0.78
+    },
+    "e5_identity_swap_vs_orig": {
+      "n_pairs": 50,
+      "mean_cosine_sim": 0.9879,
+      "p10_cosine_sim": 0.9613,
+      "mean_quality_axis_orig": 0.0921,
+      "mean_quality_axis_pert": 0.0877,
+      "mean_quality_axis_shift": -0.0044,
+      "axis_rank_corr": 0.9934,
+      "drop_on_perturbation_rate": 0.38
+    }
+  },
+  "local_embedding_manifests": {
+    "orig": {
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "model_revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "model_release_date": "2023-09-12",
+      "pretraining_contamination_risk_on_2013_2021": true,
+      "pooling": "cls",
+      "padding_side": "right",
+      "max_length": 256,
+      "normalization": "l2",
+      "embedding_dimension": 512,
+      "n_docs": 7041,
+      "elapsed_sec": 271.88,
+      "docs_per_sec": 25.9,
+      "created_at": "2026-12-25 13:10:03",
+      "document_ids_sha256": "8b82a1506cfae1e4a1041573752a8b70d9de149e566908bf3504c2099fe1fc1f",
+      "partition": "DEV_2013_2021_ONLY",
+      "variant": "orig"
+    },
+    "p4_anon": {
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "model_revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "model_release_date": "2023-09-12",
+      "pretraining_contamination_risk_on_2013_2021": true,
+      "pooling": "cls",
+      "padding_side": "right",
+      "max_length": 256,
+      "normalization": "l2",
+      "embedding_dimension": 512,
+      "n_docs": 7041,
+      "elapsed_sec": 288.61,
+      "docs_per_sec": 24.4,
+      "created_at": "2026-12-25 13:14:52",
+      "document_ids_sha256": "8b82a1506cfae1e4a1041573752a8b70d9de149e566908bf3504c2099fe1fc1f",
+      "partition": "DEV_2013_2021_ONLY",
+      "variant": "p4_anon"
+    },
+    "p5_denum": {
+      "model_id": "BAAI/bge-small-zh-v1.5",
+      "model_revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "model_release_date": "2023-09-12",
+      "pretraining_contamination_risk_on_2013_2021": true,
+      "pooling": "cls",
+      "padding_side": "right",
+      "max_length": 256,
+      "normalization": "l2",
+      "embedding_dimension": 512,
+      "n_docs": 7041,
+      "elapsed_sec": 293.13,
+      "docs_per_sec": 24.0,
+      "created_at": "2026-12-25 13:19:45",
+      "document_ids_sha256": "8b82a1506cfae1e4a1041573752a8b70d9de149e566908bf3504c2099fe1fc1f",
+      "partition": "DEV_2013_2021_ONLY",
+      "variant": "p5_denum"
+    }
+  }
+}

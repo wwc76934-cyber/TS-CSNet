@@ -1,0 +1,14 @@
+Placebo_ID,Description,Standalone_Q_IC,Standalone_NW_t,Combined_Q_IC,Delta_IC_vs_M3,Delta_NW_t,Delta_NW_p
+REF_Real_Text_TFIDF,Unperturbed real change_reason text,0.21456,9.514,0.36225,-0.00389,-1.813,0.06989
+P1_SameIndQuarter_Mismatch_10seeds,"Random text swap strictly within (industry, quarter) x10 seeds",0.00387,0.228,0.36151,-0.00463,-2.311,0.4
+P2_SameCompany_Historical,Replace with same firm's >=120d older text,0.0064,0.275,0.3625,-0.00364,-1.407,0.15933
+P3_Delayed_Timing_Note,Fundamental Q_{t+1} label invariant to +1td delay; return +1/+2td delay tested directly in TS-T08-G2/G3,0.21456,9.514,0.36225,-0.00389,-1.813,0.06989
+P4_Entity_Anonymized,"Mask firm name, stock code & years",0.21697,9.444,0.36284,-0.0033,-1.319,0.1872
+P5_DeNumeric_PureSem,"Strip all numbers, percentages & amounts",0.2121,10.286,0.36228,-0.00386,-1.671,0.09464
+P6_Numbers_Only,"Keep ONLY numeric tokens & units, strip prose",0.01186,0.994,0.36507,-0.00107,-0.627,0.53064
+P7_Shuffled_Syntax,Shuffle 2-char chunks inside each document,0.1969,9.798,0.36521,-0.00093,-0.487,0.62616
+P8_Length_Boilerplate,Replace text with length-matched generic boilerplate,0.02105,1.209,0.36524,-0.0009,-1.088,0.27648
+P9_Forecast_NoText_Zero,Pure structured numeric M3 baseline (zero text),0.0,0.0,0.36614,0.0,0.0,1.0
+P10_Label_Permutation_10seeds,Permute target labels inside training x10 seeds (null check),0.00069,0.021,0.36043,-0.00571,-2.125,0.1
+P11_Stale_Text_Gt1Yr,Replace with same firm's >365d old text,0.00182,0.104,0.36391,-0.00223,-0.775,0.43853
+P12_High_Missingness_50pct,Randomly drop 50% of texts to missing,0.13765,5.595,0.36613,-1e-05,-0.004,0.99703

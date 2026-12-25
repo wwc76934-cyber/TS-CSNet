@@ -56,9 +56,13 @@ class EmbeddingRunner:
         self.model = AutoModel.from_pretrained(model_id, revision=revision, torch_dtype=tdtype).to(self.device).eval()
         self.model_id, self.revision = model_id, revision
         self.resolved_revision = getattr(self.model.config, "_commit_hash", None) or revision
+        self.tokenizer_revision = getattr(self.tok, "init_kwargs", {}).get("revision") or self.resolved_revision
+        self.embedding_dimension = int(getattr(self.model.config, "hidden_size", 0) or 0)
         self.max_len, self.overlap, self.pooling = max_len, overlap, pooling
         self.batch_size, self.instruction, self.shard_docs = batch_size, instruction, shard_docs
         self.dtype_name = str(tdtype).replace("torch.", "")
+        self.chunking_version = f"tok_slide_v1_max{max_len}_ov{overlap}"
+        self.normalization = "l2"
         self.out = Path(out_dir)
         self.out.mkdir(parents=True, exist_ok=True)
 
@@ -115,10 +119,27 @@ class EmbeddingRunner:
         import pandas as pd
 
         fp = data_fingerprint(docs)
-        manifest = {"model_id": self.model_id, "revision_requested": self.revision,
-                    "revision_resolved": self.resolved_revision, "dtype": self.dtype_name, "pooling": self.pooling,
-                    "max_len": self.max_len, "overlap": self.overlap, "instruction": self.instruction,
-                    "data_fingerprint": fp, "n_docs": len(docs), "device": self.device}
+        parts = sorted({str(d.get("split_partition", "unspecified")) for d in docs})
+        manifest = {
+            "model_id": self.model_id,
+            "revision_requested": getattr(self, "revision", None),
+            "revision_resolved": getattr(self, "resolved_revision", "unknown"),
+            "tokenizer_revision": getattr(self, "tokenizer_revision", "unknown"),
+            "dtype": getattr(self, "dtype_name", "unknown"),
+            "pooling": getattr(self, "pooling", "mean"),
+            "padding_side": getattr(getattr(self, "tok", None), "padding_side", "unknown"),
+            "max_len": getattr(self, "max_len", 512),
+            "overlap": getattr(self, "overlap", 64),
+            "chunking_version": getattr(self, "chunking_version", "v2_token_stride"),
+            "normalization": getattr(self, "normalization", "l2"),
+            "embedding_dimension": getattr(self, "embedding_dimension", None),
+            "instruction": getattr(self, "instruction", ""),
+            "data_fingerprint": fp,
+            "n_docs": len(docs),
+            "partitions": parts,
+            "device": getattr(self, "device", "unknown"),
+            "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        }
         mpath = self.out / "manifest.json"
         if mpath.exists():
             old = json.loads(mpath.read_text(encoding="utf-8"))
@@ -140,8 +161,17 @@ class EmbeddingRunner:
             for d in part:
                 try:
                     for ci, c in enumerate(self.chunk(d["text"])):
-                        rows.append({"document_id": d["document_id"], "chunk": ci, "tok_start": c["tok_start"],
-                                     "tok_end": c["tok_end"], "char_start": c["char_start"], "char_end": c["char_end"]})
+                        rows.append({
+                            "document_id": d["document_id"],
+                            "event_id": d.get("event_id", ""),
+                            "content_hash": d.get("content_hash", ""),
+                            "partition": d.get("split_partition", ""),
+                            "chunk": ci,
+                            "tok_start": c["tok_start"],
+                            "tok_end": c["tok_end"],
+                            "char_start": c["char_start"],
+                            "char_end": c["char_end"],
+                        })
                         texts.append(c["text"])
                 except Exception as e:
                     stats["errors"] += 1

@@ -1,0 +1,66 @@
+{
+  "total_elapsed_s": 2720.9,
+  "universe_size": 1710,
+  "tables": [
+    {
+      "table_key": "cpd",
+      "reportName": "RPT_LICO_FN_CPD",
+      "n_rows": 101262,
+      "n_stocks": 1592,
+      "shards_complete": 114,
+      "shards_total": 114,
+      "subbatched_shards": 0,
+      "requests": 0,
+      "errors": 0,
+      "elapsed_s": 2.0
+    },
+    {
+      "table_key": "mainfinadata",
+      "reportName": "RPT_F10_FINANCE_MAINFINADATA",
+      "n_rows": 107818,
+      "n_stocks": 1710,
+      "shards_complete": 86,
+      "shards_total": 86,
+      "subbatched_shards": 0,
+      "requests": 2200,
+      "errors": 2,
+      "elapsed_s": 2711.5
+    },
+    {
+      "table_key": "gincome",
+      "reportName": "RPT_F10_FINANCE_GINCOME",
+      "n_rows": 107813,
+      "n_stocks": 1710,
+      "shards_complete": 114,
+      "shards_total": 114,
+      "subbatched_shards": 0,
+      "requests": 2200,
+      "errors": 2,
+      "elapsed_s": 2.1
+    },
+    {
+      "table_key": "gbalance",
+      "reportName": "RPT_F10_FINANCE_GBALANCE",
+      "n_rows": 103547,
+      "n_stocks": 1661,
+      "shards_complete": 114,
+      "shards_total": 114,
+      "subbatched_shards": 0,
+      "requests": 2200,
+      "errors": 2,
+      "elapsed_s": 1.4
+    },
+    {
+      "table_key": "gcashflow",
+      "reportName": "RPT_F10_FINANCE_GCASHFLOW",
+      "n_rows": 104963,
+      "n_stocks": 1661,
+      "shards_complete": 114,
+      "shards_total": 114,
+      "subbatched_shards": 0,
+      "requests": 2200,
+      "errors": 2,
+      "elapsed_s": 1.1
+    }
+  ]
+}

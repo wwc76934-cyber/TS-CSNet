@@ -1,0 +1,5 @@
+Severity_Bin,N_Events,Locked_Day0_Pct,Mean_Ex20_Pct,Mean_Avoidable_Ex20_Pct,Prob_Tail15_Pct,Prob_Avoidable_Tail15_Pct
+0_Low_Routine,3322,9.9,-1.193,-0.773,20.26,19.38
+1_Mid_Low,572,7.34,-0.928,-1.25,9.51,10.05
+2_Mid_High,201,18.91,-6.788,-5.12,28.65,27.75
+3_High_Severe,161,29.19,-3.61,-2.202,23.72,17.95

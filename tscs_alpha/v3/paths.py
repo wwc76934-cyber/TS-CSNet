@@ -50,6 +50,33 @@ def t07_data_dir(*parts: str) -> Path:
     return p
 
 
+def t08_out_dir(*parts: str) -> Path:
+    """Writable output directory under outputs/v3_research/t08/."""
+    p = PROJECT_ROOT / "outputs" / "v3_research" / "t08"
+    for part in parts:
+        p = p / part
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def t08_data_dir(*parts: str) -> Path:
+    """Writable gitignored data directory under data/text_t08/."""
+    p = PROJECT_ROOT / "data" / "text_t08"
+    for part in parts:
+        p = p / part
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def t08_fundamentals_dir(*parts: str) -> Path:
+    """Writable gitignored fundamentals directory under data/fundamentals_t08/."""
+    p = PROJECT_ROOT / "data" / "fundamentals_t08"
+    for part in parts:
+        p = p / part
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
 def panel_13y_path() -> Path:
     return resolve_readonly("outputs/v2_research/b_extended/panel_extended_2009_2025.npz")
 

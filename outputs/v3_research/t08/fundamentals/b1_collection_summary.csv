@@ -1,0 +1,6 @@
+table_key,reportName,n_rows,n_stocks,shards_complete,shards_total,subbatched_shards,requests,errors,elapsed_s
+cpd,RPT_LICO_FN_CPD,101262,1592,114,114,0,0,0,2.0
+mainfinadata,RPT_F10_FINANCE_MAINFINADATA,107818,1710,86,86,0,2200,2,2711.5
+gincome,RPT_F10_FINANCE_GINCOME,107813,1710,114,114,0,2200,2,2.1
+gbalance,RPT_F10_FINANCE_GBALANCE,103547,1661,114,114,0,2200,2,1.4
+gcashflow,RPT_F10_FINANCE_GCASHFLOW,104963,1661,114,114,0,2200,2,1.1

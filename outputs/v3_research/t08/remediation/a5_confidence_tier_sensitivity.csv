@@ -1,0 +1,5 @@
+confidence_tier,n_events,share_pct,ic_amp004,ic_numeric,ic_tfidf_only,ic_num_plus_oof_tfidf,ic_oof_tfidf_on_num_resid
+CONFIRMED_ORIGINAL,97,2.54,0.5467,0.5845,0.297,0.5904,0.222
+INCOMPLETE_CHAIN,180,4.72,0.6985,0.7153,0.2938,0.7121,-0.0973
+LATEST_ONLY,2090,54.77,0.5564,0.5644,0.3384,0.5658,0.0248
+UNVERIFIABLE,1438,37.68,0.506,0.522,0.249,0.5212,-0.0457

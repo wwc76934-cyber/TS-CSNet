@@ -1,0 +1,187 @@
+{
+  "table_coverage": {
+    "cpd": {
+      "rows": 101262,
+      "stocks": 1592,
+      "min_period": "2009-03-31",
+      "max_period": "2026-09-30",
+      "valid_notice_date_pct": 100.0,
+      "restated_pct": 86.62
+    },
+    "mainfinadata": {
+      "rows": 107818,
+      "stocks": 1710,
+      "min_period": "2009-03-31",
+      "max_period": "2026-09-30",
+      "valid_notice_date_pct": 100.0,
+      "restated_pct": 85.97
+    },
+    "gincome": {
+      "rows": 107813,
+      "stocks": 1710,
+      "min_period": "2009-03-31",
+      "max_period": "2026-09-30",
+      "valid_notice_date_pct": 100.0,
+      "restated_pct": 85.96
+    },
+    "gbalance": {
+      "rows": 103547,
+      "stocks": 1661,
+      "min_period": "2009-03-31",
+      "max_period": "2026-09-30",
+      "valid_notice_date_pct": 100.0,
+      "restated_pct": 24.41
+    },
+    "gcashflow": {
+      "rows": 104963,
+      "stocks": 1661,
+      "min_period": "2009-03-31",
+      "max_period": "2026-09-30",
+      "valid_notice_date_pct": 100.0,
+      "restated_pct": 86.14
+    },
+    "unified_master": {
+      "rows": 107825,
+      "stocks": 1710,
+      "financial_firm_rows": 2835,
+      "valid_first_available_date_pct": 100.0,
+      "restated_rows_pct": 91.45,
+      "has_parent_np_pct": 99.99,
+      "has_deduct_np_pct": 98.62,
+      "has_ocf_pct": 99.88,
+      "has_total_assets_pct": 98.59
+    }
+  },
+  "task_coverage": [
+    {
+      "Task": "F0_Forecast_to_Actual",
+      "Total_DEV_Events": 7041,
+      "Matched_Label_N": 7025,
+      "Matched_Label_Pct": 99.77,
+      "Purged_DEV_Avail_Le_2021_N": 7021,
+      "WF_Test_2016_2021_N": 4606,
+      "Unique_Firms_WF": 717,
+      "Exited_CSI500_Coverage_Pct": 100.0,
+      "Stayed_CSI500_Coverage_Pct": 99.75,
+      "Positive_Rate_IfBinary": NaN
+    },
+    {
+      "Task": "F0_Realization_Error",
+      "Total_DEV_Events": 7041,
+      "Matched_Label_N": 6717,
+      "Matched_Label_Pct": 95.4,
+      "Purged_DEV_Avail_Le_2021_N": 6713,
+      "WF_Test_2016_2021_N": 4402,
+      "Unique_Firms_WF": 710,
+      "Exited_CSI500_Coverage_Pct": 96.19,
+      "Stayed_CSI500_Coverage_Pct": 95.32,
+      "Positive_Rate_IfBinary": NaN
+    },
+    {
+      "Task": "F1_NextQ_DeductNP",
+      "Total_DEV_Events": 7041,
+      "Matched_Label_N": 7038,
+      "Matched_Label_Pct": 99.96,
+      "Purged_DEV_Avail_Le_2021_N": 6916,
+      "WF_Test_2016_2021_N": 4496,
+      "Unique_Firms_WF": 709,
+      "Exited_CSI500_Coverage_Pct": 99.83,
+      "Stayed_CSI500_Coverage_Pct": 99.97,
+      "Positive_Rate_IfBinary": NaN
+    },
+    {
+      "Task": "F1_NextQ_OpProfit",
+      "Total_DEV_Events": 7041,
+      "Matched_Label_N": 7038,
+      "Matched_Label_Pct": 99.96,
+      "Purged_DEV_Avail_Le_2021_N": 6916,
+      "WF_Test_2016_2021_N": 4496,
+      "Unique_Firms_WF": 709,
+      "Exited_CSI500_Coverage_Pct": 99.83,
+      "Stayed_CSI500_Coverage_Pct": 99.97,
+      "Positive_Rate_IfBinary": NaN
+    },
+    {
+      "Task": "F1_NextQ_GrossMarginChg",
+      "Total_DEV_Events": 7041,
+      "Matched_Label_N": 6916,
+      "Matched_Label_Pct": 98.22,
+      "Purged_DEV_Avail_Le_2021_N": 6795,
+      "WF_Test_2016_2021_N": 4395,
+      "Unique_Firms_WF": 695,
+      "Exited_CSI500_Coverage_Pct": 98.34,
+      "Stayed_CSI500_Coverage_Pct": 98.21,
+      "Positive_Rate_IfBinary": NaN
+    },
+    {
+      "Task": "F2_Future2Q_DeductNP",
+      "Total_DEV_Events": 7041,
+      "Matched_Label_N": 7041,
+      "Matched_Label_Pct": 100.0,
+      "Purged_DEV_Avail_Le_2021_N": 6733,
+      "WF_Test_2016_2021_N": 4313,
+      "Unique_Firms_WF": 698,
+      "Exited_CSI500_Coverage_Pct": 100.0,
+      "Stayed_CSI500_Coverage_Pct": 100.0,
+      "Positive_Rate_IfBinary": NaN
+    },
+    {
+      "Task": "F2_Future2Q_OpProfit",
+      "Total_DEV_Events": 7041,
+      "Matched_Label_N": 7041,
+      "Matched_Label_Pct": 100.0,
+      "Purged_DEV_Avail_Le_2021_N": 6733,
+      "WF_Test_2016_2021_N": 4313,
+      "Unique_Firms_WF": 698,
+      "Exited_CSI500_Coverage_Pct": 100.0,
+      "Stayed_CSI500_Coverage_Pct": 100.0,
+      "Positive_Rate_IfBinary": NaN
+    },
+    {
+      "Task": "F3_Persist_Cont",
+      "Total_DEV_Events": 7041,
+      "Matched_Label_N": 7041,
+      "Matched_Label_Pct": 100.0,
+      "Purged_DEV_Avail_Le_2021_N": 6733,
+      "WF_Test_2016_2021_N": 4313,
+      "Unique_Firms_WF": 698,
+      "Exited_CSI500_Coverage_Pct": 100.0,
+      "Stayed_CSI500_Coverage_Pct": 100.0,
+      "Positive_Rate_IfBinary": NaN
+    },
+    {
+      "Task": "F3_Persist_Binary",
+      "Total_DEV_Events": 7041,
+      "Matched_Label_N": 7041,
+      "Matched_Label_Pct": 100.0,
+      "Purged_DEV_Avail_Le_2021_N": 6733,
+      "WF_Test_2016_2021_N": 4313,
+      "Unique_Firms_WF": 698,
+      "Exited_CSI500_Coverage_Pct": 100.0,
+      "Stayed_CSI500_Coverage_Pct": 100.0,
+      "Positive_Rate_IfBinary": 0.4271
+    },
+    {
+      "Task": "F4_Downside_Risk",
+      "Total_DEV_Events": 7041,
+      "Matched_Label_N": 7041,
+      "Matched_Label_Pct": 100.0,
+      "Purged_DEV_Avail_Le_2021_N": 6733,
+      "WF_Test_2016_2021_N": 4313,
+      "Unique_Firms_WF": 698,
+      "Exited_CSI500_Coverage_Pct": 100.0,
+      "Stayed_CSI500_Coverage_Pct": 100.0,
+      "Positive_Rate_IfBinary": 0.3791
+    }
+  ],
+  "missingness_f1": {
+    "n_with_f1": 7038,
+    "n_missing_f1": 3,
+    "mean_amp004_with_f1": 25.0,
+    "mean_amp004_missing_f1": -173.17,
+    "good_share_with_f1": 0.6668,
+    "good_share_missing_f1": 0.0,
+    "exited_share_with_f1": 0.0857,
+    "exited_share_missing_f1": 0.3333
+  }
+}

@@ -330,6 +330,8 @@ def make_t07_portfolio_weight_fn(
         if hyst_buy_pct is not None and hyst_sell_pct is not None:
             ranks = pd.Series(z).rank(pct=True).to_numpy(dtype=np.float64)
             keep_mask = np.where(held_mask, ranks >= float(hyst_sell_pct), ranks >= float(hyst_buy_pct))
+            if custom_hook is not None:
+                mult, keep_mask = custom_hook(k, signal_date, panel, slots, stock_ids, z, wb, mult, keep_mask, prev_w, state)
             mult = np.where(keep_mask, mult, 0.0)
         elif tail_drop_pct is not None and tail_drop_pct > 0.0:
             cut = float(np.percentile(z, float(tail_drop_pct) * 100.0))

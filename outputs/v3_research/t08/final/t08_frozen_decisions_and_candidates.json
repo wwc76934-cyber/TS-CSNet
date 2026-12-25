@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-25 14:48:00",
+  "branch": "ts/v3-t08-semantic-alpha",
+  "base_commit": "052b1c12263ae444ea5eec256ba8cdd44655de3a",
+  "sample_isolation_status": "STRICT_DEV_ONLY_2013_2021 (ZERO 2022-2025 confirmation returns or 2026 returns evaluated)",
+  "frozen_quant_baseline": "B0_Prime_C_DeepEff_HardBeta",
+  "decisions": {
+    "D1_T07_Remediation": {
+      "verdict": "SUPPORTED",
+      "summary": "All 5 defects A1-A5 fixed and reproduced exactly (279/343/384/320/133/89 leaked rows excluded); original 34.26% ROE IC proved dominated by mechanical TTM overlap."
+    },
+    "D2_Real_PIT_Fundamentals": {
+      "verdict": "SUPPORTED",
+      "summary": "525,403 rows across 5 Eastmoney tables for all 1,710 historical CSI 500 stocks; 100% NOTICE_DATE valid; 99.83%-100% constituent-exit F1/F2 recovery; 91.45% comparative restatement rate transparently documented."
+    },
+    "D3_Forecast_Text_Incremental_Operating": {
+      "verdict": "REJECTED",
+      "summary": "Pure qualitative text predicts independent F1 standalone (21.21% vs 1.19% numbers-only, all 12 placebos passed), but adds ZERO Holm-Bonferroni significant increment above strong GBDT_d3(N6) (36.61% F1 / 32.92% F2); marginal +0.33-0.47pp hint on F2_OCF_Quality only."
+    },
+    "D4_Modern_Embedding_vs_Traditional_NLP": {
+      "verdict": "INCONCLUSIVE",
+      "summary": "Local 24M bge-small-zh-v1.5 underperformed TF-IDF standalone on operating F1 (14.33% vs 21.46%) and overfit without PCA (-6.13pp), though its OOF residual achieved +3.62% (t=2.49) conditional 20d return IC with PRETRAINING_CONTAMINATION_RISK=TRUE. Colab Qwen3-Embedding-0.6B and bge-m3 await user GPU execution."
+    },
+    "D5_LLM_Structured_Extraction": {
+      "verdict": "BLOCKED",
+      "summary": "15-variable ontology, 5-level evidence schema, 4-level validator, 100-doc review pack, 400-doc audit corpus and audited Colab Notebook 03 delivered; Qwen3-4B-Instruct-2507 inference status is PENDING_USER_COLAB_EXECUTION."
+    },
+    "D6_TwoStage_Earnings_Quality_Portfolio_Alpha": {
+      "verdict": "REJECTED",
+      "summary": "Pre-pricing (+4.24% Pre10 + 3.39% open gap = +7.63%), sparse 15.3% biweekly event coverage, and B0_Prime friction shrink G1-G4b portfolio ΔIR to +0.005..+0.046 (p=0.16-0.83)."
+    },
+    "D7_Deep_Risk_PDF_Portfolio_Control": {
+      "verdict": "SUPPORTED",
+      "summary": "Verified positive portfolio upgrade on frozen B0_Prime under realistic trading locks: H_R5_NovelOrEsc_Exclude achieves ΔIR=+0.0522 (p=0.0357) on DEV 2013-2021 and G5 achieves ΔIR=+0.0956 (t=+3.485, p=0.0005, +42.9bp/yr net, lower Rel MaxDD and CVaR5) on DEV OOF 2016-2021, decisively beating routine-notice placebo H_R6 (p=0.201)."
+    },
+    "D8_EndToEnd_Multimodal_Training_Admission": {
+      "verdict": "REJECTED",
+      "summary": "Do NOT launch end-to-end multimodal TS-CSNet neural training in TS-T09. Keep B0_Prime frozen and attach verified modular event/risk overlays."
+    },
+    "D9_Unlock_2022_2025_Confirmation": {
+      "verdict": "BLOCKED",
+      "summary": "Do NOT run 2022-2025 one-shot confirmation yet; await user Colab GPU return + E4/E5 audit + independent review sign-off on frozen candidate B0_Prime_V3_RiskGuard."
+    }
+  },
+  "frozen_candidate_for_future_confirmation": {
+    "candidate_id": "B0_Prime_V3_RiskGuard_H_R5",
+    "base_strategy": "B0_Prime_C_DeepEff_HardBeta",
+    "risk_overlay": "Exclude stocks with FIRST_DISCLOSURE or ESCALATION material severe risk disclosure (delisting/ST, investigation, debt default/guarantee, penalty/inquiry, controller pledge/freeze, major litigation, impairment shock, accounting correction) within trailing 20 trading days (strictly causal first_tradable_at <= signal_date, realistic can_sell_open locks enforced).",
+    "dev_2013_2021_metrics": {
+      "net_excess_ann": 0.06734,
+      "ir": 1.5114,
+      "delta_ir_vs_b0_prime": 0.0522,
+      "paired_nw_t": 2.1,
+      "paired_nw_p": 0.0357,
+      "turnover_1w": 4.2003
+    },
+    "dev_oof_2016_2021_metrics": {
+      "net_excess_ann": 0.05856,
+      "ir": 1.263,
+      "delta_ir_vs_b0_prime": 0.0956,
+      "paired_nw_t": 3.485,
+      "paired_nw_p": 0.0005,
+      "turnover_1w": 4.3432
+    }
+  }
+}
