@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import sys
+import tempfile
 import zipfile
 
 import unittest
@@ -16,15 +18,29 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from tscs_alpha.v3.embeddings.runner import (
+    DEV_ALLOWED_PARTITIONS,
+    aggregate_sharded_embeddings,
+    assert_allowed_partitions,
+)
 from tscs_alpha.v3.event_extraction.schema import (
     SEMANTIC_ONTOLOGY_E1,
     anonymize_disclosure_text,
+    evaluate_t08_audit_suite,
     extract_numbers_only_text,
     locate_evidence_offsets,
     make_counterfactual_text,
+    make_counterfactual_text_v2,
+    prepare_risk_pdf_for_llm,
     strip_numbers_from_text,
     swap_company_identity,
     validate_t08_extraction_output,
+    validate_t08_risk_extraction_output,
+)
+from tscs_alpha.v3.semantic_models.colab_loader import (
+    COLAB_EMBEDDING_JOB_MAP,
+    load_colab_embedding_matrix,
+    load_colab_llm_features,
 )
 from tscs_alpha.v3.event_risk.risk_analyzer import (
     assign_risk_novelty_causal,
@@ -382,6 +398,269 @@ def test_11_colab_pack_zip_and_manifest_integrity():
     assert (pack_dir / "pack_manifest.json").exists()
 
 
+def test_12_strict_dev_pack_isolation_and_risk_pdf_282_alignment():
+    """Part I & II & III: Strict DEV isolation, 282 matched risk PDFs, and 50/50 modified audit v2."""
+    # Partition guard must reject TEXT_CONFIRM and 2026!
+    try:
+        assert_allowed_partitions([{"document_id": "x", "split_partition": "TEXT_CONFIRM_2022_2025"}])
+        raise AssertionError("Should have rejected TEXT_CONFIRM_2022_2025")
+    except ValueError:
+        pass
+    try:
+        assert_allowed_partitions([{"document_id": "y", "split_partition": "HOLDOUT_2026"}])
+        raise AssertionError("Should have rejected HOLDOUT_2026")
+    except ValueError:
+        pass
+
+    pack_dir = ROOT / "data" / "text_t08" / "colab_upload_dev"
+    if not pack_dir.exists():
+        return
+    man = json.loads((pack_dir / "dev_pack_manifest.json").read_text(encoding="utf-8"))
+    assert man["text_confirm_2022_2025_excluded"] is True
+    assert man["holdout_2026_excluded"] is True
+
+    # Verify every JSONL in DEV pack contains strictly DEV_2013_2021 only
+    for jf in sorted(pack_dir.glob("*.jsonl")):
+        rows = [json.loads(l) for l in jf.read_text(encoding="utf-8").splitlines() if l.strip()]
+        parts = assert_allowed_partitions(rows, allowed_partitions=DEV_ALLOWED_PARTITIONS)
+        assert parts == ["DEV_2013_2021"], f"Bad partitions in {jf.name}: {parts}"
+
+    # Verify 1-to-1 282 matched risk PDFs
+    t_ids = [json.loads(l)["document_id"] for l in (pack_dir / "dev_risk_matched282_title_only.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    b_ids = [json.loads(l)["document_id"] for l in (pack_dir / "dev_risk_matched282_body_only.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    j_ids = [json.loads(l)["document_id"] for l in (pack_dir / "dev_risk_matched282_title_body.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    assert len(b_ids) == 282 and t_ids == b_ids == j_ids
+
+    # Verify 100% (50/50) effective text modification in 400-doc audit v2
+    audit = [json.loads(l) for l in (pack_dir / "dev_llm_audit_t08_400_v2.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    assert len(audit) == 400
+    orig_map = {d["document_id"]: d["text"] for d in audit if d["audit_role"] == "original"}
+    assert len(orig_map) == 200
+    for role in ("anonymized", "denumeric", "identity_swap", "counterfactual"):
+        sub = [d for d in audit if d["audit_role"] == role]
+        assert len(sub) == 50
+        assert all(d["text"] != orig_map[d["base_document_id"]] for d in sub), f"Unchanged text in {role}!"
+
+
+def test_13_repaired_audit_evaluator_bugs_fixed():
+    """Part III: Verify None==None never agrees, 0.0 CF agreement -> 1.0 flip, multi-var & strict gate."""
+    def _mk_rec(did: str, valid: bool, rec_st: str | None, op_dir: str = "positive", nr: str = "immaterial"):
+        if not valid:
+            return {"document_id": did, "json_valid": False, "schema_valid": False, "required_field_completeness": 0.0,
+                    "citation_exists_rate": 0.0, "exact_offset_rate": 0.0, "hallucinated_no_evidence": True,
+                    "semantic_consistency_ok": False, "parsed": None}
+        return {
+            "document_id": did, "json_valid": True, "schema_valid": True, "required_field_completeness": 1.0,
+            "citation_exists_rate": 1.0, "exact_offset_rate": 1.0, "hallucinated_no_evidence": False,
+            "semantic_consistency_ok": True,
+            "parsed": {
+                "recurring_status": rec_st, "operating_direction": op_dir, "statement_basis": "FACT",
+                "semantic_factors": {
+                    "recurring_earnings": "one_off_driven" if rec_st == "one_off_nonrecurring" else "sustainable_core",
+                    "non_recurring_gains": nr, "sales_volume": "up", "demand_outlook": "improving",
+                },
+            },
+        }
+
+    # Case 1: Both parse-failed -> MUST report 0.0 overall agreement and None valid agreement (NEVER 1.0!)
+    docs_1 = [
+        {"document_id": "d1", "base_document_id": "d1", "audit_role": "original"},
+        {"document_id": "anon:d1", "base_document_id": "d1", "audit_role": "anonymized", "was_modified": True},
+        {"document_id": "cf:d1", "base_document_id": "d1", "audit_role": "counterfactual", "was_modified": True, "cf_direction": "sustainable_to_oneoff"},
+    ]
+    rep_fail = evaluate_t08_audit_suite(
+        docs_1,
+        {"d1": _mk_rec("d1", False, None)},
+        {"d1": _mk_rec("d1", False, None)},
+        {"anon:d1": _mk_rec("anon:d1", False, None)},
+        {},
+        {"cf:d1": _mk_rec("cf:d1", False, None)},
+        {},
+    )
+    assert rep_fail["semantic_preserving_transforms"]["p4_anonymization_50"]["overall_recurring_agreement"] == 0.0
+    assert rep_fail["semantic_preserving_transforms"]["p4_anonymization_50"]["valid_paired_recurring_agreement"] is None
+    assert rep_fail["gate_pass"] is False
+
+    # Case 2: Perfect counterfactual flip (0.0 agreement -> MUST give 1.0 flip sensitivity, NOT 0.0!)
+    rep_cf = evaluate_t08_audit_suite(
+        docs_1,
+        {"d1": _mk_rec("d1", True, "sustainable_operating", "positive", "immaterial")},
+        {"d1": _mk_rec("d1", True, "sustainable_operating", "positive", "immaterial")},
+        {"anon:d1": _mk_rec("anon:d1", True, "sustainable_operating", "positive", "immaterial")},
+        {},
+        {"cf:d1": _mk_rec("cf:d1", True, "one_off_nonrecurring", "neutral", "positive_material")},
+        {},
+    )
+    cf_m = rep_cf["semantic_altering_transforms"]["counterfactual_driver_swap_50"]
+    assert cf_m["valid_paired_recurring_agreement"] == 0.0
+    assert cf_m["recurring_flip_sensitivity_valid"] == 1.0
+    assert cf_m["recurring_flip_sensitivity_overall"] == 1.0
+    assert cf_m["expected_target_flip_rate_overall"] == 1.0
+
+    # Case 3: Perfect JSON & Citation BUT zero counterfactual flip -> gate_pass MUST be False!
+    rep_noflip = evaluate_t08_audit_suite(
+        docs_1,
+        {"d1": _mk_rec("d1", True, "sustainable_operating")},
+        {"d1": _mk_rec("d1", True, "sustainable_operating")},
+        {"anon:d1": _mk_rec("anon:d1", True, "sustainable_operating")},
+        {},
+        {"cf:d1": _mk_rec("cf:d1", True, "sustainable_operating")},
+        {},
+    )
+    assert rep_noflip["original_quality_overall"]["json_valid_rate"] == 1.0
+    assert rep_noflip["original_quality_overall"]["citation_exists_rate"] == 1.0
+    assert rep_noflip["gate_pass"] is False
+
+
+def test_14_long_text_chunk_aggregation_and_risk_pdf_schema():
+    """Part II: Verify multi-chunk token-weighted L2 aggregation & Stage-4 risk PDF schema."""
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        # 2 chunks for doc_long with lengths 100 and 300 -> weighted average should favor chunk 1 (3:1)
+        v0 = np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float16)
+        v1 = np.array([0.0, 1.0, 0.0, 0.0], dtype=np.float16)
+        vecs = np.vstack([v0, v1])
+        np.savez_compressed(d / "shard_00000.npz", vectors=vecs)
+        pd.DataFrame([
+            {"document_id": "doc_long", "base_document_id": "doc_long", "partition": "DEV_2013_2021", "chunk": 0, "doc_total_tokens": 400, "was_capped": False, "tok_start": 0, "tok_end": 100},
+            {"document_id": "doc_long", "base_document_id": "doc_long", "partition": "DEV_2013_2021", "chunk": 1, "doc_total_tokens": 400, "was_capped": False, "tok_start": 100, "tok_end": 400},
+        ]).to_parquet(d / "shard_00000.parquet", index=False)
+        (d / "shard_00000.done").write_text(hashlib.sha256(vecs.tobytes()).hexdigest(), encoding="utf-8")
+
+        mat, idx_df, stats = aggregate_sharded_embeddings(d, save_cache=True)
+        assert mat.shape == (1, 4) and len(idx_df) == 1
+        assert stats["n_docs_multi_chunk"] == 1 and stats["truncation_or_cap_rate"] == 0.0
+        # Weighted [0.25, 0.75, 0, 0] L2-normalized -> y/x == 3.0
+        assert np.isclose(mat[0, 1] / mat[0, 0], 3.0, rtol=1e-2)
+        assert np.isclose(np.linalg.norm(mat[0]), 1.0, atol=1e-4)
+
+    # Risk PDF section-aware condenser & validator
+    long_body = ("开头总述公司因涉嫌信息披露违法违规被证监会立案调查。" * 80) + ("中段涉及金额3.5亿元银行账户被冻结。" * 120) + ("结尾董事会风险提示。" * 80)
+    prep = prepare_risk_pdf_for_llm("关于立案调查的公告", long_body, max_chars=2500)
+    assert prep["coverage_mode"] == "head_salient_tail" and 0.1 < prep["char_coverage_ratio"] < 1.0
+    assert "3.5亿元" in prep["prepared_text"]
+
+    # Contradictory boilerplate=True + critical severity must fail semantic consistency
+    bad_risk = {
+        "evidence_document_id": "cninfo:1", "event_type": "routine_abnormal_trading", "risk_subject": "listed_company",
+        "monetary_amount": "UNKNOWN", "event_certainty": "confirmed_fact", "severity_level": "critical",
+        "disclosure_stage": "first_disclosure", "escalation_or_mitigation": "not_applicable",
+        "going_concern_impact": "severe_threat", "is_boilerplate_warning": True,
+        "evidence_spans": ["公司目前生产经营正常"],
+    }
+    vr = validate_t08_risk_extraction_output(json.dumps(bad_risk, ensure_ascii=False), "经自查，公司目前生产经营正常。", "cninfo:1")
+    assert vr["json_valid"] and vr["schema_valid"] and vr["semantic_consistency_ok"] is False
+
+
+def test_15_colab_loader_pending_no_fallback_and_isolated_mock_e2e():
+    """Part IV: Verify PENDING with zero fallback + isolated mock E2E produces distinct outputs for distinct inputs."""
+    import scripts.v3_t08_09_import_colab_outputs as imp_mod
+    import scripts.v3_t08_04_incremental_operating_and_placebos as f_mod
+    import scripts.v3_t08_05_two_stage_alpha_and_portfolio as g_mod
+
+    with tempfile.TemporaryDirectory() as td:
+        root_tmp = Path(td)
+        empty_imp = root_tmp / "empty_imported"
+        empty_imp.mkdir()
+
+        # 1. Missing Colab assets MUST explicitly return PENDING (NEVER fall back to bge-small-zh!)
+        mat_p, meta_p = load_colab_embedding_matrix("qwen3_emb_0.6b", "orig", ["d1", "d2"], imported_root=empty_imp)
+        assert mat_p is None and meta_p["status"] == "PENDING"
+        mat_b, meta_b = load_colab_embedding_matrix("bge_m3", "orig", ["d1", "d2"], imported_root=empty_imp)
+        assert mat_b is None and meta_b["status"] == "PENDING"
+        m7_m, _, m7_meta = load_colab_llm_features(["d1", "d2"], imported_root=empty_imp)
+        assert m7_m is None and m7_meta["status"] == "PENDING"
+
+        # 2. Only 200 audit docs present -> M7 MUST refuse full evaluation (PENDING_ROUND2_APPROVAL)!
+        (empty_imp / "llm_extractions").mkdir()
+        (empty_imp / "llm_extractions" / "t08_audit_original.jsonl").write_text('{"document_id":"d1"}\n', encoding="utf-8")
+        m7_m2, _, m7_meta2 = load_colab_llm_features(["d1", "d2"], imported_root=empty_imp)
+        assert m7_m2 is None and m7_meta2["status"] == "PENDING_ROUND2_APPROVAL"
+
+        # 3. Full isolated mock E2E test with TWO distinct synthetic Colab packs (A vs B) -> distinct F1 & G3 results!
+        res_p = ROOT / "data" / "fundamentals_t08" / "research" / "dev_events_with_pit_f0_f4_2013_2021.parquet"
+        if not res_p.exists():
+            return
+        dev_df = pd.read_parquet(res_p, columns=["document_id", "f1_deduct_np_yoy_scaled"])
+        doc_ids = dev_df["document_id"].astype(str).tolist()
+        y_sig = np.nan_to_num(dev_df["f1_deduct_np_yoy_scaled"].to_numpy(dtype=np.float64), nan=0.0)
+
+        def _make_mock_pack(pack_tag: str, signal_scale: float, seed: int) -> Dict[str, Any]:
+            src_d = root_tmp / f"src_{pack_tag}"
+            imp_d = root_tmp / f"imp_{pack_tag}"
+            out_f = root_tmp / f"out_f_{pack_tag}"
+            out_g = root_tmp / f"out_g_{pack_tag}"
+            oof_p = root_tmp / f"oof_{pack_tag}.parquet"
+            rng = np.random.default_rng(seed)
+
+            # Write sharded mock embeddings for both Qwen3-0.6B (dim=32) & BGE-M3 (dim=24)
+            for mkey, dim, mid in [("qwen3_emb_0.6b", 32, "MOCK/Qwen3-Embedding-0.6B"), ("bge_m3", 24, "MOCK/bge-m3")]:
+                for var, pref in [("orig", ""), ("p4_anon", "p4_anon:"), ("p5_denum", "p5_denum:")]:
+                    jid = COLAB_EMBEDDING_JOB_MAP[mkey][var]
+                    jd = src_d / "embeddings" / jid
+                    jd.mkdir(parents=True, exist_ok=True)
+                    vecs = rng.normal(size=(len(doc_ids), dim))
+                    # Inject distinct controlled signal in col 0 for Pack A vs pure noise for Pack B!
+                    if signal_scale != 0.0:
+                        vecs[:, 0] += signal_scale * np.clip(y_sig, -2.0, 2.0) * (1.2 if mkey == "qwen3_emb_0.6b" else 0.7)
+                    vecs = (vecs / np.maximum(np.linalg.norm(vecs, axis=1, keepdims=True), 1e-12)).astype(np.float16)
+                    np.savez_compressed(jd / "shard_00000.npz", vectors=vecs)
+                    pd.DataFrame({
+                        "document_id": [pref + d for d in doc_ids],
+                        "base_document_id": doc_ids,
+                        "partition": ["DEV_2013_2021"] * len(doc_ids),
+                        "chunk": 0, "doc_total_tokens": 100, "was_capped": False, "tok_start": 0, "tok_end": 100,
+                    }).to_parquet(jd / "shard_00000.parquet", index=False)
+                    (jd / "shard_00000.done").write_text(hashlib.sha256(vecs.tobytes()).hexdigest(), encoding="utf-8")
+                    (jd / "manifest.json").write_text(json.dumps({
+                        "model_id": mid, "revision_resolved": f"mock_{pack_tag}", "pooling": "last", "max_len": 1024,
+                        "data_fingerprint": f"fp_{pack_tag}_{jid}", "n_docs": len(doc_ids), "partitions": ["DEV_2013_2021"],
+                        "embedding_dimension": dim,
+                    }), encoding="utf-8")
+
+            # Write mock full-DEV M7 LLM extraction JSONL (distinct labels for A vs B!)
+            llm_d = src_d / "llm_extraction"
+            llm_d.mkdir(parents=True, exist_ok=True)
+            with (llm_d / "t08_dev_2013_2021_extracted.jsonl").open("w", encoding="utf-8") as f:
+                for i, did in enumerate(doc_ids):
+                    pos_flag = (y_sig[i] > 0.02) if signal_scale > 0 else (rng.random() > 0.5)
+                    rec = {
+                        "document_id": did, "base_document_id": did, "model_id": "MOCK/Qwen3-4B", "revision": f"mock_{pack_tag}",
+                        "json_valid": True, "schema_valid": True, "citation_exists_rate": 1.0,
+                        "parsed": {
+                            "operating_direction": "positive" if pos_flag else "negative",
+                            "recurring_status": "sustainable_operating" if pos_flag else "one_off_nonrecurring",
+                            "statement_basis": "FACT", "insufficient_information": False,
+                            "semantic_factors": {"recurring_earnings": "sustainable_core" if pos_flag else "one_off_driven"},
+                        },
+                    }
+                    f.write(json.dumps(rec) + "\n")
+
+            imp_mod.import_t08_colab_outputs(src_d, data_root=imp_d, out_dir=root_tmp / f"imp_rep_{pack_tag}")
+            res_f = f_mod.run_incremental_operating(
+                colab_dir=imp_d, out_dir=out_f, oof_out_path=oof_p, fast_f1_only=True, skip_placebos=True
+            )
+            res_g = g_mod.run_two_stage_alpha(oof_path=oof_p, out_dir=out_g, skip_portfolio=True)
+            return {"f": res_f, "g": res_g}
+
+        out_a = _make_mock_pack("A", signal_scale=0.35, seed=101)
+        out_b = _make_mock_pack("B", signal_scale=0.0, seed=202)
+
+        f1_a = {r["Model"]: r for r in out_a["f"]["key_f1_nextq"]}
+        f1_b = {r["Model"]: r for r in out_b["f"]["key_f1_nextq"]}
+        for m_name in ("M6_Qwen3_0.6B_Ridge_OOF", "M6_BGE_M3_Ridge_OOF", "M7_Qwen3_4B_Ridge_OOF"):
+            assert f1_a[m_name]["Status"] == "EVALUATED" and f1_b[m_name]["Status"] == "EVALUATED"
+            assert f1_a[m_name]["q_mean_ic"] != f1_b[m_name]["q_mean_ic"], f"{m_name} did not vary across mock packs!"
+        # Also verify Qwen3 != BGE-M3 within Pack A
+        assert f1_a["M6_Qwen3_0.6B_Ridge_OOF"]["q_mean_ic"] != f1_a["M6_BGE_M3_Ridge_OOF"]["q_mean_ic"]
+        # Verify G3 evaluated all 3 Colab factors and produced distinct outputs between Pack A and Pack B
+        g3_a = {r["Factor"]: r for r in out_a["g"]["g3_factor_tests_20d"] if r["Horizon"] == "20d"}
+        g3_b = {r["Factor"]: r for r in out_b["g"]["g3_factor_tests_20d"] if r["Horizon"] == "20d"}
+        for fname in ("OOF_F1_Qwen3_0.6B_Resid", "OOF_F1_BGE_M3_Resid", "OOF_F1_M7_Qwen3_4B_Resid"):
+            assert g3_a[fname]["Status"] == "EVALUATED" and g3_b[fname]["Status"] == "EVALUATED"
+            assert g3_a[fname]["Raw_Q_IC"] != g3_b[fname]["Raw_Q_IC"]
+
+
 class TestV3T08Suite(unittest.TestCase):
     def test_01_maturity_cutoff(self): test_01_future_label_maturity_cutoff_and_invariance()
     def test_02_causal_scaler(self): test_02_causal_scaler_zero_test_leakage()
@@ -394,6 +673,10 @@ class TestV3T08Suite(unittest.TestCase):
     def test_09_placebos_invariants(self): test_09_all_placebo_generators_invariants()
     def test_10_risk_taxonomy_novelty(self): test_10_risk_taxonomy_causal_novelty_and_rmb_materiality()
     def test_11_colab_pack(self): test_11_colab_pack_zip_and_manifest_integrity()
+    def test_12_strict_dev_pack_and_risk282(self): test_12_strict_dev_pack_isolation_and_risk_pdf_282_alignment()
+    def test_13_repaired_audit_evaluator(self): test_13_repaired_audit_evaluator_bugs_fixed()
+    def test_14_chunk_agg_and_risk_schema(self): test_14_long_text_chunk_aggregation_and_risk_pdf_schema()
+    def test_15_colab_loader_and_mock_e2e(self): test_15_colab_loader_pending_no_fallback_and_isolated_mock_e2e()
 
 
 if __name__ == "__main__":

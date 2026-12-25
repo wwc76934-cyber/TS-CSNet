@@ -1,0 +1,252 @@
+{
+  "imported_at": "2026-12-25 19:02:19",
+  "source": "data\\text_t08\\t08_output_round1_extracted\\t08_output",
+  "target_root": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported",
+  "embeddings": {
+    "dev_forecasts_orig_bge_m3": {
+      "shards": 15,
+      "model_id": "BAAI/bge-m3",
+      "revision_resolved": "5617a9f61b028005a4858fdac845db406aefb181",
+      "pooling": "cls",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 7041,
+      "n_docs_aggregated": 7041,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_forecasts_orig_bge_m3"
+    },
+    "dev_forecasts_orig_qwen3_0.6b": {
+      "shards": 15,
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision_resolved": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "pooling": "last",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 7041,
+      "n_docs_aggregated": 7041,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_forecasts_orig_qwen3_0.6b"
+    },
+    "dev_forecasts_p4_anon_bge_m3": {
+      "shards": 15,
+      "model_id": "BAAI/bge-m3",
+      "revision_resolved": "5617a9f61b028005a4858fdac845db406aefb181",
+      "pooling": "cls",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 7041,
+      "n_docs_aggregated": 7041,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_forecasts_p4_anon_bge_m3"
+    },
+    "dev_forecasts_p4_anon_qwen3_0.6b": {
+      "shards": 15,
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision_resolved": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "pooling": "last",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 7041,
+      "n_docs_aggregated": 7041,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_forecasts_p4_anon_qwen3_0.6b"
+    },
+    "dev_forecasts_p5_denum_bge_m3": {
+      "shards": 15,
+      "model_id": "BAAI/bge-m3",
+      "revision_resolved": "5617a9f61b028005a4858fdac845db406aefb181",
+      "pooling": "cls",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 7041,
+      "n_docs_aggregated": 7041,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_forecasts_p5_denum_bge_m3"
+    },
+    "dev_forecasts_p5_denum_qwen3_0.6b": {
+      "shards": 15,
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision_resolved": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "pooling": "last",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 7041,
+      "n_docs_aggregated": 7041,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_forecasts_p5_denum_qwen3_0.6b"
+    },
+    "dev_risk_matched282_body_bge_m3": {
+      "shards": 2,
+      "model_id": "BAAI/bge-m3",
+      "revision_resolved": "5617a9f61b028005a4858fdac845db406aefb181",
+      "pooling": "cls",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 282,
+      "n_docs_aggregated": 282,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_risk_matched282_body_bge_m3"
+    },
+    "dev_risk_matched282_body_qwen3_0.6b": {
+      "shards": 2,
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision_resolved": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "pooling": "last",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 282,
+      "n_docs_aggregated": 282,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_risk_matched282_body_qwen3_0.6b"
+    },
+    "dev_risk_matched282_title_bge_m3": {
+      "shards": 1,
+      "model_id": "BAAI/bge-m3",
+      "revision_resolved": "5617a9f61b028005a4858fdac845db406aefb181",
+      "pooling": "cls",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 282,
+      "n_docs_aggregated": 282,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_risk_matched282_title_bge_m3"
+    },
+    "dev_risk_matched282_title_body_bge_m3": {
+      "shards": 2,
+      "model_id": "BAAI/bge-m3",
+      "revision_resolved": "5617a9f61b028005a4858fdac845db406aefb181",
+      "pooling": "cls",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 282,
+      "n_docs_aggregated": 282,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_risk_matched282_title_body_bge_m3"
+    },
+    "dev_risk_matched282_title_body_qwen3_0.6b": {
+      "shards": 2,
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision_resolved": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "pooling": "last",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 282,
+      "n_docs_aggregated": 282,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_risk_matched282_title_body_qwen3_0.6b"
+    },
+    "dev_risk_matched282_title_qwen3_0.6b": {
+      "shards": 1,
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision_resolved": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "pooling": "last",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 282,
+      "n_docs_aggregated": 282,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_risk_matched282_title_qwen3_0.6b"
+    },
+    "dev_risk_titles_all_bge_m3": {
+      "shards": 9,
+      "model_id": "BAAI/bge-m3",
+      "revision_resolved": "5617a9f61b028005a4858fdac845db406aefb181",
+      "pooling": "cls",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 4256,
+      "n_docs_aggregated": 4256,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_risk_titles_all_bge_m3"
+    },
+    "dev_risk_titles_all_qwen3_0.6b": {
+      "shards": 9,
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision_resolved": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "pooling": "last",
+      "aggregation_method": "chunk_tok_weighted_mean_l2",
+      "n_docs": 4256,
+      "n_docs_aggregated": 4256,
+      "embedding_dimension": 1024,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\embeddings\\dev_risk_titles_all_qwen3_0.6b"
+    }
+  },
+  "llm_extractions": [
+    {
+      "file": "t08_audit_anonymized.jsonl",
+      "n_records": 50,
+      "sha256": "9fe1848b5648df33b6366380ea7b2fb0afee860908581a0d30f2578ead6092b1",
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\llm_extractions\\t08_audit_anonymized.jsonl"
+    },
+    {
+      "file": "t08_audit_counterfactual.jsonl",
+      "n_records": 50,
+      "sha256": "7e6a4b7f57b0404f766e9cbb2db329bb95ffdbe97d8abcaacb0dbac6a132a684",
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\llm_extractions\\t08_audit_counterfactual.jsonl"
+    },
+    {
+      "file": "t08_audit_denumeric.jsonl",
+      "n_records": 50,
+      "sha256": "9da340ee9085badee0d6704ab2ac2be2880ca8c4a348f8c7ef6a332390a4bffd",
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\llm_extractions\\t08_audit_denumeric.jsonl"
+    },
+    {
+      "file": "t08_audit_identity_swap.jsonl",
+      "n_records": 50,
+      "sha256": "954d6a4cea5a4869560727bbefabefd5d985d9253757f32e16d0d4c22ac5e820",
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\llm_extractions\\t08_audit_identity_swap.jsonl"
+    },
+    {
+      "file": "t08_audit_original.jsonl",
+      "n_records": 200,
+      "sha256": "37cfb661c59a99aa3cd11974f9c7e1d73aab3e3d0d9dfed58f48f15bb625c1db",
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\llm_extractions\\t08_audit_original.jsonl"
+    },
+    {
+      "file": "t08_audit_repeat50.jsonl",
+      "n_records": 50,
+      "sha256": "2bc5cb897e24a88511ae22bb90dcc6864261f85081d38d6775da0be8f9a4188e",
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\llm_extractions\\t08_audit_repeat50.jsonl"
+    },
+    {
+      "file": "t08_risk_pdf_explore_120.jsonl",
+      "n_records": 120,
+      "sha256": "eeec83c12397d185c4a64f813c24dd30e719053d626d18f2336d163360d6824a",
+      "dest": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\llm_extractions\\t08_risk_pdf_explore_120.jsonl"
+    }
+  ],
+  "benchmarks": [
+    "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\benchmarks\\batch_embeddings_summary.json",
+    "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\benchmarks\\stage1_benchmark_summary.json",
+    "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported\\benchmarks\\stage4_risk_llm_summary.json"
+  ]
+}

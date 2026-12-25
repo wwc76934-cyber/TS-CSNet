@@ -89,3 +89,32 @@
   2. 同步改善相对最大回撤与 Active CVaR5，而换手仅增 `+0.077x`；
   3. 清晰击败例行异动安慰剂组（后者回撤与 CVaR5 均恶化且统计不显著）；
   4. 仍须牢记现实边界：约 `13%–35%` 的极端风险公告在首日已跌停/停牌锁死，任何公告后风控都无法消除这部分隔夜与锁仓冲击，其真实价值在于规避打开后的持续性二次下跌与避免新建风险仓位。
+
+---
+
+## 五、H4（第一轮 Colab 增补）：同样本 282 篇风险 PDF 正文 vs 标题双模型 Embedding 对比与 Stage 4 120 篇 LLM 抽取质量审计
+
+> **评估脚本与产物**：[v3_t08_10_eval_risk_embeddings_and_llm.py](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/scripts/v3_t08_10_eval_risk_embeddings_and_llm.py) | [h4_matched282_risk_embeddings_comparison_dev.csv](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/outputs/v3_research/t08/risk_research/h4_matched282_risk_embeddings_comparison_dev.csv) | [h4_stage4_risk_llm_vs_rules_120.csv](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/outputs/v3_research/t08/risk_research/h4_stage4_risk_llm_vs_rules_120.csv) | [t08_h4_risk_embeddings_and_llm_summary.json](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/outputs/v3_research/t08/risk_research/t08_h4_risk_embeddings_and_llm_summary.json)
+
+### 5.1 严格同样本 282 篇风险 PDF：标题 vs 分块完整正文 vs 标题+正文（时间滚动 OOF，`N_OOF = 209`，零截断）
+
+与简短业绩预告摘要截然不同，在信息密度高出 10 倍以上的重大风险公告 PDF 上，**两款冻结现代 Embedding 模型均证实完整正文（经滑窗分块+Token 加权 L2 聚合，零静默截断）携带超出标题的真实增量尾部风险信息**：
+
+| 模型 | 文本视图（严格相同 282 篇事件） | 多块文档比例 / 截断率 | 实质 vs 例行 ROC-AUC | **20d 尾部损失 `<= -15%` ROC / PR-AUC** | **打开后可规避 `<= -15%` ROC-AUC** |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `Rule_Title_Novelty_Baseline` | 标题+因果新颖度规则 | — | 1.0000 | 0.5976 / 0.3385 | 0.5935 |
+| `Rule_PDF_Enriched_Baseline` | 正则 PDF 严重度评分 | — | 0.9935 | 0.4580 / 0.2546 | 0.4308 |
+| `Qwen3-Embedding-0.6B` | `title_only` | 0.0% / 0.0% | 0.9761 | 0.6027 / 0.3458 | 0.6040 |
+| `Qwen3-Embedding-0.6B` | **`body_only`（分块聚合）** | 20.2% / **0.0%** | 0.9469 | **0.6220** / 0.3507 | **0.6141** |
+| **`Qwen3-Embedding-0.6B`** | **`title_plus_body`（分块聚合）** | **20.9% / 0.0%** | **0.9711** | **0.6358 / 0.3594** (`+0.033 vs title`) | **0.6095** |
+| `BAAI/bge-m3` | `title_only` | 0.0% / 0.0% | 0.9910 | 0.5966 / 0.3557 | 0.5219 |
+| `BAAI/bge-m3` | **`body_only`（分块聚合）** | 19.2% / **0.0%** | 0.9488 | **0.6073** / 0.3481 | **0.6100** (`+0.088 vs title`) |
+| **`BAAI/bge-m3`** | **`title_plus_body`（分块聚合）** | **19.9% / 0.0%** | **0.9619** | **0.6070** / 0.3369 | **0.6153** (`+0.093 vs title`) |
+
+### 5.2 Stage 4 探索性实验：`Qwen/Qwen3-4B-Instruct-2507` 120 篇风险 PDF 10 字段抽取审计（仅限语义抽取质量，不宣称组合 Alpha）
+
+在纯 PIT 分层抽取的 120 篇 DEV 风险 PDF 正文上（严禁按未来收益选样，仅向模型提供公告日以前 180 天实质风险条数作为前置上下文，平均正文字符覆盖率 **`98.21%`**，`97.5%` 全文输入）：
+- **结构与模板辨识优势**：`JSON 有效率 = 100.0% (120/120)`、`Schema 合法率 = 97.5%`、`去空白原文引用命中率 = 92.65%`、`内部语义一致性 = 100.0%`；对**例行模板化风险提示**的判别与规则基线一致率达 **`86.67%`**（将 `70.0%` 例行异动判为例行模板，而仅将 `8.89%` 实质风险判为模板）；实质 vs 非实质大类一致率 **`78.33%`**，10 细分风险大类精确一致率 `61.67%`，涉案金额抽取命中 32 篇（与正则 39 篇交集 24 篇，LLM 更善于排除注册资本等非涉险金额）。
+- **必须如实暴露并留待下一轮修复的两项关键局限**：
+  1. **`disclosure_stage` 坍缩缺陷**：模型将 **`120/120` 篇全部输出为 `first_disclosure`**（`0` 篇输出 `follow_up_progress` 或 `UNKNOWN`），即使标题明确含“进展公告”或前置 `prior_material_count_180d > 0` 仍未切换状态——证明 4B 模型在单轮长 Prompt 下容易忽略附带历史计数，后续若扩跑风险 PDF 必须改为显式双步判断或规则+LLM 混合判定；
+  2. **PDF 换行导致原始精确偏移偏低**：因 PyMuPDF 抽取文本保留逐行换行符 `\n`，LLM 输出连续句子在去空白匹配下高达 `92.65%`，但未去空白的 `exact_offset_rate` 仅 `19.28%`——后续须在送入 LLM 前先做确定性段落换行规整化。

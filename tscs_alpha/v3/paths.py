@@ -68,6 +68,16 @@ def t08_data_dir(*parts: str) -> Path:
     return p
 
 
+def t08_colab_upload_dev_dir(*parts: str) -> Path:
+    """Canonical strictly DEV-only Colab upload pack directory under data/text_t08/colab_upload_dev/."""
+    return t08_data_dir("colab_upload_dev", *parts)
+
+
+def t08_colab_imported_dir(*parts: str) -> Path:
+    """Canonical unified local import root for verified Colab GPU outputs."""
+    return t08_data_dir("colab_imported", *parts)
+
+
 def t08_fundamentals_dir(*parts: str) -> Path:
     """Writable gitignored fundamentals directory under data/fundamentals_t08/."""
     p = PROJECT_ROOT / "data" / "fundamentals_t08"

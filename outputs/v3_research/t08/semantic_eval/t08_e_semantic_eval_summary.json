@@ -1,129 +1,832 @@
 {
-  "generated_at": "2026-12-25 13:21:29",
-  "local_embedding_model": "BAAI/bge-small-zh-v1.5",
-  "local_embedding_release_date": "2023-09-12",
-  "pretraining_contamination_warning": "BAAI/bge-small-zh-v1.5 was released on 2023-09-12 (after 2013-2021 DEV). Must carry PRETRAINING_CONTAMINATION_RISK=TRUE; P4/P5/Counterfactual/Identity-Swap audits quantify sensitivity.",
-  "colab_llm_status": "PENDING_USER_COLAB_EXECUTION (pack & audited notebooks delivered in T08-D5; auto-import hook ready)",
-  "e3_review_pack_rows": 100,
-  "e3_review_strata_counts": {
-    "01_main_business_growth": 10,
-    "02_profit_decline": 10,
-    "03_one_off_gains": 10,
-    "04_multi_driver_mixed": 10,
-    "05_turnaround_to_profit": 10,
-    "06_loss_expansion_or_first_loss": 10,
-    "07_forecast_revision": 10,
-    "08_negation_expressions": 10,
-    "09_operating_risk_impairment": 10,
-    "10_insufficient_or_short": 10
+  "generated_at": "2026-12-25 19:03:08",
+  "audit_corpus": "dev_llm_audit_t08_400_v2.jsonl",
+  "n_audit_docs": 400,
+  "n_unique_originals": 200,
+  "colab_imported_root": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_imported",
+  "auto_rule_baseline_repaired_audit": {
+    "evidence_level": "AUTO_VERIFIED_E4_E5_NO_HUMAN_GOLD_STANDARD",
+    "evaluator_version": "v3_t08_event_extraction_v3",
+    "model_id": "AUTO_RULE_BASELINE_V2",
+    "revision": "deterministic_regex",
+    "n_original_docs": 200,
+    "n_original_json_valid": 200,
+    "original_quality_overall": {
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "required_field_completeness": 1.0,
+      "citation_exists_rate": 1.0,
+      "exact_offset_rate": 1.0,
+      "hallucinated_no_evidence_rate": 0.0,
+      "semantic_consistency_rate": 1.0
+    },
+    "original_quality_valid_parsed_only": {
+      "n_valid_json": 200,
+      "schema_valid_rate": 1.0,
+      "citation_exists_rate": 1.0,
+      "semantic_consistency_rate": 1.0
+    },
+    "semantic_preserving_transforms": {
+      "repeatability_50": {
+        "n_total_pairs": 50,
+        "n_text_actually_modified": 0,
+        "n_both_json_valid": 50,
+        "both_json_valid_rate": 1.0,
+        "overall_recurring_agreement": 1.0,
+        "valid_paired_recurring_agreement": 1.0,
+        "overall_multi_var_agreement": 1.0,
+        "valid_paired_multi_var_agreement": 1.0,
+        "per_variable": {
+          "recurring_status": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "operating_direction": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "statement_basis": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.recurring_earnings": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.non_recurring_gains": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.sales_volume": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.demand_outlook": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          }
+        }
+      },
+      "p4_anonymization_50": {
+        "n_total_pairs": 50,
+        "n_text_actually_modified": 50,
+        "n_both_json_valid": 50,
+        "both_json_valid_rate": 1.0,
+        "overall_recurring_agreement": 1.0,
+        "valid_paired_recurring_agreement": 1.0,
+        "overall_multi_var_agreement": 1.0,
+        "valid_paired_multi_var_agreement": 1.0,
+        "per_variable": {
+          "recurring_status": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "operating_direction": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "statement_basis": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.recurring_earnings": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.non_recurring_gains": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.sales_volume": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.demand_outlook": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          }
+        }
+      },
+      "p5_denumeric_50": {
+        "n_total_pairs": 50,
+        "n_text_actually_modified": 50,
+        "n_both_json_valid": 50,
+        "both_json_valid_rate": 1.0,
+        "overall_recurring_agreement": 1.0,
+        "valid_paired_recurring_agreement": 1.0,
+        "overall_multi_var_agreement": 1.0,
+        "valid_paired_multi_var_agreement": 1.0,
+        "per_variable": {
+          "recurring_status": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "operating_direction": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "statement_basis": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.recurring_earnings": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.non_recurring_gains": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.sales_volume": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.demand_outlook": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          }
+        }
+      },
+      "e5_identity_swap_50": {
+        "n_total_pairs": 50,
+        "n_text_actually_modified": 50,
+        "n_both_json_valid": 50,
+        "both_json_valid_rate": 1.0,
+        "overall_recurring_agreement": 1.0,
+        "valid_paired_recurring_agreement": 1.0,
+        "overall_multi_var_agreement": 1.0,
+        "valid_paired_multi_var_agreement": 1.0,
+        "per_variable": {
+          "recurring_status": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "operating_direction": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "statement_basis": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.recurring_earnings": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.non_recurring_gains": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.sales_volume": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.demand_outlook": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          }
+        }
+      }
+    },
+    "semantic_altering_transforms": {
+      "counterfactual_driver_swap_50": {
+        "n_total_pairs": 50,
+        "n_text_actually_modified": 50,
+        "n_both_json_valid": 50,
+        "both_json_valid_rate": 1.0,
+        "overall_recurring_agreement": 0.02,
+        "valid_paired_recurring_agreement": 0.02,
+        "overall_multi_var_agreement": 0.3829,
+        "valid_paired_multi_var_agreement": 0.3829,
+        "per_variable": {
+          "recurring_status": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 1,
+            "overall_agreement": 0.02,
+            "valid_paired_agreement": 0.02
+          },
+          "operating_direction": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 11,
+            "overall_agreement": 0.22,
+            "valid_paired_agreement": 0.22
+          },
+          "statement_basis": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 29,
+            "overall_agreement": 0.58,
+            "valid_paired_agreement": 0.58
+          },
+          "sf.recurring_earnings": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 1,
+            "overall_agreement": 0.02,
+            "valid_paired_agreement": 0.02
+          },
+          "sf.non_recurring_gains": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 1,
+            "overall_agreement": 0.02,
+            "valid_paired_agreement": 0.02
+          },
+          "sf.sales_volume": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 41,
+            "overall_agreement": 0.82,
+            "valid_paired_agreement": 0.82
+          },
+          "sf.demand_outlook": {
+            "n_total": 50,
+            "n_valid_pairs": 50,
+            "n_agree": 50,
+            "overall_agreement": 1.0,
+            "valid_paired_agreement": 1.0
+          }
+        },
+        "recurring_flip_sensitivity_overall": 0.98,
+        "recurring_flip_sensitivity_valid": 0.98,
+        "multi_var_flip_rate_valid": 0.6171,
+        "any_core_driver_flip_rate_overall": 0.98,
+        "expected_target_flip_rate_overall": 0.98,
+        "expected_target_flip_rate_valid": 0.98,
+        "n_directional_valid": 50,
+        "n_directional_hit": 49
+      }
+    },
+    "gate_checks": {
+      "json_valid_ge_0.95": true,
+      "schema_valid_ge_0.85": true,
+      "citation_exists_ge_0.85": true,
+      "semantic_consistency_ge_0.85": true,
+      "repeat_recurring_ge_0.90": true,
+      "repeat_multivar_ge_0.85": true,
+      "p4_anon_multivar_ge_0.75": true,
+      "e5_swap_multivar_ge_0.75": true,
+      "cf_flip_sensitivity_ge_0.50": true,
+      "cf_expected_target_flip_ge_0.50": true
+    },
+    "gate_pass": true,
+    "throughput": {}
   },
-  "e4_rule_baseline_4level_metrics": {
-    "n_docs": 400,
-    "level1_json_valid_rate": 1.0,
-    "level2_schema_valid_rate": 1.0,
-    "level2b_field_completeness": 1.0,
-    "level3_citation_exists_rate": 1.0,
-    "level3b_exact_offset_rate": 1.0,
-    "level4_semantic_consistency_rate": 1.0,
-    "counterfactual_driver_swap_rule_shift": -0.0373,
-    "identity_swap_rule_exact_invariance_rate": 1.0
+  "colab_qwen3_4b_repaired_audit": {
+    "evidence_level": "AUTO_VERIFIED_E4_E5_NO_HUMAN_GOLD_STANDARD",
+    "evaluator_version": "v3_t08_event_extraction_v3",
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "n_original_docs": 200,
+    "n_original_json_valid": 190,
+    "original_quality_overall": {
+      "json_valid_rate": 0.95,
+      "schema_valid_rate": 0.945,
+      "required_field_completeness": 0.95,
+      "citation_exists_rate": 0.9417,
+      "exact_offset_rate": 0.9392,
+      "hallucinated_no_evidence_rate": 0.05,
+      "semantic_consistency_rate": 0.95
+    },
+    "original_quality_valid_parsed_only": {
+      "n_valid_json": 190,
+      "schema_valid_rate": 0.9947,
+      "citation_exists_rate": 0.9912,
+      "semantic_consistency_rate": 1.0
+    },
+    "semantic_preserving_transforms": {
+      "repeatability_50": {
+        "n_total_pairs": 50,
+        "n_text_actually_modified": 0,
+        "n_both_json_valid": 47,
+        "both_json_valid_rate": 0.94,
+        "overall_recurring_agreement": 0.94,
+        "valid_paired_recurring_agreement": 1.0,
+        "overall_multi_var_agreement": 0.9371,
+        "valid_paired_multi_var_agreement": 0.997,
+        "per_variable": {
+          "recurring_status": {
+            "n_total": 50,
+            "n_valid_pairs": 47,
+            "n_agree": 47,
+            "overall_agreement": 0.94,
+            "valid_paired_agreement": 1.0
+          },
+          "operating_direction": {
+            "n_total": 50,
+            "n_valid_pairs": 47,
+            "n_agree": 47,
+            "overall_agreement": 0.94,
+            "valid_paired_agreement": 1.0
+          },
+          "statement_basis": {
+            "n_total": 50,
+            "n_valid_pairs": 47,
+            "n_agree": 47,
+            "overall_agreement": 0.94,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.recurring_earnings": {
+            "n_total": 50,
+            "n_valid_pairs": 47,
+            "n_agree": 46,
+            "overall_agreement": 0.92,
+            "valid_paired_agreement": 0.9787
+          },
+          "sf.non_recurring_gains": {
+            "n_total": 50,
+            "n_valid_pairs": 47,
+            "n_agree": 47,
+            "overall_agreement": 0.94,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.sales_volume": {
+            "n_total": 50,
+            "n_valid_pairs": 47,
+            "n_agree": 47,
+            "overall_agreement": 0.94,
+            "valid_paired_agreement": 1.0
+          },
+          "sf.demand_outlook": {
+            "n_total": 50,
+            "n_valid_pairs": 47,
+            "n_agree": 47,
+            "overall_agreement": 0.94,
+            "valid_paired_agreement": 1.0
+          }
+        }
+      },
+      "p4_anonymization_50": {
+        "n_total_pairs": 50,
+        "n_text_actually_modified": 50,
+        "n_both_json_valid": 43,
+        "both_json_valid_rate": 0.86,
+        "overall_recurring_agreement": 0.82,
+        "valid_paired_recurring_agreement": 0.9535,
+        "overall_multi_var_agreement": 0.7943,
+        "valid_paired_multi_var_agreement": 0.9236,
+        "per_variable": {
+          "recurring_status": {
+            "n_total": 50,
+            "n_valid_pairs": 43,
+            "n_agree": 41,
+            "overall_agreement": 0.82,
+            "valid_paired_agreement": 0.9535
+          },
+          "operating_direction": {
+            "n_total": 50,
+            "n_valid_pairs": 43,
+            "n_agree": 43,
+            "overall_agreement": 0.86,
+            "valid_paired_agreement": 1.0
+          },
+          "statement_basis": {
+            "n_total": 50,
+            "n_valid_pairs": 43,
+            "n_agree": 41,
+            "overall_agreement": 0.82,
+            "valid_paired_agreement": 0.9535
+          },
+          "sf.recurring_earnings": {
+            "n_total": 50,
+            "n_valid_pairs": 43,
+            "n_agree": 41,
+            "overall_agreement": 0.82,
+            "valid_paired_agreement": 0.9535
+          },
+          "sf.non_recurring_gains": {
+            "n_total": 50,
+            "n_valid_pairs": 43,
+            "n_agree": 38,
+            "overall_agreement": 0.76,
+            "valid_paired_agreement": 0.8837
+          },
+          "sf.sales_volume": {
+            "n_total": 50,
+            "n_valid_pairs": 43,
+            "n_agree": 36,
+            "overall_agreement": 0.72,
+            "valid_paired_agreement": 0.8372
+          },
+          "sf.demand_outlook": {
+            "n_total": 50,
+            "n_valid_pairs": 43,
+            "n_agree": 38,
+            "overall_agreement": 0.76,
+            "valid_paired_agreement": 0.8837
+          }
+        }
+      },
+      "p5_denumeric_50": {
+        "n_total_pairs": 50,
+        "n_text_actually_modified": 50,
+        "n_both_json_valid": 44,
+        "both_json_valid_rate": 0.88,
+        "overall_recurring_agreement": 0.84,
+        "valid_paired_recurring_agreement": 0.9545,
+        "overall_multi_var_agreement": 0.78,
+        "valid_paired_multi_var_agreement": 0.8864,
+        "per_variable": {
+          "recurring_status": {
+            "n_total": 50,
+            "n_valid_pairs": 44,
+            "n_agree": 42,
+            "overall_agreement": 0.84,
+            "valid_paired_agreement": 0.9545
+          },
+          "operating_direction": {
+            "n_total": 50,
+            "n_valid_pairs": 44,
+            "n_agree": 42,
+            "overall_agreement": 0.84,
+            "valid_paired_agreement": 0.9545
+          },
+          "statement_basis": {
+            "n_total": 50,
+            "n_valid_pairs": 44,
+            "n_agree": 35,
+            "overall_agreement": 0.7,
+            "valid_paired_agreement": 0.7955
+          },
+          "sf.recurring_earnings": {
+            "n_total": 50,
+            "n_valid_pairs": 44,
+            "n_agree": 41,
+            "overall_agreement": 0.82,
+            "valid_paired_agreement": 0.9318
+          },
+          "sf.non_recurring_gains": {
+            "n_total": 50,
+            "n_valid_pairs": 44,
+            "n_agree": 37,
+            "overall_agreement": 0.74,
+            "valid_paired_agreement": 0.8409
+          },
+          "sf.sales_volume": {
+            "n_total": 50,
+            "n_valid_pairs": 44,
+            "n_agree": 36,
+            "overall_agreement": 0.72,
+            "valid_paired_agreement": 0.8182
+          },
+          "sf.demand_outlook": {
+            "n_total": 50,
+            "n_valid_pairs": 44,
+            "n_agree": 40,
+            "overall_agreement": 0.8,
+            "valid_paired_agreement": 0.9091
+          }
+        }
+      },
+      "e5_identity_swap_50": {
+        "n_total_pairs": 50,
+        "n_text_actually_modified": 50,
+        "n_both_json_valid": 46,
+        "both_json_valid_rate": 0.92,
+        "overall_recurring_agreement": 0.82,
+        "valid_paired_recurring_agreement": 0.8913,
+        "overall_multi_var_agreement": 0.8171,
+        "valid_paired_multi_var_agreement": 0.8882,
+        "per_variable": {
+          "recurring_status": {
+            "n_total": 50,
+            "n_valid_pairs": 46,
+            "n_agree": 41,
+            "overall_agreement": 0.82,
+            "valid_paired_agreement": 0.8913
+          },
+          "operating_direction": {
+            "n_total": 50,
+            "n_valid_pairs": 46,
+            "n_agree": 44,
+            "overall_agreement": 0.88,
+            "valid_paired_agreement": 0.9565
+          },
+          "statement_basis": {
+            "n_total": 50,
+            "n_valid_pairs": 46,
+            "n_agree": 39,
+            "overall_agreement": 0.78,
+            "valid_paired_agreement": 0.8478
+          },
+          "sf.recurring_earnings": {
+            "n_total": 50,
+            "n_valid_pairs": 46,
+            "n_agree": 40,
+            "overall_agreement": 0.8,
+            "valid_paired_agreement": 0.8696
+          },
+          "sf.non_recurring_gains": {
+            "n_total": 50,
+            "n_valid_pairs": 46,
+            "n_agree": 40,
+            "overall_agreement": 0.8,
+            "valid_paired_agreement": 0.8696
+          },
+          "sf.sales_volume": {
+            "n_total": 50,
+            "n_valid_pairs": 46,
+            "n_agree": 42,
+            "overall_agreement": 0.84,
+            "valid_paired_agreement": 0.913
+          },
+          "sf.demand_outlook": {
+            "n_total": 50,
+            "n_valid_pairs": 46,
+            "n_agree": 40,
+            "overall_agreement": 0.8,
+            "valid_paired_agreement": 0.8696
+          }
+        }
+      }
+    },
+    "semantic_altering_transforms": {
+      "counterfactual_driver_swap_50": {
+        "n_total_pairs": 50,
+        "n_text_actually_modified": 50,
+        "n_both_json_valid": 48,
+        "both_json_valid_rate": 0.96,
+        "overall_recurring_agreement": 0.4,
+        "valid_paired_recurring_agreement": 0.4167,
+        "overall_multi_var_agreement": 0.5029,
+        "valid_paired_multi_var_agreement": 0.5238,
+        "per_variable": {
+          "recurring_status": {
+            "n_total": 50,
+            "n_valid_pairs": 48,
+            "n_agree": 20,
+            "overall_agreement": 0.4,
+            "valid_paired_agreement": 0.4167
+          },
+          "operating_direction": {
+            "n_total": 50,
+            "n_valid_pairs": 48,
+            "n_agree": 36,
+            "overall_agreement": 0.72,
+            "valid_paired_agreement": 0.75
+          },
+          "statement_basis": {
+            "n_total": 50,
+            "n_valid_pairs": 48,
+            "n_agree": 40,
+            "overall_agreement": 0.8,
+            "valid_paired_agreement": 0.8333
+          },
+          "sf.recurring_earnings": {
+            "n_total": 50,
+            "n_valid_pairs": 48,
+            "n_agree": 20,
+            "overall_agreement": 0.4,
+            "valid_paired_agreement": 0.4167
+          },
+          "sf.non_recurring_gains": {
+            "n_total": 50,
+            "n_valid_pairs": 48,
+            "n_agree": 12,
+            "overall_agreement": 0.24,
+            "valid_paired_agreement": 0.25
+          },
+          "sf.sales_volume": {
+            "n_total": 50,
+            "n_valid_pairs": 48,
+            "n_agree": 18,
+            "overall_agreement": 0.36,
+            "valid_paired_agreement": 0.375
+          },
+          "sf.demand_outlook": {
+            "n_total": 50,
+            "n_valid_pairs": 48,
+            "n_agree": 30,
+            "overall_agreement": 0.6,
+            "valid_paired_agreement": 0.625
+          }
+        },
+        "recurring_flip_sensitivity_overall": 0.56,
+        "recurring_flip_sensitivity_valid": 0.5833,
+        "multi_var_flip_rate_valid": 0.4762,
+        "any_core_driver_flip_rate_overall": 0.86,
+        "expected_target_flip_rate_overall": 0.78,
+        "expected_target_flip_rate_valid": 0.8125,
+        "n_directional_valid": 48,
+        "n_directional_hit": 39
+      }
+    },
+    "gate_checks": {
+      "json_valid_ge_0.95": true,
+      "schema_valid_ge_0.85": true,
+      "citation_exists_ge_0.85": true,
+      "semantic_consistency_ge_0.85": true,
+      "repeat_recurring_ge_0.90": true,
+      "repeat_multivar_ge_0.85": true,
+      "p4_anon_multivar_ge_0.75": true,
+      "e5_swap_multivar_ge_0.75": true,
+      "cf_flip_sensitivity_ge_0.50": true,
+      "cf_expected_target_flip_ge_0.50": true
+    },
+    "gate_pass": true,
+    "throughput": {},
+    "status": "EVALUATED_REAL_COLAB_OUTPUT"
   },
-  "e5_local_embedding_contamination_audit": {
-    "p4_anonymized_vs_orig": {
-      "n_pairs": 50,
-      "mean_cosine_sim": 0.9879,
-      "p10_cosine_sim": 0.9613,
-      "mean_quality_axis_orig": 0.0921,
-      "mean_quality_axis_pert": 0.0877,
-      "mean_quality_axis_shift": -0.0044,
-      "axis_rank_corr": 0.9934,
-      "drop_on_perturbation_rate": 0.38
+  "e3_100_review_comparison": {
+    "provenance_disclosure": {
+      "rule_labels": "AUTO_RULE_BASELINE (deterministic regex rules)",
+      "llm_labels": "LLM_MODEL_OUTPUT (Qwen/Qwen3-4B-Instruct-2507)",
+      "human_labels": "NONE_YET — worksheet ready for independent human review; NEVER conflated with model/rule labels!"
     },
-    "p5_denumeric_vs_orig": {
-      "n_pairs": 50,
-      "mean_cosine_sim": 0.9688,
-      "p10_cosine_sim": 0.9198,
-      "mean_quality_axis_orig": 0.0921,
-      "mean_quality_axis_pert": 0.0844,
-      "mean_quality_axis_shift": -0.0077,
-      "axis_rank_corr": 0.9761,
-      "drop_on_perturbation_rate": 0.56
-    },
-    "counterfactual_driver_swap_vs_orig": {
-      "n_pairs": 50,
-      "mean_cosine_sim": 0.9341,
-      "p10_cosine_sim": 0.8703,
-      "mean_quality_axis_orig": 0.0921,
-      "mean_quality_axis_pert": 0.0393,
-      "mean_quality_axis_shift": -0.0527,
-      "axis_rank_corr": 0.5698,
-      "drop_on_perturbation_rate": 0.78
-    },
-    "e5_identity_swap_vs_orig": {
-      "n_pairs": 50,
-      "mean_cosine_sim": 0.9879,
-      "p10_cosine_sim": 0.9613,
-      "mean_quality_axis_orig": 0.0921,
-      "mean_quality_axis_pert": 0.0877,
-      "mean_quality_axis_shift": -0.0044,
-      "axis_rank_corr": 0.9934,
-      "drop_on_perturbation_rate": 0.38
+    "n_e3_docs": 100,
+    "n_matched_in_llm_audit": 100,
+    "llm_json_valid_rate_on_e3": 0.96,
+    "overall_rule_vs_llm_recurring_agreement": 0.16,
+    "valid_parsed_rule_vs_llm_recurring_agreement": 0.1667,
+    "overall_rule_vs_llm_direction_agreement": 0.35,
+    "valid_parsed_rule_vs_llm_direction_agreement": 0.3646,
+    "by_stratum": {
+      "01_main_business_growth": {
+        "n": 10,
+        "json_valid": 10,
+        "rec_agree": 5,
+        "dir_agree": 4
+      },
+      "02_profit_decline": {
+        "n": 10,
+        "json_valid": 10,
+        "rec_agree": 0,
+        "dir_agree": 1
+      },
+      "03_one_off_gains": {
+        "n": 10,
+        "json_valid": 10,
+        "rec_agree": 0,
+        "dir_agree": 4
+      },
+      "04_multi_driver_mixed": {
+        "n": 10,
+        "json_valid": 8,
+        "rec_agree": 0,
+        "dir_agree": 2
+      },
+      "05_turnaround_to_profit": {
+        "n": 10,
+        "json_valid": 10,
+        "rec_agree": 3,
+        "dir_agree": 4
+      },
+      "06_loss_expansion_or_first_loss": {
+        "n": 10,
+        "json_valid": 10,
+        "rec_agree": 1,
+        "dir_agree": 3
+      },
+      "07_forecast_revision": {
+        "n": 10,
+        "json_valid": 9,
+        "rec_agree": 1,
+        "dir_agree": 5
+      },
+      "08_negation_expressions": {
+        "n": 10,
+        "json_valid": 10,
+        "rec_agree": 0,
+        "dir_agree": 6
+      },
+      "09_operating_risk_impairment": {
+        "n": 10,
+        "json_valid": 10,
+        "rec_agree": 2,
+        "dir_agree": 2
+      },
+      "10_insufficient_or_short": {
+        "n": 10,
+        "json_valid": 9,
+        "rec_agree": 4,
+        "dir_agree": 4
+      }
     }
   },
-  "local_embedding_manifests": {
-    "orig": {
-      "model_id": "BAAI/bge-small-zh-v1.5",
-      "model_revision": "7999e1d3359715c523056ef9478215996d62a620",
-      "model_release_date": "2023-09-12",
-      "pretraining_contamination_risk_on_2013_2021": true,
-      "pooling": "cls",
-      "padding_side": "right",
-      "max_length": 256,
-      "normalization": "l2",
-      "embedding_dimension": 512,
-      "n_docs": 7041,
-      "elapsed_sec": 271.88,
-      "docs_per_sec": 25.9,
-      "created_at": "2026-12-25 13:10:03",
-      "document_ids_sha256": "8b82a1506cfae1e4a1041573752a8b70d9de149e566908bf3504c2099fe1fc1f",
-      "partition": "DEV_2013_2021_ONLY",
-      "variant": "orig"
+  "e5_local_bge_small_audit_v2": {
+    "status": "SKIPPED_IN_FAST_MODE"
+  },
+  "e5_colab_dual_embeddings_audit": {
+    "qwen3_emb_0.6b": {
+      "status": "EVALUATED",
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "embedding_dimension": 1024,
+      "coverage_orig": 1.0,
+      "p4_anon_cosine_all7041": {
+        "n": 7041,
+        "mean": 0.942,
+        "p10": 0.8437
+      },
+      "p5_denum_cosine_all7041": {
+        "n": 7041,
+        "mean": 0.948,
+        "p10": 0.8518
+      }
     },
-    "p4_anon": {
-      "model_id": "BAAI/bge-small-zh-v1.5",
-      "model_revision": "7999e1d3359715c523056ef9478215996d62a620",
-      "model_release_date": "2023-09-12",
-      "pretraining_contamination_risk_on_2013_2021": true,
-      "pooling": "cls",
-      "padding_side": "right",
-      "max_length": 256,
-      "normalization": "l2",
-      "embedding_dimension": 512,
-      "n_docs": 7041,
-      "elapsed_sec": 288.61,
-      "docs_per_sec": 24.4,
-      "created_at": "2026-12-25 13:14:52",
-      "document_ids_sha256": "8b82a1506cfae1e4a1041573752a8b70d9de149e566908bf3504c2099fe1fc1f",
-      "partition": "DEV_2013_2021_ONLY",
-      "variant": "p4_anon"
-    },
-    "p5_denum": {
-      "model_id": "BAAI/bge-small-zh-v1.5",
-      "model_revision": "7999e1d3359715c523056ef9478215996d62a620",
-      "model_release_date": "2023-09-12",
-      "pretraining_contamination_risk_on_2013_2021": true,
-      "pooling": "cls",
-      "padding_side": "right",
-      "max_length": 256,
-      "normalization": "l2",
-      "embedding_dimension": 512,
-      "n_docs": 7041,
-      "elapsed_sec": 293.13,
-      "docs_per_sec": 24.0,
-      "created_at": "2026-12-25 13:19:45",
-      "document_ids_sha256": "8b82a1506cfae1e4a1041573752a8b70d9de149e566908bf3504c2099fe1fc1f",
-      "partition": "DEV_2013_2021_ONLY",
-      "variant": "p5_denum"
+    "bge_m3": {
+      "status": "EVALUATED",
+      "model_id": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "embedding_dimension": 1024,
+      "coverage_orig": 1.0,
+      "p4_anon_cosine_all7041": {
+        "n": 7041,
+        "mean": 0.9715,
+        "p10": 0.9225
+      },
+      "p5_denum_cosine_all7041": {
+        "n": 7041,
+        "mean": 0.9698,
+        "p10": 0.9291
+      }
     }
-  }
+  },
+  "elapsed_sec": 1.58
 }

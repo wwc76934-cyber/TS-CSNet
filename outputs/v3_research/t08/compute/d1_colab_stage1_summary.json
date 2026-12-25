@@ -1,0 +1,114 @@
+{
+  "gpu_info": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "gpu_name": "Tesla T4",
+    "vram_gb": 14.56,
+    "bf16_supported": true,
+    "dtype": "bfloat16"
+  },
+  "pack_verified": {
+    "dev_forecasts_orig_7041.jsonl": {
+      "n_docs": 7041,
+      "partitions": [
+        "DEV_2013_2021"
+      ]
+    },
+    "dev_forecasts_p4_anon_7041.jsonl": {
+      "n_docs": 7041,
+      "partitions": [
+        "DEV_2013_2021"
+      ]
+    },
+    "dev_forecasts_p5_denum_7041.jsonl": {
+      "n_docs": 7041,
+      "partitions": [
+        "DEV_2013_2021"
+      ]
+    },
+    "dev_llm_audit_t08_400_v2.jsonl": {
+      "n_docs": 400,
+      "partitions": [
+        "DEV_2013_2021"
+      ]
+    },
+    "dev_risk_llm_explore_120.jsonl": {
+      "n_docs": 120,
+      "partitions": [
+        "DEV_2013_2021"
+      ]
+    },
+    "dev_risk_matched282_body_only.jsonl": {
+      "n_docs": 282,
+      "partitions": [
+        "DEV_2013_2021"
+      ]
+    },
+    "dev_risk_matched282_title_body.jsonl": {
+      "n_docs": 282,
+      "partitions": [
+        "DEV_2013_2021"
+      ]
+    },
+    "dev_risk_matched282_title_only.jsonl": {
+      "n_docs": 282,
+      "partitions": [
+        "DEV_2013_2021"
+      ]
+    },
+    "dev_risk_titles_all_4256.jsonl": {
+      "n_docs": 4256,
+      "partitions": [
+        "DEV_2013_2021"
+      ]
+    }
+  },
+  "embeddings_bench": {
+    "qwen3_emb_0.6b": {
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision_resolved": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "embedding_dim": 1024,
+      "padding_side": "left",
+      "load_sec": 31.7,
+      "docs_per_s": 4.51,
+      "tokens_per_s": 752.4,
+      "peak_mem_gb": 11.364,
+      "final_batch_size": 32,
+      "resume_skipped_shards": 2,
+      "multi_chunk_docs": 4
+    },
+    "bge_m3": {
+      "model_id": "BAAI/bge-m3",
+      "revision_resolved": "5617a9f61b028005a4858fdac845db406aefb181",
+      "embedding_dim": 1024,
+      "padding_side": "right",
+      "load_sec": 27.7,
+      "docs_per_s": 6.53,
+      "tokens_per_s": 1086.6,
+      "peak_mem_gb": 6.82,
+      "final_batch_size": 32,
+      "resume_skipped_shards": 2,
+      "multi_chunk_docs": 4
+    }
+  },
+  "llm_bench": {
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision_resolved": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "load_sec": 118.5,
+    "batch_size_tested": 4,
+    "gen_sec": 90.51,
+    "docs_per_s": 0.044,
+    "gen_tokens_per_s": 15.2,
+    "peak_mem_gb": 9.977,
+    "json_valid_8docs": "4/4"
+  },
+  "projection": {
+    "est_stage2_dual_emb_min": 156.0,
+    "est_stage3_audit450_min": 150.5,
+    "est_stage4_risk120_min": 50.5,
+    "est_remaining_total_min": 357.0,
+    "assumed_cu_per_hr": 1.96,
+    "est_cu_remaining": 11.66,
+    "stage1_elapsed_sec": 360.1
+  }
+}

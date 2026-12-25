@@ -1,9 +1,25 @@
 {
-  "generated_at": "2026-12-25 14:48:00",
+  "generated_at": "2026-12-25 20:15:00",
   "branch": "ts/v3-t08-semantic-alpha",
   "base_commit": "052b1c12263ae444ea5eec256ba8cdd44655de3a",
   "sample_isolation_status": "STRICT_DEV_ONLY_2013_2021 (ZERO 2022-2025 confirmation returns or 2026 returns evaluated)",
   "frozen_quant_baseline": "B0_Prime_C_DeepEff_HardBeta",
+  "round1_colab_execution": {
+    "status": "COMPLETED_AND_RELEASED",
+    "gpu_used": "Tesla T4 (14.56 GB, SM 7.5, hardware float16; switched from L4/A100 after CLI 503 with user approval)",
+    "billing_rate_cu_per_hr": 1.32,
+    "cu_start": 80.27,
+    "cu_end": 78.35,
+    "cu_consumed": 1.92,
+    "budget_cap_cu": 6.0,
+    "active_assignments_after_stop": 0,
+    "stage1_elapsed_min": 7.9,
+    "stage2_dual_emb_14_jobs_min": 26.7,
+    "stage3_qwen3_4b_audit_450_min": 34.1,
+    "stage4_qwen3_4b_risk_120_min": 12.7,
+    "round2_auto_started": false,
+    "round2_recommendation": "DEFER full 7,041-doc forecast LLM (~11 CU, low expected portfolio ROI); prioritize expanding T08-H risk PDFs to all 1,053 DEV material risks (~2.5-3.5 CU) after fixing Stage-4 disclosure_stage collapse and PDF newline offsets."
+  },
   "decisions": {
     "D1_T07_Remediation": {
       "verdict": "SUPPORTED",
@@ -15,37 +31,37 @@
     },
     "D3_Forecast_Text_Incremental_Operating": {
       "verdict": "REJECTED",
-      "summary": "Pure qualitative text predicts independent F1 standalone (21.21% vs 1.19% numbers-only, all 12 placebos passed), but adds ZERO Holm-Bonferroni significant increment above strong GBDT_d3(N6) (36.61% F1 / 32.92% F2); marginal +0.33-0.47pp hint on F2_OCF_Quality only."
+      "summary": "Pure qualitative text predicts independent F1 standalone (TF-IDF 21.46%, BGE-M3 15.48%, Qwen3-0.6B 11.63%; all 12 placebos passed), but adds ZERO Holm-Bonferroni significant increment above strong GBDT_d3(N6) (36.61% F1 / 32.92% F2); only weak F2_OCF_Quality hint (+0.79pp BGE-M3 Proto, p=0.045 unadjusted)."
     },
     "D4_Modern_Embedding_vs_Traditional_NLP": {
-      "verdict": "INCONCLUSIVE",
-      "summary": "Local 24M bge-small-zh-v1.5 underperformed TF-IDF standalone on operating F1 (14.33% vs 21.46%) and overfit without PCA (-6.13pp), though its OOF residual achieved +3.62% (t=2.49) conditional 20d return IC with PRETRAINING_CONTAMINATION_RISK=TRUE. Colab Qwen3-Embedding-0.6B and bge-m3 await user GPU execution."
+      "verdict": "REJECTED_ON_FORECAST_SUMMARIES_SUPPORTED_ON_RISK_PDF_BODIES",
+      "summary": "Real Colab Qwen3-Embedding-0.6B (1024d) and BAAI/bge-m3 (1024d) BOTH underperformed Char TF-IDF across all 8 forecast tasks (F1 standalone 11.63% & 15.48% vs 21.46%), overfit via Ridge (-7.4 to -10.1pp), and delivered zero portfolio IR gain on B0_Prime (ΔIR=-0.0063 & -0.0012, p>0.77). Conversely, on the exact same 282 verified DEV risk PDFs (0% truncation via chunk aggregation), full PDF body embeddings outperformed titles & regex rules on both models (Qwen3 title+body Tail15 ROC=0.6358 vs title 0.6027; BGE-M3 Avoid15 ROC=0.6153 vs title 0.5219)."
     },
     "D5_LLM_Structured_Extraction": {
-      "verdict": "BLOCKED",
-      "summary": "15-variable ontology, 5-level evidence schema, 4-level validator, 100-doc review pack, 400-doc audit corpus and audited Colab Notebook 03 delivered; Qwen3-4B-Instruct-2507 inference status is PENDING_USER_COLAB_EXECUTION."
+      "verdict": "AUDIT_PASSED_M7_FULL_DEFERRED",
+      "summary": "Qwen3-4B-Instruct-2507 passed 10/10 strict multi-variable gates on repaired 400-doc audit + 50 repeat (JSON 95.0%, Schema 94.5%, Citation 94.2%, Repeat 7-var 93.7%, P4 Anon 79.4%, E5 Swap 81.7%, CF Expected Directional Flip 78.0%/81.3% valid) and beat regex on E3 negation/cyclical cases; Stage-4 120 risk PDFs hit JSON 100%/Boilerplate agree 86.7% but revealed disclosure_stage collapse (120/120 first_disclosure) and raw newline offset drop (19.3% vs 92.7% compact). Full-DEV M7 remains PENDING_ROUND2_APPROVAL (200 unique audit docs cannot support full M7)."
     },
     "D6_TwoStage_Earnings_Quality_Portfolio_Alpha": {
       "verdict": "REJECTED",
-      "summary": "Pre-pricing (+4.24% Pre10 + 3.39% open gap = +7.63%), sparse 15.3% biweekly event coverage, and B0_Prime friction shrink G1-G4b portfolio ΔIR to +0.005..+0.046 (p=0.16-0.83)."
+      "summary": "Pre-pricing (+7.63%), sparse 15.3% biweekly event coverage, and B0_Prime friction yield null portfolio IR across ALL forecast-text variants including Colab Qwen3-0.6B (ΔIR=-0.0063, p=0.974) and BGE-M3 (ΔIR=-0.0012, p=0.775)."
     },
     "D7_Deep_Risk_PDF_Portfolio_Control": {
       "verdict": "SUPPORTED",
-      "summary": "Verified positive portfolio upgrade on frozen B0_Prime under realistic trading locks: H_R5_NovelOrEsc_Exclude achieves ΔIR=+0.0522 (p=0.0357) on DEV 2013-2021 and G5 achieves ΔIR=+0.0956 (t=+3.485, p=0.0005, +42.9bp/yr net, lower Rel MaxDD and CVaR5) on DEV OOF 2016-2021, decisively beating routine-notice placebo H_R6 (p=0.201)."
+      "summary": "Sole statistically significant portfolio upgrade on frozen B0_Prime: H_R5_NovelOrEsc_Exclude achieves ΔIR=+0.0522 (p=0.0357) on DEV 2013-2021 and G5 achieves ΔIR=+0.0956 (t=+3.485, p=0.0005, +42.9bp/yr net, lower Rel MaxDD & CVaR5) on DEV OOF 2016-2021; matched-282 chunked PDF body embeddings further validate incremental body risk information."
     },
     "D8_EndToEnd_Multimodal_Training_Admission": {
       "verdict": "REJECTED",
-      "summary": "Do NOT launch end-to-end multimodal TS-CSNet neural training in TS-T09. Keep B0_Prime frozen and attach verified modular event/risk overlays."
+      "summary": "Do NOT launch end-to-end multimodal TS-CSNet neural training in TS-T09. Keep B0_Prime frozen and attach verified modular risk overlays."
     },
     "D9_Unlock_2022_2025_Confirmation": {
-      "verdict": "BLOCKED",
-      "summary": "Do NOT run 2022-2025 one-shot confirmation yet; await user Colab GPU return + E4/E5 audit + independent review sign-off on frozen candidate B0_Prime_V3_RiskGuard."
+      "verdict": "SEALED_AWAITING_INDEPENDENT_REVIEW",
+      "summary": "2022-2025 confirmation remains strictly sealed and untouched; ready for independent review of Round-1 results and frozen candidate B0_Prime_V3_RiskGuard_H_R5."
     }
   },
   "frozen_candidate_for_future_confirmation": {
     "candidate_id": "B0_Prime_V3_RiskGuard_H_R5",
     "base_strategy": "B0_Prime_C_DeepEff_HardBeta",
-    "risk_overlay": "Exclude stocks with FIRST_DISCLOSURE or ESCALATION material severe risk disclosure (delisting/ST, investigation, debt default/guarantee, penalty/inquiry, controller pledge/freeze, major litigation, impairment shock, accounting correction) within trailing 20 trading days (strictly causal first_tradable_at <= signal_date, realistic can_sell_open locks enforced).",
+    "risk_overlay": "Exclude stocks with FIRST_DISCLOSURE or ESCALATION material severe risk disclosure within trailing 20 trading days (strictly causal first_tradable_at <= signal_date, realistic can_sell_open locks enforced).",
     "dev_2013_2021_metrics": {
       "net_excess_ann": 0.06734,
       "ir": 1.5114,

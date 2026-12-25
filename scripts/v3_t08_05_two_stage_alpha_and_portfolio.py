@@ -1,20 +1,16 @@
 """TS-T08-G: Two-Stage Alpha Modeling, Market Pre-Pricing Forensics, Conditional Event-Subset
 Factor Tests & Frozen B0_Prime Portfolio Fusion (Strictly DEV OOF 2016-2021!).
 
-Strict scientific rules:
-  1. ZERO 2022-2025 confirmation returns are touched or tuned on!
-  2. NEVER zero-fill non-event stocks to inflate full-market RankIC — factor IC tests are strictly
-     conditional on the event-stock subset (reporting exact coverage %).
-  3. Market pre-pricing audit (G2) explicitly separates pre-announcement 10d return, overnight
-     announcement reaction, volume/turnover surge, and genuinely tradeable post-open drift.
-  4. Portfolio fusion (G4) uses exact frozen `B0_Prime` (`B0_Prime_C_DeepEff_HardBeta`) with
-     fixed, pre-registered small overlay scales (`lambda=0.15`) — ZERO grid search — plus
-     paired NW + Block-Bootstrap vs `B0_Prime`, cost stress (15/20/30bp), and a P1 shuffled-text
-     portfolio placebo!
+Upgraded for TS-T08 Round-1 (Part IV):
+  - Automatically detects and evaluates real Colab `M6_Qwen3_Embedding_0.6B`, `M6_BGE_M3`,
+    and (when full-DEV exists) `M7_Qwen3_4B_Extraction` OOF factors from TS-T08-F across G2, G3, and G4!
+  - Explicitly marks absent Colab models as `PENDING` (ZERO silent fallback to local `bge-small-zh`!).
+  - Supports `--oof-path`, `--out-dir`, and `--skip-portfolio` for isolated synthetic mock E2E verification!
 """
 
 from __future__ import annotations
 
+import argparse
 from datetime import datetime
 import json
 from pathlib import Path
@@ -65,7 +61,6 @@ def make_b0_prime_weight_fn(scores: np.ndarray, cfg: V2ResearchConfig, custom_ho
 
 
 def _compute_post_open_returns_and_vol(panel, df: pd.DataFrame, lag_days: int = 0) -> pd.DataFrame:
-    """Attach strictly purged (label_end <= 2021-12-31) post-open excess returns & volume surge for G2/G3."""
     cal = np.asarray(panel.cal_dates).astype(str)
     cal_to_idx = {d: i for i, d in enumerate(cal)}
     codes = np.asarray(panel.stock_codes).astype(str)
@@ -105,35 +100,37 @@ def _compute_post_open_returns_and_vol(panel, df: pd.DataFrame, lag_days: int = 
 
 
 def _residualize_series(y: np.ndarray, ind: np.ndarray, controls: np.ndarray) -> np.ndarray:
-    """Cross-sectional OLS residualization against industry dummies + continuous controls."""
     m = np.isfinite(y) & np.all(np.isfinite(controls), axis=1)
     out = np.full(len(y), np.nan, dtype=np.float64)
     if int(m.sum()) < 25:
         return out
-    yi = y[m]
-    indi = ind[m]
-    ci = controls[m]
+    yi, indi, ci = y[m], ind[m], controls[m]
     uniq = np.unique(indi)
-    X_ind = (indi[:, None] == uniq[None, :]).astype(np.float64)
-    X = np.hstack([X_ind, ci])
+    X = np.hstack([(indi[:, None] == uniq[None, :]).astype(np.float64), ci])
     beta, *_ = np.linalg.lstsq(X, yi, rcond=None)
     out[m] = yi - X @ beta
     return out
 
 
 def run_g2_prepricing_audit(df: pd.DataFrame) -> pd.DataFrame:
-    """G2: Market pre-pricing vs announcement reaction vs post-open drift by OOF operating quality quintiles."""
-    rows = []
-    for f_label, col in [
+    cand_factors = [
         ("OOF_F1_Numeric_Quality", "oof_f1_num"),
         ("OOF_F1_TFIDF_Text_Resid", "oof_f1_tfidf_resid"),
-        ("OOF_F1_BGE_Emb_Resid", "oof_f1_bge_resid"),
-        ("OOF_F1_BGE_Full_Quality", "oof_f1_bge_full"),
-    ]:
+        ("OOF_F1_BGE_Small_Resid", "oof_f1_bge_resid"),
+        ("OOF_F1_BGE_Small_Full", "oof_f1_bge_full"),
+        ("OOF_F1_Qwen3_0.6B_Resid", "oof_f1_qwen3_resid"),
+        ("OOF_F1_Qwen3_0.6B_Full", "oof_f1_qwen3_full"),
+        ("OOF_F1_BGE_M3_Resid", "oof_f1_bgem3_resid"),
+        ("OOF_F1_BGE_M3_Full", "oof_f1_bgem3_full"),
+        ("OOF_F1_M7_Qwen3_4B_Resid", "oof_f1_m7_llm_resid"),
+    ]
+    rows = []
+    for f_label, col in cand_factors:
+        if col not in df.columns:
+            continue
         sub = df[df[col].notna()].copy()
         if len(sub) < 100:
             continue
-        # Strictly within-quarter quintiles to avoid calendar drift
         sub["q_bin"] = sub.groupby("quarter_key")[col].transform(
             lambda s: pd.qcut(s.rank(method="first"), 5, labels=[1, 2, 3, 4, 5]) if len(s) >= 15 else np.nan
         )
@@ -151,9 +148,7 @@ def run_g2_prepricing_audit(df: pd.DataFrame) -> pd.DataFrame:
                 "Post_Ex_20d_Pct": round(100.0 * float(g["post_ex_20d"].mean()), 3),
                 "Post_Ex_60d_Pct": round(100.0 * float(g["post_ex_60d"].mean()), 3),
             })
-        # Q5 - Q1 spread row with two-way clustered t on post_ex_20d
-        g5 = sub[sub["q_bin"] == 5]
-        g1 = sub[sub["q_bin"] == 1]
+        g5, g1 = sub[sub["q_bin"] == 5], sub[sub["q_bin"] == 1]
         tw5 = two_way_clustered_mean_inference(g5["post_ex_20d"].to_numpy(), g5["t0"].to_numpy(), g5["stock_code"].to_numpy())
         tw1 = two_way_clustered_mean_inference(g1["post_ex_20d"].to_numpy(), g1["t0"].to_numpy(), g1["stock_code"].to_numpy())
         se_diff = float(np.sqrt(max(tw5.get("se", 0.0) ** 2 + tw1.get("se", 0.0) ** 2, 1e-12)))
@@ -175,45 +170,46 @@ def run_g2_prepricing_audit(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def run_g3_event_subset_factor_tests(df: pd.DataFrame) -> pd.DataFrame:
-    """G3: Conditional event-stock factor tests across horizons 1/2/5/10/20/60d + P3 lag-1 sensitivity.
-    NEVER zero-fills non-event stocks! Reports Raw IC, Style-Adj IC, and Partial IC controlling V2 A1!
-    """
+    """Conditional event-stock factor tests (NEVER zero-fills non-event stocks!)."""
     factors = [
         ("OOF_F1_Numeric_Quality", "oof_f1_num", 1.0),
         ("OOF_F1_TFIDF_Resid", "oof_f1_tfidf_resid", 1.0),
         ("OOF_F1_DeNum_Resid", "oof_f1_denum_resid", 1.0),
-        ("OOF_F1_BGE_Emb_Resid", "oof_f1_bge_resid", 1.0),
-        ("OOF_F1_BGE_Full", "oof_f1_bge_full", 1.0),
-        ("OOF_F2_BGE_Resid", "oof_f2_bge_resid", 1.0),
-        ("OOF_F4_Downside_Risk_Neg", "oof_f4_downside_prob", -1.0),  # negated so higher = safer
+        ("OOF_F1_BGE_Small_Resid", "oof_f1_bge_resid", 1.0),
+        ("OOF_F1_BGE_Small_Full", "oof_f1_bge_full", 1.0),
+        ("OOF_F1_Qwen3_0.6B_Resid", "oof_f1_qwen3_resid", 1.0),
+        ("OOF_F1_Qwen3_0.6B_Full", "oof_f1_qwen3_full", 1.0),
+        ("OOF_F1_BGE_M3_Resid", "oof_f1_bgem3_resid", 1.0),
+        ("OOF_F1_BGE_M3_Full", "oof_f1_bgem3_full", 1.0),
+        ("OOF_F1_M7_Qwen3_4B_Resid", "oof_f1_m7_llm_resid", 1.0),
+        ("OOF_F2_BGE_Small_Resid", "oof_f2_bge_resid", 1.0),
+        ("OOF_F2_Qwen3_0.6B_Resid", "oof_f2_qwen3_resid", 1.0),
+        ("OOF_F2_BGE_M3_Resid", "oof_f2_bgem3_resid", 1.0),
+        ("OOF_F4_Downside_Risk_Neg", "oof_f4_downside_prob", -1.0),
     ]
     rows = []
     for fname, fcol, sign in factors:
+        if fcol not in df.columns:
+            rows.append({"Factor": fname, "Horizon": "20d", "Status": "PENDING"})
+            continue
         for h, lag_tag in [(1, ""), (2, ""), (5, ""), (10, ""), (20, ""), (60, ""), (20, "_lag1")]:
             rcol = f"post_ex_{h}d{lag_tag}"
             sub = df[df[fcol].notna() & df[rcol].notna() & df["v2_z_pit"].notna()].copy()
             if len(sub) < 60:
                 continue
             q_raw, q_part_v2, q_style_v2 = [], [], []
-            for qk, g in sub.groupby("quarter_key", sort=True):
+            for _, g in sub.groupby("quarter_key", sort=True):
                 if len(g) < 20:
                     continue
                 f_v = sign * g[fcol].to_numpy(dtype=np.float64)
                 y_v = g[rcol].to_numpy(dtype=np.float64)
                 ind_v = g["industry_id_pit"].fillna(-1).to_numpy(dtype=int)
-                v2_v = g["v2_z_pit"].to_numpy(dtype=np.float64)
-                ctrl_v2 = v2_v[:, None]
+                ctrl_v2 = g["v2_z_pit"].to_numpy(dtype=np.float64)[:, None]
                 ctrl_st = g[["v2_z_pit", "size_z", "beta_z", "vol_z", "turn_z"]].fillna(0.0).to_numpy(dtype=np.float64)
 
                 ic_r = float(rank_ic(f_v, y_v))
-                y_res_v2 = _residualize_series(y_v, ind_v, ctrl_v2)
-                f_res_v2 = _residualize_series(f_v, ind_v, ctrl_v2)
-                ic_p = float(rank_ic(f_res_v2, y_res_v2))
-
-                y_res_st = _residualize_series(y_v, ind_v, ctrl_st)
-                f_res_st = _residualize_series(f_v, ind_v, ctrl_st)
-                ic_s = float(rank_ic(f_res_st, y_res_st))
-
+                ic_p = float(rank_ic(_residualize_series(f_v, ind_v, ctrl_v2), _residualize_series(y_v, ind_v, ctrl_v2)))
+                ic_s = float(rank_ic(_residualize_series(f_v, ind_v, ctrl_st), _residualize_series(y_v, ind_v, ctrl_st)))
                 if np.isfinite(ic_r):
                     q_raw.append(ic_r)
                 if np.isfinite(ic_p):
@@ -227,6 +223,7 @@ def run_g3_event_subset_factor_tests(df: pd.DataFrame) -> pd.DataFrame:
             rows.append({
                 "Factor": fname,
                 "Horizon": f"{h}d{lag_tag}",
+                "Status": "EVALUATED",
                 "N_Events": int(len(sub)),
                 "Valid_Quarters": int(len(q_raw)),
                 "Raw_Q_IC": round(float(nw_r["mean"]), 5),
@@ -247,7 +244,6 @@ def run_g4_b0_prime_portfolio_fusion(
     risk_ev_path: Path,
     out_dir: Path,
 ) -> Tuple[pd.DataFrame, pd.DataFrame]:
-    """G4: Pre-registered controlled fusion on frozen B0_Prime strictly over DEV OOF (2016-2021)."""
     dev_cfg = V2ResearchConfig(
         version_tag="T08-G-DEV-OOF",
         cache_path=panel_13y_path(),
@@ -262,10 +258,7 @@ def run_g4_b0_prime_portfolio_fusion(
     codes = np.asarray(panel.stock_codes).astype(str)
     code_to_sid = {c.split(".")[1]: i for i, c in enumerate(codes)}
 
-    # Index OOF operating quality factors strictly by (sid, t0_idx) so only events with t0_idx <= d_sig are visible!
-    # Also compute causal cross-sectional expanding z-score of each factor strictly using prior events!
     df_s = df_oof.sort_values(["pub_date", "document_id"]).copy().reset_index(drop=True)
-    # Generate P1 shuffled placebo factor strictly within (industry, quarter) for clean portfolio placebo G7
     rng = np.random.default_rng(777)
     df_s["oof_f1_placebo_shuf"] = df_s["oof_f1_bge_resid"].copy()
     for _, idx_grp in df_s.groupby(["industry_id_pit", "quarter_key"]).groups.items():
@@ -273,18 +266,21 @@ def run_g4_b0_prime_portfolio_fusion(
         if len(vals) >= 2:
             df_s.loc[idx_grp, "oof_f1_placebo_shuf"] = rng.permutation(vals)
 
-    factor_cols = ["oof_f1_num", "oof_f1_tfidf_resid", "oof_f1_bge_resid", "oof_f1_bge_full", "oof_f4_downside_prob", "oof_f1_placebo_shuf"]
+    cand_fcols = [
+        "oof_f1_num", "oof_f1_tfidf_resid", "oof_f1_bge_resid", "oof_f1_bge_full",
+        "oof_f1_qwen3_resid", "oof_f1_qwen3_full",
+        "oof_f1_bgem3_resid", "oof_f1_bgem3_full",
+        "oof_f1_m7_llm_resid", "oof_f4_downside_prob", "oof_f1_placebo_shuf",
+    ]
+    factor_cols = [c for c in cand_fcols if c in df_s.columns]
     for fc in factor_cols:
-        # Strictly causal expanding standardization using past observations only!
         vals = df_s[fc].to_numpy(dtype=np.float64)
         z_arr = np.full(len(vals), np.nan, dtype=np.float64)
         hist_vals: List[float] = []
         for i, v in enumerate(vals):
             if np.isfinite(v):
                 if len(hist_vals) >= 30:
-                    mu = float(np.mean(hist_vals))
-                    sd = float(np.std(hist_vals))
-                    z_arr[i] = float(np.clip((v - mu) / max(sd, 1e-8), -2.5, 2.5))
+                    z_arr[i] = float(np.clip((v - np.mean(hist_vals)) / max(float(np.std(hist_vals)), 1e-8), -2.5, 2.5))
                 hist_vals.append(float(v))
         df_s[f"z_{fc}"] = z_arr
 
@@ -298,7 +294,6 @@ def run_g4_b0_prime_portfolio_fusion(
         if fmap:
             ev_by_sid.setdefault(int(sid), []).append((int(t0_idx), fmap))
 
-    # Load TS-T08-H deep risk events if available
     risk_by_sid: Dict[int, List[Tuple[int, bool, str, float]]] = {}
     if risk_ev_path.exists():
         rdf = pd.read_parquet(risk_ev_path)
@@ -310,7 +305,6 @@ def run_g4_b0_prime_portfolio_fusion(
                 ))
 
     def _make_fused_scores(factor_key: Optional[str], weight_lambda: float = 0.15, sign: float = 1.0, lookback_td: int = 25) -> np.ndarray:
-        """Overlay small pre-registered standardized OOF operating quality onto V2 scores ONLY on event stocks."""
         sc_new = scores.copy()
         if factor_key is None:
             return sc_new
@@ -334,51 +328,63 @@ def run_g4_b0_prime_portfolio_fusion(
                     continue
                 recent = [fmap[factor_key] for t_i, fmap in recs if lo_td < t_i <= d_sig and factor_key in fmap]
                 if recent:
-                    # Strictly latest causal event in lookback window; scaled by V2 cross-sectional std!
                     sc_new[k, sl] = sc_k[j] + sign * float(weight_lambda) * sd_k * float(recent[-1])
         return sc_new
 
     def _make_pdf_risk_hook(lookback_td: int = 20):
-        """Verified TS-T08-H5 risk screen: exclude FIRST_DISCLOSURE / ESCALATION material risks (excluding confirmed clean boilerplate)."""
         def _hook(k, signal_date, panel_obj, slots, stock_ids, z, wb, mult, keep_mask, prev_w, state):
             d_sig = int(panel_obj.signal_cal_idx[k])
             lo_td = d_sig - int(lookback_td)
-            new_mult = mult.copy()
-            new_keep = keep_mask.copy()
+            new_mult, new_keep = mult.copy(), keep_mask.copy()
             for j, sid_raw in enumerate(stock_ids):
-                sid = int(sid_raw)
-                recs = risk_by_sid.get(sid)
+                recs = risk_by_sid.get(int(sid_raw))
                 if not recs:
                     continue
                 recent = [x for x in recs if lo_td < x[0] <= d_sig]
-                if not recent:
-                    continue
-                # Exclude novel or escalating material risks (verified p=0.0357, +0.077x turnover on DEV)
-                if any(x[1] and x[2] in ("FIRST_DISCLOSURE", "ESCALATION") for x in recent):
+                if recent and any(x[1] and x[2] in ("FIRST_DISCLOSURE", "ESCALATION") for x in recent):
                     new_keep[j] = False
             return new_mult, new_keep
         return _hook
 
-    # Pre-registered candidate matrix (ZERO grid search: fixed lambda = 0.15!)
-    variants = [
-        ("G0_B0_Prime_Frozen", scores, None),
-        ("G1_B0Prime_Plus_Numeric_F1", _make_fused_scores("oof_f1_num", 0.15, 1.0), None),
-        ("G2_B0Prime_Plus_TFIDF_Resid", _make_fused_scores("oof_f1_tfidf_resid", 0.15, 1.0), None),
-        ("G3_B0Prime_Plus_BGE_Emb_Resid", _make_fused_scores("oof_f1_bge_resid", 0.15, 1.0), None),
-        ("G4_B0Prime_Plus_BGE_Full_F1", _make_fused_scores("oof_f1_bge_full", 0.15, 1.0), None),
-        ("G4b_B0Prime_Plus_F4_Downside", _make_fused_scores("oof_f4_downside_prob", 0.15, -1.0), None),
-        ("G5_B0Prime_Plus_DeepRisk_PDF", scores, _make_pdf_risk_hook() if risk_by_sid else None),
-        ("G6_B0Prime_Plus_BGE_And_Risk", _make_fused_scores("oof_f1_bge_resid", 0.15, 1.0), _make_pdf_risk_hook() if risk_by_sid else None),
-        ("G7_Placebo_ShuffledText_Overlay", _make_fused_scores("oof_f1_placebo_shuf", 0.15, 1.0), None),
+    variants: List[Tuple[str, Optional[np.ndarray], Any, str]] = [
+        ("G0_B0_Prime_Frozen", scores, None, "EVALUATED"),
+        ("G1_B0Prime_Plus_Numeric_F1", _make_fused_scores("oof_f1_num", 0.15, 1.0), None, "EVALUATED"),
+        ("G2_B0Prime_Plus_TFIDF_Resid", _make_fused_scores("oof_f1_tfidf_resid", 0.15, 1.0), None, "EVALUATED"),
+        ("G3_B0Prime_Plus_BGE_Small_Resid", _make_fused_scores("oof_f1_bge_resid", 0.15, 1.0), None, "EVALUATED"),
+        ("G4_B0Prime_Plus_BGE_Small_Full", _make_fused_scores("oof_f1_bge_full", 0.15, 1.0), None, "EVALUATED"),
     ]
+    # Real Colab dual-embedding & M7 portfolio variants (explicit PENDING when absent!)
+    for vname, fkey in [
+        ("G3b_B0Prime_Plus_Qwen3_0.6B_Resid", "oof_f1_qwen3_resid"),
+        ("G4b_B0Prime_Plus_Qwen3_0.6B_Full", "oof_f1_qwen3_full"),
+        ("G3c_B0Prime_Plus_BGE_M3_Resid", "oof_f1_bgem3_resid"),
+        ("G4c_B0Prime_Plus_BGE_M3_Full", "oof_f1_bgem3_full"),
+        ("G3d_B0Prime_Plus_M7_Qwen3_4B_Resid", "oof_f1_m7_llm_resid"),
+    ]:
+        if fkey in factor_cols:
+            variants.append((vname, _make_fused_scores(fkey, 0.15, 1.0), None, "EVALUATED"))
+        else:
+            variants.append((vname, None, None, "PENDING_ROUND2_APPROVAL" if "M7" in vname else "PENDING"))
+
+    if "oof_f4_downside_prob" in factor_cols:
+        variants.append(("G4d_B0Prime_Plus_F4_Downside", _make_fused_scores("oof_f4_downside_prob", 0.15, -1.0), None, "EVALUATED"))
+    variants += [
+        ("G5_B0Prime_Plus_DeepRisk_PDF", scores, _make_pdf_risk_hook() if risk_by_sid else None, "EVALUATED"),
+        ("G6_B0Prime_Plus_BGE_And_Risk", _make_fused_scores("oof_f1_bge_resid", 0.15, 1.0), _make_pdf_risk_hook() if risk_by_sid else None, "EVALUATED"),
+        ("G7_Placebo_ShuffledText_Overlay", _make_fused_scores("oof_f1_placebo_shuf", 0.15, 1.0), None, "EVALUATED"),
+    ]
+    if "oof_f1_qwen3_resid" in factor_cols:
+        variants.append(("G6b_B0Prime_Plus_Qwen3_And_Risk", _make_fused_scores("oof_f1_qwen3_resid", 0.15, 1.0), _make_pdf_risk_hook() if risk_by_sid else None, "EVALUATED"))
 
     bt_base = run_v2_backtest("G0_B0_Prime_Frozen", panel, make_b0_prime_weight_fn(scores, dev_cfg, None), dev_cfg)
     d_oof = bt_base.dates
     rebal_oof = get_oos_rebalance_indices_v2(panel, dev_cfg)
 
-    rows = []
-    stress_rows = []
-    for name, sc_use, hook in variants:
+    rows, stress_rows = [], []
+    for name, sc_use, hook, st_flag in variants:
+        if st_flag != "EVALUATED" or sc_use is None:
+            rows.append({"Variant": name, "Status": st_flag})
+            continue
         bt = bt_base if name == "G0_B0_Prime_Frozen" else run_v2_backtest(name, panel, make_b0_prime_weight_fn(sc_use, dev_cfg, hook), dev_cfg)
         m = full_portfolio_metrics(d_oof, bt.nav, bt.bench_nav, DEV_OOF_START, DEV_OOF_END, bt.rebal_dates, bt.rebal_turnovers)
         pair = paired_strategy_comparison(d_oof, bt.nav, bt_base.nav, bt_base.bench_nav, DEV_OOF_START, DEV_OOF_END, n_boot=800)
@@ -395,14 +401,12 @@ def run_g4_b0_prime_portfolio_fusion(
             ind_a = panel.industry_id[int(k), slots].astype(int)
             inds.append(max((abs(float(wp[ind_a == g].sum() - wb[ind_a == g].sum())) for g in np.unique(ind_a) if g >= 0), default=0.0))
 
-        s_ret = pd.Series(bt.nav).pct_change().dropna().to_numpy()
-        b_ret = pd.Series(bt.bench_nav).pct_change().dropna().to_numpy()
-        act = s_ret - b_ret
-        q05 = float(np.quantile(act, 0.05))
-        cvar5 = float(act[act <= q05].mean())
+        act = pd.Series(bt.nav).pct_change().dropna().to_numpy() - pd.Series(bt.bench_nav).pct_change().dropna().to_numpy()
+        cvar5 = float(act[act <= float(np.quantile(act, 0.05))].mean())
 
         rows.append({
             "Variant": name,
+            "Status": "EVALUATED",
             "OOF_Net_Excess_Ann": round(m["Ann_Excess_Geo"], 5),
             "OOF_IR": round(m["IR"], 4),
             "OOF_Alpha_Ann": round(m["CAPM_Alpha_Ann"], 5),
@@ -434,15 +438,20 @@ def run_g4_b0_prime_portfolio_fusion(
     return pd.DataFrame(rows), pd.DataFrame(stress_rows)
 
 
-def main() -> None:
+def run_two_stage_alpha(
+    oof_path: Optional[Path] = None,
+    out_dir: Optional[Path] = None,
+    skip_portfolio: bool = False,
+) -> Dict[str, Any]:
     t0 = time.time()
     res_dir = t08_fundamentals_dir("research")
-    out_dir = t08_out_dir("two_stage_alpha")
+    out_d = Path(out_dir) if out_dir is not None else t08_out_dir("two_stage_alpha")
+    out_d.mkdir(parents=True, exist_ok=True)
     risk_ev_path = t08_out_dir("risk_research") / "h1_dev_risk_events_full.parquet"
+    oof_p = Path(oof_path) if oof_path is not None else (res_dir / "dev_oof_operating_quality_factors_2016_2021.parquet")
 
-    print("[1/4] Loading master DEV events, OOF operating quality factors & V2 panel...", flush=True)
     master = pd.read_parquet(res_dir / "dev_events_with_pit_f0_f4_2013_2021.parquet")
-    oof = pd.read_parquet(res_dir / "dev_oof_operating_quality_factors_2016_2021.parquet")
+    oof = pd.read_parquet(oof_p)
     add_cols = [c for c in oof.columns if c.startswith("oof_")]
     df = master.merge(oof[["document_id"] + add_cols], on="document_id", how="inner")
     df_oof = df[df["pub_year"] >= 2016].copy().reset_index(drop=True)
@@ -450,20 +459,15 @@ def main() -> None:
     panel = load_v2_panel(panel_13y_path())
     scores = np.load(scores_a1_13y_path())["oos_scores"]
 
-    print(f"[2/4] Computing post-open tradeable returns (0d & P3 +1td lag) for {len(df_oof)} DEV OOF events (2016-2021)...", flush=True)
     df_oof = _compute_post_open_returns_and_vol(panel, df_oof, lag_days=0)
     df_oof = _compute_post_open_returns_and_vol(panel, df_oof, lag_days=1)
 
-    # G2 Market pre-pricing audit
     df_g2 = run_g2_prepricing_audit(df_oof)
-    df_g2.to_csv(out_dir / "g2_market_prepricing_and_drift_dev.csv", index=False)
+    df_g2.to_csv(out_d / "g2_market_prepricing_and_drift_dev.csv", index=False)
 
-    # G3 Conditional event-subset factor tests (NEVER zero-filled!)
-    print("[3/4] Running G3 conditional event-subset factor tests (Raw / Partial-V2 / Style-Adj / P3 lag1)...", flush=True)
     df_g3 = run_g3_event_subset_factor_tests(df_oof)
-    df_g3.to_csv(out_dir / "g3_conditional_event_factor_tests_dev.csv", index=False)
+    df_g3.to_csv(out_d / "g3_conditional_event_factor_tests_dev.csv", index=False)
 
-    # Event coverage % across biweekly rebalances in 2016-2021
     cal = np.asarray(panel.cal_dates).astype(str)
     sig_cal = np.asarray(panel.signal_cal_idx, dtype=int)
     codes = np.asarray(panel.stock_codes).astype(str)
@@ -480,38 +484,50 @@ def main() -> None:
         d_sig = int(sig_cal[k])
         if cal[d_sig] < DEV_OOF_START or cal[d_sig] > DEV_OOF_END:
             continue
-        vm = panel.valid_mask[k]
-        sids = panel.member_idx[k, vm]
+        sids = panel.member_idx[k, panel.valid_mask[k]]
         hit = sum(1 for s in sids if any((d_sig - 25) < ti <= d_sig for ti in ev_t0_by_sid.get(int(s), [])))
         cov_rates.append(hit / max(len(sids), 1))
 
-    # G4 Frozen B0_Prime portfolio fusion
-    print("[4/4] Running G4 pre-registered portfolio fusion on frozen B0_Prime (DEV OOF 2016-2021)...", flush=True)
-    df_g4, df_stress = run_g4_b0_prime_portfolio_fusion(panel, scores, df_oof, risk_ev_path, out_dir)
-    df_g4.to_csv(out_dir / "g4_b0_prime_portfolio_fusion_dev.csv", index=False)
-    df_stress.to_csv(out_dir / "g4_b0_prime_cost_stress_dev.csv", index=False)
+    df_g4, df_stress = pd.DataFrame(), pd.DataFrame()
+    if not skip_portfolio:
+        df_g4, df_stress = run_g4_b0_prime_portfolio_fusion(panel, scores, df_oof, risk_ev_path, out_d)
+        df_g4.to_csv(out_d / "g4_b0_prime_portfolio_fusion_dev.csv", index=False)
+        df_stress.to_csv(out_d / "g4_b0_prime_cost_stress_dev.csv", index=False)
 
     summary = {
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "sample_split": "DEV_OOF_2016_2021_ONLY (ZERO 2022-2025 confirmation data touched!)",
+        "detected_oof_factors": add_cols,
         "mean_biweekly_event_coverage_pct": round(100.0 * float(np.mean(cov_rates)), 2) if cov_rates else 0.0,
-        "median_biweekly_event_coverage_pct": round(100.0 * float(np.median(cov_rates)), 2) if cov_rates else 0.0,
-        "max_biweekly_event_coverage_pct": round(100.0 * float(np.max(cov_rates)), 2) if cov_rates else 0.0,
         "g2_prepricing_spreads": df_g2[df_g2["Quintile"] == "Q5_minus_Q1"].to_dict(orient="records"),
         "g3_factor_tests_20d": df_g3[df_g3["Horizon"].isin(["20d", "20d_lag1"])].to_dict(orient="records"),
-        "g4_portfolio_fusion": df_g4.to_dict(orient="records"),
+        "g4_portfolio_fusion": df_g4.to_dict(orient="records") if len(df_g4) else [],
+        "elapsed_sec": round(time.time() - t0, 1),
     }
-    (out_dir / "t08_g_two_stage_alpha_summary.json").write_text(
+    (out_d / "t08_g_two_stage_alpha_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    return summary
 
-    print("\n=== G2 Market Pre-Pricing vs Post-Open Drift (Q5 - Q1) ===")
-    print(df_g2[df_g2["Quintile"] == "Q5_minus_Q1"][["Factor", "Pre10_Ret_Pct", "React_Gap_Pct", "Post_Ex_5d_Pct", "Post_Ex_20d_Pct", "Post_Ex_60d_Pct"]].to_string(index=False))
-    print("\n=== G3 Event-Subset Conditional Factor IC (20d & P3 lag1, NEVER zero-filled!) ===")
-    print(df_g3[df_g3["Horizon"].isin(["20d", "20d_lag1"])][["Factor", "Horizon", "N_Events", "Raw_Q_IC", "Partial_V2_Q_IC", "Partial_V2_NW_t", "Style_V2_Q_IC"]].to_string(index=False))
-    print("\n=== G4 Frozen B0_Prime Portfolio Fusion (DEV OOF 2016-2021) ===")
-    print(df_g4[["Variant", "OOF_Net_Excess_Ann", "OOF_IR", "OOF_Beta", "OOF_Rel_MaxDD", "OOF_Turnover_1W", "Pair_IR_Diff", "Pair_NW_t", "Pair_NW_p"]].to_string(index=False))
-    print(f"\nTS-T08-G completed in {time.time() - t0:.1f}s")
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--oof-path", default=None)
+    ap.add_argument("--out-dir", default=None)
+    ap.add_argument("--skip-portfolio", action="store_true")
+    args = ap.parse_args()
+    res = run_two_stage_alpha(
+        oof_path=Path(args.oof_path) if args.oof_path else None,
+        out_dir=Path(args.out_dir) if args.out_dir else None,
+        skip_portfolio=args.skip_portfolio,
+    )
+    print("\n=== G3 Event-Subset Factor IC (20d) ===")
+    print(pd.DataFrame(res["g3_factor_tests_20d"]).to_string(index=False))
+    if res["g4_portfolio_fusion"]:
+        print("\n=== G4 Frozen B0_Prime Portfolio Fusion ===")
+        df4 = pd.DataFrame(res["g4_portfolio_fusion"])
+        cols = [c for c in ["Variant", "Status", "OOF_Net_Excess_Ann", "OOF_IR", "OOF_Rel_MaxDD", "OOF_Turnover_1W", "Pair_IR_Diff", "Pair_NW_t", "Pair_NW_p"] if c in df4.columns]
+        print(df4[cols].to_string(index=False))
 
 
 if __name__ == "__main__":

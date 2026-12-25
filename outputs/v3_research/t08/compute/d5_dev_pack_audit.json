@@ -1,0 +1,274 @@
+{
+  "generated_at": "2026-12-25 17:14:04",
+  "pack_version": "TS_T08_ROUND1_STRICT_DEV_V2",
+  "upload_dir": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t08\\colab_upload_dev",
+  "allowed_partitions": [
+    "DEV_2013_2021"
+  ],
+  "text_confirm_2022_2025_excluded": true,
+  "holdout_2026_excluded": true,
+  "zero_return_or_operating_labels_verified": true,
+  "total_size_mb": 25.834,
+  "forecast_audit": {
+    "n_dev_csi500_events": 7041,
+    "lineage_tier_counts": {
+      "dev_train_warmup_2013_2015": 2420,
+      "formal_operating_wf_2016_2021": 4618,
+      "valid_csi500_dev_2016_2021_no_f1": 3
+    },
+    "p4_anon_modified_count": 3823,
+    "p4_anon_modified_rate": 0.543,
+    "p5_denum_modified_count": 4788,
+    "p5_denum_modified_rate": 0.68
+  },
+  "risk_pdf_audit": {
+    "total_dev_csi500_risk_events": 4256,
+    "downloaded_pdfs_attempted": 300,
+    "pdfs_verified_on_disk": 300,
+    "pdf_parse_ok_count": 282,
+    "pdf_parse_fail_count": 18,
+    "pdf_parse_fail_rate": 0.06,
+    "body_coverage_of_all_4256": 0.0663,
+    "body_coverage_of_downloaded_300": 0.94,
+    "matched_1to1_document_id_verified": true,
+    "exact_body_duplicate_count": 2,
+    "exact_body_duplicate_rate": 0.0071,
+    "body_chars_mean": 1506.5,
+    "body_chars_p50": 1041.5,
+    "body_chars_p95": 3019.8,
+    "body_chars_max": 25705,
+    "body_approx_tokens_mean": 1115.9,
+    "body_approx_tokens_p50": 771.5,
+    "body_approx_tokens_p95": 2237.1,
+    "body_approx_tokens_max": 19041,
+    "pct_exceeding_1024_tokens_need_chunking": 0.2943,
+    "pct_exceeding_2048_tokens_would_truncate_naively": 0.0674,
+    "embedding_long_text_strategy": "tok_slide_v2_max1024_ov64_chunk_tok_weighted_mean_l2 (ZERO silent 2048-token truncation!)",
+    "llm_long_text_strategy": "full_body if <=5500 chars else head(1800)+salient_risk_paragraphs+tail(1200) with explicit coverage ratio",
+    "stage4_llm_explore_count": 120,
+    "stage4_llm_strata_counts": {
+      "01_material_severe_investigation": 20,
+      "02_material_severe_delisting_st": 18,
+      "03_material_severe_debt_default": 7,
+      "04_material_severe_controller_pledge": 5,
+      "05_general_regulatory_penalty": 15,
+      "06_general_clarification_negative": 18,
+      "07_general_litigation_impairment": 2,
+      "08_routine_boilerplate_trading": 20,
+      "09_hard_ambiguous_abnormal_trading": 10,
+      "10_hard_ambiguous_material_boilerplate": 1,
+      "11_stratified_fill": 4
+    }
+  },
+  "audit_400_v2_verification": {
+    "total_audit_docs": 400,
+    "n_unique_originals": 200,
+    "n_e3_review_100_included": 100,
+    "counterfactual_direction_split": {
+      "sustainable_to_oneoff": 30,
+      "oneoff_to_sustainable": 20
+    },
+    "perturbation_verification": {
+      "anonymized": {
+        "n_docs": 50,
+        "n_actually_modified": 50,
+        "modification_rate": 1.0,
+        "transform_type": "semantic_preserving"
+      },
+      "denumeric": {
+        "n_docs": 50,
+        "n_actually_modified": 50,
+        "modification_rate": 1.0,
+        "transform_type": "semantic_preserving"
+      },
+      "identity_swap": {
+        "n_docs": 50,
+        "n_actually_modified": 50,
+        "modification_rate": 1.0,
+        "transform_type": "semantic_preserving"
+      },
+      "counterfactual": {
+        "n_docs": 50,
+        "n_actually_modified": 50,
+        "modification_rate": 1.0,
+        "transform_type": "semantic_altering"
+      }
+    }
+  },
+  "corpora": {
+    "tscs_v3_colab_code.zip": {
+      "file": "tscs_v3_colab_code.zip",
+      "n_files": 10,
+      "files": [
+        "tscs_alpha/__init__.py",
+        "tscs_alpha/v3/__init__.py",
+        "tscs_alpha/v3/paths.py",
+        "tscs_alpha/v3/embeddings/__init__.py",
+        "tscs_alpha/v3/embeddings/runner.py",
+        "tscs_alpha/v3/event_extraction/__init__.py",
+        "tscs_alpha/v3/event_extraction/schema.py",
+        "tscs_alpha/v3/semantic_models/__init__.py",
+        "tscs_alpha/v3/semantic_models/colab_loader.py",
+        "colab/requirements-v3-colab.txt"
+      ],
+      "bytes": 28169,
+      "size_mb": 0.0282,
+      "sha256": "53dfeaf16601a9b49cf285469061aa14c04d53545132b6f07ac4bb4220a7c268"
+    },
+    "dev_forecasts_orig_7041.jsonl": {
+      "file": "dev_forecasts_orig_7041.jsonl",
+      "n_docs": 7041,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "lineage_tiers": [
+        "dev_train_warmup_2013_2015",
+        "formal_operating_wf_2016_2021",
+        "valid_csi500_dev_2016_2021_no_f1"
+      ],
+      "approx_tokens_mean": 111.3,
+      "approx_tokens_p95": 327.0,
+      "approx_tokens_max": 1427,
+      "bytes": 6447748,
+      "size_mb": 6.448,
+      "sha256": "325d5a75d08b38ba9805fdc94ce41956a67123d0efa816d34a1ba74f54304b11"
+    },
+    "dev_forecasts_p4_anon_7041.jsonl": {
+      "file": "dev_forecasts_p4_anon_7041.jsonl",
+      "n_docs": 7041,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "lineage_tiers": [
+        "dev_train_warmup_2013_2015",
+        "formal_operating_wf_2016_2021",
+        "valid_csi500_dev_2016_2021_no_f1"
+      ],
+      "approx_tokens_mean": 109.7,
+      "approx_tokens_p95": 323.0,
+      "approx_tokens_max": 1416,
+      "bytes": 6621297,
+      "size_mb": 6.621,
+      "sha256": "c7d630b1aeb3cf562c6c456b5c64aed98c121ce7034b2e85c16fd554e20c1628"
+    },
+    "dev_forecasts_p5_denum_7041.jsonl": {
+      "file": "dev_forecasts_p5_denum_7041.jsonl",
+      "n_docs": 7041,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "lineage_tiers": [
+        "dev_train_warmup_2013_2015",
+        "formal_operating_wf_2016_2021",
+        "valid_csi500_dev_2016_2021_no_f1"
+      ],
+      "approx_tokens_mean": 113.8,
+      "approx_tokens_p95": 331.0,
+      "approx_tokens_max": 1426,
+      "bytes": 6632775,
+      "size_mb": 6.633,
+      "sha256": "9899063361f2cbd2fd5a1c48645310752d59c8f95d29ac369389ab16b07faf49"
+    },
+    "dev_risk_titles_all_4256.jsonl": {
+      "file": "dev_risk_titles_all_4256.jsonl",
+      "n_docs": 4256,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "lineage_tiers": [
+        "dev_csi500_risk_title"
+      ],
+      "approx_tokens_mean": 15.6,
+      "approx_tokens_p95": 30.0,
+      "approx_tokens_max": 62,
+      "bytes": 2288474,
+      "size_mb": 2.288,
+      "sha256": "bb46631e74833eebc30d3a8763d257dbd1c10ab8320613badd36c4c90ea63828"
+    },
+    "dev_risk_matched282_title_only.jsonl": {
+      "file": "dev_risk_matched282_title_only.jsonl",
+      "n_docs": 282,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "lineage_tiers": [
+        "dev_t08h_verified_risk_pdf_282"
+      ],
+      "approx_tokens_mean": 18.6,
+      "approx_tokens_p95": 33.0,
+      "approx_tokens_max": 47,
+      "bytes": 209055,
+      "size_mb": 0.209,
+      "sha256": "72546ad664fcae62eeeeef930d35b76d468079e854b72f5843807f5075f67dff"
+    },
+    "dev_risk_matched282_body_only.jsonl": {
+      "file": "dev_risk_matched282_body_only.jsonl",
+      "n_docs": 282,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "lineage_tiers": [
+        "dev_t08h_verified_risk_pdf_282"
+      ],
+      "approx_tokens_mean": 1115.9,
+      "approx_tokens_p95": 2237.1,
+      "approx_tokens_max": 19041,
+      "bytes": 1266967,
+      "size_mb": 1.267,
+      "sha256": "3aaf9c1821e24eaff08c572d3a529bd2a4318de9b2582f1920069418cbb30244"
+    },
+    "dev_risk_matched282_title_body.jsonl": {
+      "file": "dev_risk_matched282_title_body.jsonl",
+      "n_docs": 282,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "lineage_tiers": [
+        "dev_t08h_verified_risk_pdf_282"
+      ],
+      "approx_tokens_mean": 1135.3,
+      "approx_tokens_p95": 2245.5,
+      "approx_tokens_max": 19067,
+      "bytes": 1286700,
+      "size_mb": 1.287,
+      "sha256": "eb5f9c57fa60dd51e5dc8037460c7751628178c3d6176c3c840fb20d055622ed"
+    },
+    "dev_risk_llm_explore_120.jsonl": {
+      "file": "dev_risk_llm_explore_120.jsonl",
+      "n_docs": 120,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "lineage_tiers": [
+        "dev_risk_llm_explore_120"
+      ],
+      "approx_tokens_mean": 1197.5,
+      "approx_tokens_p95": 2179.4,
+      "approx_tokens_max": 19041,
+      "bytes": 553603,
+      "size_mb": 0.554,
+      "sha256": "d82aac87720f0a06b84cf2bb17ed67e1638803d768cc8f15b32315d34dedf10b"
+    },
+    "dev_llm_audit_t08_400_v2.jsonl": {
+      "file": "dev_llm_audit_t08_400_v2.jsonl",
+      "n_docs": 400,
+      "partitions": [
+        "DEV_2013_2021"
+      ],
+      "lineage_tiers": [
+        "dev_audit_anonymized",
+        "dev_audit_counterfactual",
+        "dev_audit_denumeric",
+        "dev_audit_e3_100",
+        "dev_audit_extra_100",
+        "dev_audit_identity_swap"
+      ],
+      "approx_tokens_mean": 177.4,
+      "approx_tokens_p95": 492.1,
+      "approx_tokens_max": 1159,
+      "bytes": 498816,
+      "size_mb": 0.499,
+      "sha256": "a01bf5874308bfe7a23eaf043e6f812e0a0ae52e5a501a6d6b355e0f9867f00f"
+    }
+  }
+}

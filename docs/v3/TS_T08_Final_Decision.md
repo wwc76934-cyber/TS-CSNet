@@ -1,72 +1,46 @@
-# TS-T08-I：综合评估、9 项独立研究决策（D1–D9）与下一阶段规划报告
+# TS-T08-I：综合评估、第一轮 Colab 实测裁决（D1–D9）与下一阶段建议
 
 > **项目仓库**：`https://github.com/wwc76934-cyber/TS-CSNet` | **研究分支**：`ts/v3-t08-semantic-alpha`  
-> **基准冻结**：`B0_Prime`（`B0_Prime_C_DeepEff_HardBeta`）保持 100% 冻结；TS-T06、TS-T07 与 V2.0 原始产物、缓存及模拟交易账本完整未动。  
-> **样本隔离承诺**：**TS-T08 全程严格锁定 DEV（2013–2021，Walk-Forward 2016–2021）**；**严禁且实际未对 2022–2025 确认期或 2026 年做任何文本收益评估或调参**。  
+> **基准冻结**：`B0_Prime`（`B0_Prime_C_DeepEff_HardBeta`）保持 100% 冻结；V2.0、TS-T06 与 TS-T07 原始产物、缓存及模拟账本完整未动。  
+> **样本隔离与预算纪律**：全程严格锁定 **DEV（2013–2021，Walk-Forward 2016–2021）**，**零启封 2022–2025 确认期、零触碰 2026 收益评估或调参**；第一轮 Colab 实测仅耗 **`1.92 CU`**（余额 **`78.35 CU`**，远低于 `6.0 CU` 硬上限），GPU 实例已立即释放（`Active assignments = 0`），**未自动启动第二轮全量 LLM 推理**。  
 > **冻结决策清单**：[t08_frozen_decisions_and_candidates.json](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/outputs/v3_research/t08/final/t08_frozen_decisions_and_candidates.json)
 
 ---
 
-## 一、TS-T08 核心研究问题（Q1–Q6）逐层总回答
+## 一、核心研究问题（Q1–Q6）基于真实 Colab 双模型实测的最终回答
 
-| 核心问题 | 严格基于 DEV 实证的诚实回答 | 决定性证据 |
+| 核心问题 | 最终诚实裁决 | 决定性实证证据（DEV 2013–2021） |
 | :--- | :--- | :--- |
-| **Q1：金融文本能否提供结构化数字之外的信息？** | **分层回答：独立有效，但在强非线性数值基线之外对简短预告摘要几近饱和；在重大风险公告上高度有效。** | 业绩预告纯定性文本 `T5`（去全部数字）独立预测下一季扣非利润达 `21.21%`（`t=10.29`，对照 `T4` 纯数字 `1.19%`）；但控制最强 `GBDT_d3 (N6)`（`36.61%`）后，预告摘要无显著正增量（仅 `F2_OCF_Quality` 弱正 `+0.33–0.47 pp`）。而重大风险 PDF 正文穿透清晰分离实锤风险（20d `-5.98%`）与例行模板（`+1.27%`）。 |
-| **Q2：现代 Embedding 和 LLM 能否超越传统 NLP？** | **尚未证实（本地小 Embedding 未超越，Colab 大模型待测）。** | 本地 24M `bge-small-zh-v1.5` 独立经营 F1（`14.33%`）弱于字符 TF-IDF（`21.46%`），不压缩时严重过拟合（`-6.13 pp`）；但在条件收益 IC 上 `bge-small-zh` 残差（`+3.62%`, `t=2.49`）优于 TF-IDF（`-0.91%`，带预训练污染风险标记）。Colab `Qwen3-Embedding-0.6B / bge-m3 / Qwen3-4B` 当前状态为 `PENDING_USER_COLAB_EXECUTION`。 |
-| **Q3：语义信息能否预测未来真实经营表现？** | **独立能预测（全 12 项安慰剂通过），但增量未能显著超越 `GBDT_d3 (N6)`。** | `F1` 下一独立季 `T2/T5 = 21.46% / 21.21%`（`P1/P2/P6/P8/P10/P11` 全部归零至 `<2.1%`），`F4` 下行风险 `AUC = 0.662`；叠加于 `GBDT_d3 (N6)` 后 `F1/F2/F3/F4` 增量均未过 Holm-Bonferroni 显著性门槛。 |
-| **Q4：经营预测能力能否转化为股票收益预测能力？** | **仅在事件股票子集呈条件弱有效，且结构化部分已被市场严重提前定价。** | `OOF_F1_Numeric` 在公告前 10 日 + 开盘跳空合计已提前定价 **`+7.63%`**，可交易 20d 多空仅 `+0.38%`；条件 20d 偏 RankIC 上 `Numeric (+6.10%)`、`BGE Resid (+3.62%, t=2.49)` 呈正向，但 `TFIDF Resid` 1 天后即衰减归零。 |
-| **Q5：文本信息能否降低现有组合的尾部风险？** | **明确肯定（本阶段最扎实的正面发现）！** | 剔除首次披露与风险升级类实质重大风险公告（`H_R5 / G5`），在真实跌停/停牌锁仓约束下，将冻结 `B0_Prime` 的 DEV 相对最大回撤与 Active CVaR5 同步收窄，且显著规避打开跌停后平均 `-9.25%` 的二次暴跌。 |
-| **Q6：考虑换手、成本与风格后，能否改善实际量化策略？** | **仅“重大风险公告过滤模块”显著改善 `B0_Prime`；盈利质量打分叠加未达显著。** | 在 DEV OOF（2016–2021）冻结 `B0_Prime` 上，重大风险模块 `G5` 提升年化净超额 **`+42.9 bp/yr`**、`ΔIR = +0.0956`（NW **`t = +3.485, p = 0.0005`**，换手仅 `+0.078x`，30bp 高成本依然显著胜出）；全 DEV 2013–2021 `H_R5` 亦达 `ΔIR = +0.0522`（`p = 0.0357`）。而盈利质量叠加 `G1–G4b` 均不显著（`p = 0.16–0.83`）。 |
+| **Q1：金融文本能否提供结构化数字之外的信息？** | **按文本源分化：简短业绩预告摘要已被强数值吸收；完整重大风险 PDF 正文提供显著增量。** | 业绩预告去数字文本独立预测 F1 达 `21.21%`（全 12 安慰剂通过），但控制最强 `GBDT_d3(N6)`（`36.61%`）后无显著正增量；而在同样本 282 篇重大风险公告上，分块完整正文使 `Qwen3-Emb` 尾部损失 ROC 由 `0.6027` 升至 **`0.6358`**，使 `BGE-M3` 可规避尾部损失 ROC 由 `0.5219` 跃升至 **`0.6153`**。 |
+| **Q2：现代 Embedding 和 LLM 能否超越传统 NLP？** | **业绩预告摘要：否定（`TF-IDF > BGE-M3 > BGE-small > Qwen3-0.6B`）；复杂语义理解与风险长正文：肯定（条件受限）。** | 在全部 8 项预告经营预测任务上，字符 `TF-IDF`（F1 `21.46%`）一致击败 `BAAI/bge-m3`（`15.48%`）与 `Qwen3-Emb-0.6B`（`11.63%`）；但在 E3 100 篇复核集否定句/基数/周期语境上，`Qwen3-4B` 显著优于正则规则，且在 282 篇风险 PDF 长正文上双 Embedding 均显著优于正则 PDF 规则（`0.6358` vs `0.4580`）。 |
+| **Q3：语义信息能否预测未来真实经营表现？** | **独立能预测，但三代 Embedding 均未能显著抬升最强 `GBDT_d3(N6)` 上限。** | `M3_FullNum_GBDT` 在 F1（`36.61%`）、F2（`32.92%`）、F3（`0.6481`）、F4（`0.7678`）全线领先；仅在 `F2_OCF_Quality`（现金流质量）上 `BGE-M3 Proto` 给出未过 Holm 检验的 `+0.79 pp`（`t=2.01, p=0.045`）弱正苗头。 |
+| **Q4：经营预测能力能否转化为股票收益预测能力？** | **预告文本残差收益 Alpha 被证伪。** | `Qwen3-Emb-0.6B` 20d 偏 RankIC = `-2.05% (p=0.258)`、`BAAI/bge-m3` = `+1.77% (p=0.175)`、`TF-IDF` = `-0.91% (p=0.718)`，未能复现此前本地小模型单一残差 IC；结构化盈利因子则被公告前 10 日+开盘跳空合计提前定价 `+7.63%`。 |
+| **Q5：文本信息能否降低现有组合的尾部风险？** | **明确肯定（本阶段最核心正面发现）。** | 重大风险公告过滤（`H_R5 / G5`）在真实跌停/停牌锁仓约束下，显著规避打开跌停后平均 `-9.25%` 的二次暴跌，同步改善冻结 `B0_Prime` 的相对最大回撤与 Active CVaR5。 |
+| **Q6：扣除成本与风险暴露后，能否改善实际量化策略？** | **仅重大风险公告过滤显著改善 `B0_Prime`；预告 Embedding 叠加无效且稀释风险收益。** | DEV OOF（2016–2021）冻结 `B0_Prime` 上：`G5_DeepRisk_PDF` 提升年化净超额 **`+42.9 bp/yr`、`ΔIR = +0.0956`（NW `t = +3.485, p = 0.0005`）**；而 `Qwen3-0.6B`（`ΔIR = -0.0063, p = 0.974`）与 `BGE-M3`（`ΔIR = -0.0012, p = 0.775`）均统计无异于零，且叠加在 `DeepRisk` 上（`G6b`）反而稀释 `G5`。 |
 
 ---
 
-## 二、9 项独立研究决策总表（D1–D9）
+## 二、9 项独立研究决策总表（D1–D9，第一轮 Colab 实测终审版）
 
-| 决策编号 | 研究议题 | 独立裁决 | 核心量化证据与边界条件 |
+| 决策编号 | 研究议题 | 终审裁决 | 核心量化证据与边界 |
 | :---: | :--- | :---: | :--- |
-| **D1** | TS-T07 泄漏修复与历史结论重评估 | **`SUPPORTED`** | 精确复现并剔除 2016–2021 逐年 `279/343/384/320/133/89` 条泄漏标签；修复 A2 排名泄漏与 10.73% 调出选择偏差；证实原 34.26% IC 由机械 TTM 重叠主导。 |
-| **D2** | 真实 PIT 财务数据与 F0–F4 标签体系 | **`SUPPORTED`** | 采集 5 张东财表 `525,403` 行，覆盖全部 `1,710` 只历史中证500 股，`NOTICE_DATE` 100% 有效，调出股 F1/F2 覆盖恢复至 `99.83%–100%`；诚实标注 91.45% 比较期更新重述边界。 |
-| **D3** | 业绩预告摘要文本对未来独立经营的增量 | **`REJECTED`（简短摘要对强 GBDT）** | 相对 `GBDT_d3 (N6)`（F1 `36.61%` / F2 `32.92%`），TF-IDF 与本地 `bge-small-zh` 残差在 F1/F2/F3/F4 上均无 Holm-Bonferroni 显著正增量（仅 `F2_OCF_Quality` 有 `+0.33–0.47 pp` 弱苗头）。 |
-| **D4** | 现代 Embedding 相对传统 NLP 的增量 | **`INCONCLUSIVE`** | 本地 24M `bge-small-zh` 经营预测弱于 TF-IDF 且无压缩即过拟合（`-6.13 pp`），虽在事件子集 20d 收益偏 IC 达 `+3.62% (t=2.49)` 但组合层无效（`p=0.81`）且含 2023 预训练污染风险；Colab `Qwen3-Emb-0.6B` / `bge-m3` 待执行。 |
-| **D5** | 生成式 LLM 结构化抽取质量与增量 | **`BLOCKED`** | 15 变量本体、5 档证据约束、4 级验证器、100 条复核集与免改代码 Colab 包已 100% 交付；`Qwen3-4B-Instruct-2507` 实测结果处于 `PENDING_USER_COLAB_EXECUTION`。 |
-| **D6** | 两阶段盈利质量 Alpha 对 `B0_Prime` 的贡献 | **`REJECTED`** | 市场提前定价 `+7.63%` + 双周仅 `15.3%` 覆盖率 + 组合摩擦，导致 `G1–G4b` 在冻结 `B0_Prime` 上 `ΔIR = +0.005..+0.046`（`p = 0.16–0.83`），无法产生稳健组合 Alpha。 |
-| **D7** | 重大风险公告深度文本风控对 `B0_Prime` 的贡献 | **`SUPPORTED`** | DEV 2013–2021 `H_R5`：`ΔIR = +0.0522`（`p = 0.0357`）；DEV OOF 2016–2021 `G5`：`ΔIR = +0.0956`（`p = 0.0005`），回撤与 CVaR5 同步改善，击败例行异动安慰剂 `H_R6`（`p = 0.201`）。 |
-| **D8** | 端到端多模态联合训练 TS-CSNet V3.0 准入 | **`REJECTED`** | 坚决禁止在 TS-T09 启动端到端多模态联合训练；保持 `B0_Prime` 量价核心冻结，采取模块化低过拟合风险外挂架构。 |
-| **D9** | 启动 2022–2025 一次性文本确认实验条件 | **`BLOCKED / CONDITIONAL`** | **本阶段未解锁且暂不启动 2022–2025 确认期测试**；须待（1）用户完成 Colab GPU 资产回传与 E4/E5 审计、（2）独立评审批准冻结候选名单后，方可一次性盲测。 |
+| **D1** | TS-T07 泄漏修复与历史结论重评估 | **`SUPPORTED`** | 彻底剔除 2016–2021 逐年 `279/343/384/320/133/89` 条泄漏标签；修复排名泄漏与 10.73% 调出偏差；证实原 34.26% IC 由机械 TTM 重叠主导。 |
+| **D2** | 真实 PIT 财务数据与 F0–F4 标签体系 | **`SUPPORTED`** | 5 表 `525,403` 行覆盖全部 `1,710` 只历史中证500 股，100% 有效 `NOTICE_DATE`，调出股 F1/F2 覆盖率恢复至 `99.83%–100%`。 |
+| **D3** | 业绩预告摘要对未来独立经营的增量 | **`REJECTED`** | 叠加于 `GBDT_d3(N6)` 后，TF-IDF 与三款冻结 Embedding 在 F1/F2/F3/F4 上均无 Holm-Bonferroni 显著正增量（仅 `F2_OCF_Quality` 见 `+0.47–0.79 pp` 弱苗头）。 |
+| **D4** | 现代双 Embedding 相对传统 NLP 的增量 | **`REJECTED`（预告摘要）/ `SUPPORTED`（风险长正文）** | **预告摘要**：`TF-IDF (21.46%)` 全线胜过 `BGE-M3 (15.48%)` 与 `Qwen3-0.6B (11.63%)`，且两者在 `B0_Prime` 上 `ΔIR ≈ 0`（`p > 0.77`）；**风险 PDF 长正文（同 282 篇）**：双 Embedding 分块聚合均显著击败标题与正则规则（`Qwen3 0.6358` vs 标题 `0.6027` / 正则 `0.4580`）。 |
+| **D5** | `Qwen3-4B` 结构化抽取质量与全量 `M7` | **`AUDIT_PASSED` / `M7_FULL_DEFERRED`** | Stage 3 400+50 审计 **10/10 门控全通过**（`JSON 95%`、`Schema 94.5%`、`引用 94.2%`、`反事实方向翻转 78%`），Stage 4 120 篇风险 PDF `JSON 100%` 但暴露 `disclosure_stage` 全输出 `first_disclosure` 与换行精确偏移低两项缺陷；**因仅 200 条独立原文，严禁宣称完成全量 `M7`，维持 `PENDING_ROUND2_APPROVAL`**。 |
+| **D6** | 两阶段盈利质量 Alpha 对 `B0_Prime` 的贡献 | **`REJECTED`** | 市场提前定价 `+7.63%` + 15.3% 稀疏覆盖 + 摩擦衰减，所有预告质量叠加（含 `Qwen3-0.6B` / `BGE-M3`）在冻结 `B0_Prime` 上均不显著（`p = 0.16–0.97`）。 |
+| **D7** | 重大风险公告深度文本风控对 `B0_Prime` 的贡献 | **`SUPPORTED`** | DEV 2013–2021 `H_R5`：`ΔIR = +0.0522`（`p = 0.0357`）；DEV OOF 2016–2021 `G5`：`ΔIR = +0.0956`（`p = 0.0005`），且 282 篇分块正文 Embedding 证明长正文进一步提升尾部风险判别力。 |
+| **D8** | 端到端多模态联合训练 TS-CSNet V3.0 准入 | **`REJECTED`** | 明确否决端到端多模态训练；保持 `B0_Prime` 冻结，坚持模块化可解释事件风控外挂路线。 |
+| **D9** | 启封 2022–2025 一次性文本确认期条件 | **`SEALED / READY_FOR_REVIEW`** | 本阶段零触碰 2022–2025 与 2026；待独立评审审核本轮全部实证与冻结候选 `B0_Prime_V3_RiskGuard_H_R5` 后，方可决定是否启封一次性确认检验。 |
 
 ---
 
-## 三、已核验关键学术文献定位（TS-T08 Section V）
+## 三、关于“是否进入第二轮全量 DEV LLM 推理”的正式建议
 
-所有引用均经实时核验，确保年份、期刊与研究状态 100% 真实准确：
-1. **Loughran & McDonald (2011)**, *"When Is a Liability Not a Liability? Textual Analysis, Dictionaries, and 10-Ks"*, *The Journal of Finance*, Vol. 66(1), pp. 35–65 —— 确立金融领域词典相对通用情绪词典的基石作用（对应本阶段 `T1` 基线）。
-2. **Sloan (1996)**, *"Do Stock Prices Fully Reflect Information in Accruals and Cash Flows About Future Earnings?"*, *The Accounting Review*, Vol. 71(3), pp. 289–315 —— 应计项目与经营现金流对盈利持续性的经典框架（指导本阶段 `accruals_ttm`、`ocf_to_np_ttm` 与 `F2_OCF_Quality` 设计）。
-3. **Glasserman & Lin (2023)**, *"Assessing Look-Ahead Bias in Stock Return Predictions Generated by GPT Sentiment Analysis"*, arXiv:2309.17322 —— 系统揭示大语言模型历史回测中的预训练前视偏差与记忆污染（指导本阶段 `E5` P4 匿名化、身份对调与强制保留 `PRETRAINING_CONTAMINATION_RISK = TRUE` 标记）。
-4. **Lopez-Lira & Tang (2023 preprint; 2026 *Journal of Financial Economics*)**, *"Can ChatGPT Forecast Stock Price Movements? Return Predictability and Large Language Models"* —— 展示新闻 LLM 情绪在短窗口与小盘股上的收益预测能力，同时侧面印证大中盘（如中证500）及双周低频调仓中短窗口信号高度受市场效率与交易摩擦制约。
-5. **Chen, Kelly, & Xiu (2022+)**, *"Expected Returns and Large Language Models"* —— 强调高维文本表征须严控过拟合与强基准对照（与本阶段 `F3` 高维 Embedding 未压缩即暴跌 `-6.13 pp` 高度呼应）。
-6. **Kim, Muhn, & Nikolaev (2024)**, *"Financial Statement Analysis with Large Language Models"*, arXiv:2407.17866 —— **重要方法论警示**：该工作论文因独立复现过程中发现数据与分析不一致问题，已于 **2025 年 2 月由作者撤回（withdrawn）**；这直接印证了本阶段坚持“A1–A5 严格防泄漏审计、独立单季去重叠、最强 `GBDT_d3` 数值对照与 12 项安慰剂”的极端必要性。
-
----
-
-## 四、各专项工作流完成状态与资产清点
-
-| 工作流 | 完成状态 | 核心代码 / 产物 / 报告 |
-| :--- | :---: | :--- |
-| **TS-T08-A（T07 缺陷修复）** | **DONE (100%)** | `v3_t08_01_remediate_t07_leaks.py` → [TS_T08_T07_Remediation.md](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/docs/v3/TS_T08_T07_Remediation.md) |
-| **TS-T08-B（真实 PIT 财务中台）** | **DONE (100%)** | 5 表 525,403 行 + `operators.py` → [TS_T08_PIT_Fundamentals.md](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/docs/v3/TS_T08_PIT_Fundamentals.md) |
-| **TS-T08-C（强数值与传统 NLP 基线）** | **DONE (100%)** | `models.py` + `v3_t08_03` → [TS_T08_Numeric_and_NLP_Baselines.md](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/docs/v3/TS_T08_Numeric_and_NLP_Baselines.md) |
-| **TS-T08-D（Colab 包与语义资产）** | **DELIVERED / COLAB_PENDING** | 76.74 MB 免改包 + 3 份 AST 验过 Notebook + 一键导入器 + 本地 `bge-small-zh` 向量 → [TS_T08_Colab_and_Semantic_Assets.md](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/docs/v3/TS_T08_Colab_and_Semantic_Assets.md) |
-| **TS-T08-E（抽取评测与污染审查）** | **LOCAL DONE / LLM_PENDING** | 15 变量本体 + 4 级验证 + 100 条复核集 + 200 对 E5 审计 → [TS_T08_LLM_Extraction_Evaluation.md](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/docs/v3/TS_T08_LLM_Extraction_Evaluation.md) |
-| **TS-T08-F（经营预测与 12 安慰剂）** | **DONE (100%, 本地基线)** | `v3_t08_04` + 12 安慰剂 P1–P12 → [TS_T08_Incremental_Operating_Prediction.md](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/docs/v3/TS_T08_Incremental_Operating_Prediction.md) |
-| **TS-T08-G（两阶段 Alpha 与组合融合）** | **DONE (100%)** | `v3_t08_05` + `B0_Prime` G0–G7 → [TS_T08_Textual_Alpha_Research.md](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/docs/v3/TS_T08_Textual_Alpha_Research.md) |
-| **TS-T08-H（重大风险 PDF 与尾部风控）** | **DONE (100%)** | 300 份真实 PDF + 锁仓取证 + `B0_Prime` H_R0–R6 → [TS_T08_Tail_Risk_Research.md](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/docs/v3/TS_T08_Tail_Risk_Research.md) |
-| **TS-T08-I（图表、回归单测与决策）** | **DONE (100%)** | 10 张实证图表 + 36/36 V3 回归单测 + 9 份正式报告（本报告） |
-
----
-
-## 五、下一阶段规划（TS-T09 精准路线图）
-
-1. **P0（最高优先级，零浪费 Colab 额度）**：用户运行已交付的 `colab/01 → 02 → 03`（首轮仅跑 400 条审计语料），通过 `v3_t08_09_import_colab_outputs.py` 一键回传并自动触发 `v3_t08_04` / `v3_t08_05` 重算，完成 `Qwen3-Embedding-0.6B / bge-m3 / Qwen3-4B` 对本阶段结论的最终补齐（**若 400 条审计或 DEV 增量不达标，立即停止扩大 LLM 推理，绝不烧光额度**）。
-2. **P1（高价值工程深化——重大风险 PDF 全量穿透）**：将 TS-T08-H 已验证的 `H_R5_NovelOrEsc_Exclude` 风险模块扩展至 DEV 全量 `1,053` 条实质风险 PDF 解析（结合正文实锤与模板过滤），形成 **TS-T09 唯一预注册候选升级方案：`B0_Prime_V3_RiskGuard`**。
-3. **P2（更高信息密度文本源探索，替代简短业绩摘要）**：鉴于 150 字东方财富预告摘要已被强结构化数值吸收，若后续继续探索文本基本面 Alpha，应转向信息密度高出 20 倍的 **巨潮完整公告 PDF 正文、年报/半年报 MD&A 与机构调研纪要**，并优先检验对 **现金流质量（`OCF_Quality`）与下行基本面风险（`F4`）** 的增量预测。
-4. **P3（一次性确认实验与前瞻纸面跟踪）**：经独立评审批准后，将冻结的 **`B0_Prime`** 与 **`B0_Prime_V3_RiskGuard`**（以及若 Colab 通过 DEV 门槛的语义候选）一次性送入 2022–2025 确认期检验，并接入持续运行的无污染前瞻纸面账本（Prospective OOS）。
+1. **不建议立即将 `~11 CU` 投入全量 7,041 条业绩预告摘要的 `Qwen3-4B` 推理（`M7` 建议暂缓 / 仅作低优先级可选闭环）**：
+   - 尽管 `Qwen3-4B` 在语义抽取与否定/周期理解上已通过全部 10/10 审计门控，但实证表明 89 Token 的东方财富业绩预告摘要在最强 `GBDT_d3(N6)`、市场提前定价（`+7.63%`）及 15.3% 双周事件稀疏度三重约束下，极难转化为 `B0_Prime` 的统计显著组合超额收益；消耗 `11 CU` 的边际投资研究 ROI 偏低。
+2. **高 ROI 算力投向建议（剩余 `78.35 CU`，下一阶段 TS-T09 经您批准后启动）**：
+   - **优先方案 A（约 `2.5–3.5 CU`，最高投资研究 ROI）**：补齐 DEV 全部 `1,053` 条实质风险公告 PDF 下载与规整化正文解析，先修复 Stage 4 暴露的 `disclosure_stage` 坍缩缺陷（改为显式历史标题对比/规则混合判断）与 PDF 换行偏移问题，再用 `Qwen3-Embedding-0.6B` / `BAAI/bge-m3`（分块聚合）+ 修正版 `Qwen3-4B` 构建全量 DEV 风险正文风控因子，深化唯一已验证显著有效的 **`B0_Prime_V3_RiskGuard`** 方向；
+   - **备选方案 B（约 `3.0–3.5 CU`，若需对 `M7` 做受控学术闭环）**：仅对 DEV 中最具信息增量潜力的 `~2,000` 条多驱动混合/高不确定性/低质量现金流子集运行 `Qwen3-4B`，检验结构化 15 维因子能否在 `F2_OCF_Quality` 或特定事件子集上突破 Embedding 天花板；
+   - **人工复核补充**：对已配齐规则与 `Qwen3-4B` 双列预测的 [e3_review_100_rule_vs_qwen3_4b.csv](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/outputs/v3_research/t08/semantic_eval/e3_review_100_rule_vs_qwen3_4b.csv) 抽样开展独立人工金标准复核，彻底闭合 E3 质量评估链条。

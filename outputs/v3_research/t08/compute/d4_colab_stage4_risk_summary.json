@@ -1,0 +1,13 @@
+{
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "n_docs": 120,
+  "json_valid_rate": 1.0,
+  "schema_valid_rate": 0.975,
+  "citation_exists_rate": 0.9265,
+  "semantic_consistency_rate": 1.0,
+  "full_body_mode_rate": 0.975,
+  "elapsed_sec": 759.7,
+  "docs_per_s": 0.165,
+  "tok_per_s": 52.6
+}

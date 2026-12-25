@@ -1,78 +1,79 @@
-# TS-T08-D：Colab 算力准备、开放权重模型选型与语义资产生产报告
+# TS-T08-D：Colab 第一轮实测执行、纯 DEV 数据包与双模型语义资产生产报告
 
-> **打包脚本**：[v3_t08_00_build_colab_pack_v2.py](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/scripts/v3_t08_00_build_colab_pack_v2.py) | **本地导入校验脚本**：[v3_t08_09_import_colab_outputs.py](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/scripts/v3_t08_09_import_colab_outputs.py)  
-> **交付清单**：[d5_colab_pack_t08_manifest.json](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/outputs/v3_research/t08/compute/d5_colab_pack_t08_manifest.json)  
-> **执行状态说明**：Colab GPU 交付包、3 份免改代码 Notebook 及独立代码依赖包已 **100% 构建、沙盒导入与 AST 核验完毕并先行交付用户执行**；Colab 远端 GPU 推理任务（`Qwen3-Embedding-0.6B`、`BAAI/bge-m3`、`Qwen3-4B-Instruct-2507`）当前状态诚实标注为 **`PENDING_USER_COLAB_EXECUTION`**；与此同时，本地 CPU 已完成轻量化中文冻结 Embedding 原型 **`BAAI/bge-small-zh-v1.5`** 的全量 DEV（`7,041 × 3` 变体 + 400 条 E5 审计集）实测编码，为 TS-T08-E/F/G 提供真实经验 Embedding 基线。
-
----
-
-## 一、Colab 运行前专项审查（TS-T08-D1）
-
-对 TS-T07 交付的 3 份 Notebook 与仓库环境执行了全面预检，共排除并修复以下潜在阻塞点：
-
-| 审查项 | 核查结果 | TS-T08 工程加固 |
-| :--- | :--- | :--- |
-| GitHub 仓库访问权限 | `https://github.com/wwc76934-cyber/TS-CSNet` 实测公开（HTTP 200），但为消除网络波动/权限风险 | 额外打包自包含 **`tscs_v3_colab_code.zip`（12 KB, 7 文件）**，Notebook 优先解压本地 zip，**完全零 GitHub 依赖**，并在隔离临时目录实测导入与 schema 校验通过 |
-| Notebook 语法与单元依赖 | 逐单元 AST 解析验证 | 3 份 Notebook 全部 **AST 100% 通过**（`01`: 3 code cells、`02`: 3 code cells、`03`: 5 code cells） |
-| Embedding Pooling 与 Padding | Qwen3-Embedding 属 Decoder-Only Causal LM，last-token pooling 必须配 **`padding_side="left"`** | 已在 [runner.py](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/tscs_alpha/v3/embeddings/runner.py) 显式强制 `padding_side="left"`（last pooling）与 `"right"`（CLS/mean pooling），并在 manifest 记录 `tokenizer_revision / padding_side / chunking_version / normalization="l2" / embedding_dimension / created_at` |
-| 断点续传与 OOM 恢复 | 防止 Colab 断连/超限浪费 CU | Embedding 支持分片 `.done` 跳过与 OOM 自动减半 batch size；LLM 抽取支持逐条 JSONL 追加续跑 |
-| 数据分区与隐私合规 | 确认零私有行情、零持仓、零凭证 | 100% 公开公司公告与开源代码；2026 隔离分区独立打包，禁止参与 DEV 拟合 |
+> **打包脚本**：[v3_t08_00_build_colab_pack_v2.py](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/scripts/v3_t08_00_build_colab_pack_v2.py) | **本地导入校验脚本**：[v3_t08_09_import_colab_outputs.py](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/scripts/v3_t08_09_import_colab_outputs.py) | **CLI 执行器**：`scripts/colab_runners/stage1..stage4`  
+> **实测产物清单**：[d5_dev_pack_audit.json](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/outputs/v3_research/t08/compute/d5_dev_pack_audit.json) | [d1_colab_stage1_summary.json](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/outputs/v3_research/t08/compute/d1_colab_stage1_summary.json) | [d2_colab_embeddings_summary.json](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/outputs/v3_research/t08/compute/d2_colab_embeddings_summary.json) | [d5_colab_import_report.json](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/outputs/v3_research/t08/compute/d5_colab_import_report.json)  
+> **执行状态说明**：TS-T08 第一轮 Colab GPU 实验已于 **2026-12-25** 通过 `google-colab-cli v0.8.1` 在单台 **Tesla T4（14.56 GB VRAM，实时计费 `1.32 CU/hr`）** 上完整执行完毕并完成 SHA-256 回传验收与实例释放（`Active assignments = 0`）。**首轮总计仅消耗 `1.92 CU`（初始 `80.27 CU` → 结束 `78.35 CU`，不足 `6.0 CU` 预算上限的三分之一）**；全量 DEV 7,041 条业绩预告 LLM 推理严格按治理规范保持暂停（`PENDING_ROUND2_APPROVAL`），绝不自动启动第二轮推理。
 
 ---
 
-## 二、开放权重模型实时选型审计（TS-T08-D2）
+## 一、纯 DEV 专用数据包重建与本地前置修复验收（Part I & II）
 
-在运行前通过 Hugging Face Hub API 实时核验各候选模型的官方模型卡、精确 commit revision、开源协议与发布日期（绝不虚构模型版本或训练截止日）：
+在启动 GPU 之前，全部四项本地审计缺陷均已完成修复并经 40/40 项单元测试（含独立临时目录双模拟包端到端验通）确认通过：
 
-| 角色 | 模型 ID | 官方 Commit Revision | 发布日期 | 协议 | 显存/架构定位 | 预训练污染风险标记（对 2013–2021 DEV） |
-| :--- | :--- | :--- | :---: | :---: | :--- | :---: |
-| **Colab 主力中文 Embedding** | `Qwen/Qwen3-Embedding-0.6B` | `97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3` | 2025-06-03 | Apache-2.0 | 0.6B / 1024d / 32K ctx / T4 极速 | **TRUE**（须配合 P4/P5 审计） |
-| **Colab 跨代际对照 Embedding** | `BAAI/bge-m3` | `5617a9f61b028005a4858fdac845db406aefb181` | 2024-01-27 | MIT | 0.56B / 1024d / 8K ctx / 稳健多语对照 | **TRUE** |
-| **本地 CPU 实测 Embedding 原型** | `BAAI/bge-small-zh-v1.5` | 本地 HF 自动解析锁定 | 2023-09-12 | MIT | 24M / 512d / 512 ctx / CPU 25.9 docs/s | **TRUE** |
-| **Colab 主力结构化抽取 LLM** | `Qwen/Qwen3-4B-Instruct-2507` | `cdbee75f17c01a7cc42f958dc650907174af0554` | 2025-08-05 | Apache-2.0 | 4B / 256K ctx / 中文 JSON 遵循极强 | **TRUE** |
-| **Colab 可选升级备选** | `Qwen/Qwen3-Embedding-4B` / `Qwen/Qwen3-8B` / `Qwen/Qwen2.5-7B-Instruct` | `5cf2132abc99` / `b968826d9c46` / `a09a35458c70` | 2025-06 / 2025-04 / 2024-09 | Apache-2.0 | 需 L4/A100；待 400 条审计通过后再评估是否启用 | **TRUE** |
+1. **严格纯 DEV 隔离（Part I）**：新建 `data/text_t08/colab_upload_dev/`（总计 `25.834 MB`，压缩上传包 `5.97 MB`），彻底剥离全部 `2022–2025 TEXT_CONFIRM` 与 `2026` 样本；`EmbeddingRunner`、全部 3 份 Notebook（[01](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/colab/01_environment_and_benchmark.ipynb)、[02](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/colab/02_batch_embeddings.ipynb)、[03](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/colab/03_structured_event_extraction.ipynb)）与 CLI 执行器均强制校验 `split_partition == "DEV_2013_2021"` 及零收益/经营标签字段。
+2. **数据血缘分层**：在 7,041 条 DEV 中证500 业绩预告中显式标注 `formal_operating_wf_2016_2021`（4,618 条）、`valid_csi500_dev_2016_2021_no_f1`（3 条）与 `dev_train_warmup_2013_2015`（2,420 条）。
+3. **282 篇风险公告 PDF 正文 1:1 映射修复（Part II）**：追查确认原 T08-00 早于 T08-06 风险 PDF 下载执行导致旧包仅匹配 2 篇；现已重新解析 `data/text_t08/raw/risk_pdfs/` 磁盘上全部 300 份 PDF，确认 **282/282 篇（解析通过率 `94.0%`，失败率 `6.0%`，精确正文重复率 `0.71%`）** 与 `h1_dev_risk_events_full.parquet` 精确 1:1 对齐，并按同样本严格拆分为 `title_only`、`body_only` 与 `title_body` 三套语料（`29.43%` 超 1,024 Token、`6.74%` 超 2,048 Token）。
+4. **长文本分块与聚合方案**：Embedding 采用 `tok_slide_v2_max1024_ov64_cap32` 滑窗全覆盖 + Token 长度加权均值 L2 聚合（`truncation_or_cap_rate = 0.0%`，零静默截断！）；Stage 4 风险 LLM 对 `<=5,500` 字使用 100% 全文（占 `97.5%`），超长公告采用“开头 1,800 字 + 中段高风险密度段落 + 结尾 1,200 字”并记录真实字符覆盖率（均值 `98.21%`）。
 
-> **选型结论**：经实时核验，`Qwen3-Embedding-0.6B` + `BAAI/bge-m3`（双模型跨年代 Embedding 对照）与 `Qwen3-4B-Instruct-2507`（轻量高效 4B 中文 JSON 抽取）在 T4/L4 性价比与开源复现性上仍为当前最优主力组合，无需盲目扩大至 8B/14B 消耗额度；且坚持“先 400 条分层质量与污染审计、达标后再放开全量”的额度纪律。
-
----
-
-## 三、TS-T08 Colab 交付包清单（`data/text_t08/colab_upload/`，总计 `76.74 MB`）
-
-| 文件名 | 样本量 / 文件数 | 体积 | SHA-256 前 16 位 | 用途 |
-| :--- | :---: | :---: | :--- | :--- |
-| `tscs_v3_colab_code.zip` | 7 个源码文件 | 12.2 KB | `2215d238bd94a988` | 零 GitHub 依赖自包含代码包 |
-| `corpus_em_reasons_2010_2025_csi500.jsonl` | 28,656 条 | 23.62 MB | `8c4a593fcae0e06c` | 业绩变化原因原文（复用 T07） |
-| `corpus_em_reasons_2010_2025_anonymized.jsonl` | 28,656 条 | 22.06 MB | `2ef48cfe0c43822b` | P4 去企业身份/代码/年份匿名语料 |
-| `corpus_em_reasons_2010_2025_denumeric.jsonl` | 28,656 条 | 21.93 MB | `cc4680e7d9fd1c16` | **新增 P5 去数值纯语义语料** |
-| `corpus_em_reasons_2026_isolated.jsonl` | 1,625 条 | 1.67 MB | `1e64eacc9a550ce0` | 2026 独立隔离分区（严禁参与 DEV 拟合） |
-| `corpus_cninfo_pdfs_parsed.jsonl` | 367 条 | 5.77 MB | `924b0e34a973c56e` | 已解析巨潮公告 PDF 正文 |
-| `corpus_risk_notices_dev_2013_2021.jsonl` | 3,599 条 | 1.35 MB | `f5c6c66069345bdb` | **新增 DEV 重大风险公告语料** |
-| `corpus_llm_audit_t08_400.jsonl` | 400 条 | 0.34 MB | `2dc44d2dde350f97` | **新增 E3/E5 审计集**（200 原文 + 50 匿名 + 50 去数值 + 50 反事实 + 50 身份对调） |
-| `SHA256SUMS.txt` + `pack_manifest.json` | 校验清单 | ~3 KB | — | 上云前与回传后指纹一致性验证 |
+| 纯 DEV 语料文件（`data/text_t08/colab_upload_dev/`） | 样本量 | 分区校验 | 体积 | 用途 |
+| :--- | :---: | :---: | :---: | :--- |
+| `tscs_v3_colab_code.zip` | 10 源码文件 | — | 23.0 KB | 零 GitHub 依赖自包含代码包 |
+| `dev_forecasts_orig_7041.jsonl` | 7,041 | `DEV_2013_2021` | 5.29 MB | DEV 中证500 业绩预告原文 |
+| `dev_forecasts_p4_anon_7041.jsonl` | 7,041 | `DEV_2013_2021` | 5.42 MB | P4 实名/子公司/代码/年份匿名版（54.3% 实质修改） |
+| `dev_forecasts_p5_denum_7041.jsonl` | 7,041 | `DEV_2013_2021` | 5.39 MB | P5 去数值纯语义版（68.0% 实质修改） |
+| `dev_risk_titles_all_4256.jsonl` | 4,256 | `DEV_2013_2021` | 1.91 MB | DEV 全量风险公告标题 |
+| `dev_risk_matched282_title_only.jsonl` | 282 | `DEV_2013_2021` | 0.16 MB | 282 篇同样本风险标题 |
+| `dev_risk_matched282_body_only.jsonl` | 282 | `DEV_2013_2021` | 1.37 MB | 282 篇已验证风险 PDF 完整正文 |
+| `dev_risk_matched282_title_body.jsonl` | 282 | `DEV_2013_2021` | 1.39 MB | 282 篇标题 + 正文联合 |
+| `dev_risk_llm_explore_120.jsonl` | 120 | `DEV_2013_2021` | 0.67 MB | Stage 4 分层风险 PDF 正文抽取样本（纯 PIT 抽样） |
+| `dev_llm_audit_t08_400_v2.jsonl` | 400 | `DEV_2013_2021` | 0.45 MB | 修复版 400 条审计集（4 组扰动均 50/50=100% 修改，含全部 100 条 E3 样本） |
 
 ---
 
-## 四、8 项标准执行步骤与本地一键回传校验（TS-T08-D5）
+## 二、GPU 型号调度说明与 Stage 1 关键工程发现
 
-1. **上传目录**：将本地 `C:\Users\18137\.gemini\antigravity\worktrees\tscs-alpha\ts_t07_baseline_and\data\text_t08\colab_upload\` 内全部 10 个文件上传至 Google Drive 的 `MyDrive/tscs_v3/t08_pack/`。
-2. **Notebook 顺序**：
-   - [01_environment_and_benchmark.ipynb](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/colab/01_environment_and_benchmark.ipynb)（T4，约 8–12 分钟 / 0.3–0.5 CU，全部单元 `Run all`）；
-   - [02_batch_embeddings.ipynb](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/colab/02_batch_embeddings.ipynb)（T4，约 1.2–2.0 小时 / 2.5–4.5 CU，按 P0–P3 顺序批量产出双模型 Embedding）；
-   - [03_structured_event_extraction.ipynb](file:///C:/Users/18137/.gemini/antigravity/worktrees/tscs-alpha/ts_t07_baseline_and/colab/03_structured_event_extraction.ipynb)（L4 优先或 T4，约 20–35 分钟 / 1.0–2.0 CU，**首轮务必保持 `RUN_FULL_DEV_EXTRACTION = False`** 仅执行 400 条审计语料）。
-3. **回传与一键校验导入**：将 `MyDrive/tscs_v3/t08_output/` 整体下载至本地任意目录 `<download_dir>` 后执行：
-   ```powershell
-   python -B scripts\v3_t08_09_import_colab_outputs.py --src <download_dir>
-   ```
-   脚本自动执行 SHA-256 核验、Embedding 维度/行数/NaN/范数检验、版本冲突拒绝以及 LLM 输出 4 级质量审计，并落盘至 `data/text_t08/colab_imported/`，随后重新运行 `v3_t08_04` 与 `v3_t08_05` 即可无缝纳入 `Qwen3-Embedding-0.6B / bge-m3 / Qwen3-4B` 结果。
-4. **中断/OOM 恢复**：所有任务均带 `.done` 分片跳过与逐条断点续传，重连后直接再次 `Run all` 即可。
+1. **L4 / A100 CLI 503 根因与 T4 切换批准**：通过 `google-colab-cli v0.8.1` 实测确认，Colab 上游存在已知 CLI 分配问题（`googlecolab/google-colab-cli` issues #282 / #292），导致 `--gpu L4` 与 `--gpu A100` 在 `POST /tun/m/assign` 精确 30 秒处返回 `HTTP 503`，而 `--gpu T4` 可在 2.9 秒内稳定分配且实时费率仅 **`1.32 CU/hr`**。经用户明确确认后，改用单台 Tesla T4 全自动执行首轮 Stage 1–4。
+2. **Stage 1 重大性能发现（PyTorch 2.14 + T4 软件模拟 `bfloat16` 陷阱）**：
+   - Stage 1 首次测试暴露 `torch.cuda.is_bf16_supported()` 在 Tesla T4（Turing SM 7.5，无硬件 BF16 张量核）上返回 `True`，导致模型以软件模拟 BF16 运行慢了约 10 倍（`Qwen3-4B` 仅 `15 tok/s`、`Qwen3-Emb` 仅 `4.5 docs/s`）；
+   - 修复为仅在 Ampere+（`SM >= 8.0`）启用 `bfloat16`、T4 强制使用硬件 **`float16`** 张量核 + **按文本长度排序分批** 后，吞吐量飙升 **7.5×–15.4×**，且全部向量 100% 有限（零 NaN/Inf，L2 范数严格为 `1.0000`）：
+
+| 模型 | 官方 Revision | T4 模拟 `bf16` | **T4 硬件 `fp16` + 长度排序** | 加速比 | 数值有限性 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `Qwen/Qwen3-Embedding-0.6B` | `97b0c614be4d` | 4.5 docs/s (752 tok/s) | **43.3 docs/s (3,064 tok/s)** | **9.6×** | `finite=True` |
+| `BAAI/bge-m3` | `5617a9f61b02` | 6.5 docs/s (1,087 tok/s) | **100.3 docs/s (7,360 tok/s)** | **15.4×** | `finite=True` |
+| `Qwen/Qwen3-4B-Instruct-2507` | `cdbee75f17c0` | 0.04 docs/s (15 tok/s) | **0.30 docs/s (104 gen_tok/s)** | **7.5×** | `JSON=8/8, Schema=8/8` |
 
 ---
 
-## 五、本地已完成的冻结语义资产（TS-T08-D3 本地原型）
+## 三、Stage 2 双模型 14 项 DEV Embedding 生产实测汇总
 
-在等待 Colab GPU 执行期间，本地 CPU 已完成 **`BAAI/bge-small-zh-v1.5`**（512 维，CLS 池化，L2 归一化）对 DEV 全量 7,041 条业绩预告事件的三套平行向量表征编码，存储于 `data/text_t08/embeddings_local/`（带完整 manifest 与 `document_ids_sha256` 校验）：
-- `bge_small_zh_dev_orig.npy`（`7,041 × 512`, 原文）
-- `bge_small_zh_dev_p4_anon.npy`（`7,041 × 512`, P4 实体与年份匿名版）
-- `bge_small_zh_dev_p5_denum.npy`（`7,041 × 512`, P5 去数值纯语义版）
+全部 14 项任务（7 套纯 DEV 语料 × 2 冻结模型）在单台 T4 上累计耗时 **26.5 分钟（`1,588.2s`，仅消耗 `0.55 CU`）**，所有分片通过 SHA-256 核验与 Token 加权分块聚合并已导入 `data/text_t08/colab_imported/embeddings/`：
 
-这些资产已直接用于 TS-T08-E5 污染审计、TS-T08-F（`M6` Embedding 增量验证与 PCA/PLS/Prototype 压缩对比）及 TS-T08-G（`G3/G4` 两阶段组合融合），同时明确保留 **Colab 大模型（`Qwen3-Embedding-0.6B`、`bge-m3`、`Qwen3-4B-Instruct-2507`）尚未完成实测** 的诚实边界。
+| 语料任务 | 样本量 | `Qwen3-Embedding-0.6B`（1024d, `last`, `left`）耗时 / 多块率 / 最大 Token / 截断率 | `BAAI/bge-m3`（1024d, `cls`, `right`）耗时 / 多块率 / 最大 Token / 截断率 | 文档覆盖率 |
+| :--- | :---: | :---: | :---: | :---: |
+| `dev_forecasts_orig` | 7,041 | 328.9s / 0.09% / 1,162 / **0.0%** | 146.0s / 0.07% / 1,165 / **0.0%** | **100.0%** |
+| `dev_forecasts_p4_anon` | 7,041 | 328.8s / 0.06% / 1,154 / **0.0%** | 148.3s / 0.09% / 1,182 / **0.0%** | **100.0%** |
+| `dev_forecasts_p5_denum` | 7,041 | 303.3s / 0.04% / 1,059 / **0.0%** | 151.5s / 0.09% / 1,189 / **0.0%** | **100.0%** |
+| `dev_risk_titles_all` | 4,256 | 15.2s / 0.00% / 49 / **0.0%** | 7.8s / 0.00% / 51 / **0.0%** | **100.0%** |
+| `dev_risk_matched282_title` | 282 | 1.1s / 0.00% / 41 / **0.0%** | 0.5s / 0.00% / 40 / **0.0%** | **100.0%** |
+| `dev_risk_matched282_body` | 282 | 48.0s / **20.21%** (393 块) / 16,017 / **0.0%** | 20.5s / **19.15%** (379 块) / 10,561 / **0.0%** | **100.0%** |
+| `dev_risk_matched282_title_body` | 282 | 48.1s / **20.92%** (396 块) / 16,038 / **0.0%** | 20.6s / **19.86%** (381 块) / 10,583 / **0.0%** | **100.0%** |
+
+---
+
+## 四、第一轮实际 CU 消耗核算与第二轮扩大推理成本估算
+
+| 阶段 | 执行内容 | 实际耗时 | 阶段 CU 消耗 | 结束后余额 |
+| :--- | :--- | :---: | :---: | :---: |
+| 启动前基线 | 零活跃实例 | — | `0.00 CU` | **`80.27 CU`** |
+| **Stage 1 + 1b** | 环境校验、三模型下载、模拟 bf16 诊断 + 硬件 fp16 实测 | 7.9 min | `0.16 CU` | `80.11 CU` |
+| **Stage 2** | `Qwen3-Emb-0.6B` + `BAAI/bge-m3` 全部 14 项 DEV 任务（52,494 文档次） | 26.7 min | `0.55 CU` | `79.56 CU` |
+| **Stage 3** | `Qwen3-4B-Instruct-2507` 400 条修复审计集 + 50 重复（450 次推理，bs=8） | 34.1 min | `0.78 CU` | `78.78 CU` |
+| **Stage 4 + 回传释放** | `Qwen3-4B` 120 篇风险 PDF 10 字段抽取（bs=4）+ 179.47 MB 打包下载 + `colab stop` | 17.2 min | `0.43 CU` | **`78.35 CU`** |
+| **第一轮合计** | **全套 Stage 1–4 完整落盘并校验，`Active assignments = 0`** | **85.9 min** | **`1.92 CU`（上限 6.0 CU）** | **`78.35 CU`** |
+
+### 第二轮潜在扩大推理的实测成本估算（供审批决策，**未自动启动**）
+基于 T4 实测吞吐率（短预告 `0.24 docs/s`、长风险 PDF `0.165 docs/s`，费率 `1.32 CU/hr`）：
+- **若扩大至全量 DEV 7,041 条业绩预告 LLM 抽取（`M7`）**：需约 **`8.15 小时` ≈ `10.8–11.5 CU`**（T4）；
+- **若扩大至全量 DEV 1,053 条实质风险 PDF 解析 + LLM 抽取（推荐最高 ROI 方向）**：需约 **`1.8 小时` ≈ `2.4–2.8 CU`**（T4）；
+- **若仅抽跑 2,000 条高分歧/混合原因 DEV 业绩预告子集以检验 M7**：需约 **`2.3 小时` ≈ `3.0–3.5 CU`**（T4）。

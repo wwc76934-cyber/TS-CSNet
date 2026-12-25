@@ -3,7 +3,7 @@ REF_Real_Text_TFIDF,Unperturbed real change_reason text,0.21456,9.514,0.36225,-0
 P1_SameIndQuarter_Mismatch_10seeds,"Random text swap strictly within (industry, quarter) x10 seeds",0.00387,0.228,0.36151,-0.00463,-2.311,0.4
 P2_SameCompany_Historical,Replace with same firm's >=120d older text,0.0064,0.275,0.3625,-0.00364,-1.407,0.15933
 P3_Delayed_Timing_Note,Fundamental Q_{t+1} label invariant to +1td delay; return +1/+2td delay tested directly in TS-T08-G2/G3,0.21456,9.514,0.36225,-0.00389,-1.813,0.06989
-P4_Entity_Anonymized,"Mask firm name, stock code & years",0.21697,9.444,0.36284,-0.0033,-1.319,0.1872
+P4_Entity_Anonymized,"Mask firm name, stock code & years",0.21761,9.466,0.36266,-0.00348,-1.475,0.14022
 P5_DeNumeric_PureSem,"Strip all numbers, percentages & amounts",0.2121,10.286,0.36228,-0.00386,-1.671,0.09464
 P6_Numbers_Only,"Keep ONLY numeric tokens & units, strip prose",0.01186,0.994,0.36507,-0.00107,-0.627,0.53064
 P7_Shuffled_Syntax,Shuffle 2-char chunks inside each document,0.1969,9.798,0.36521,-0.00093,-0.487,0.62616

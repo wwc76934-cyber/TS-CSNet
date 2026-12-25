@@ -417,8 +417,8 @@ class TestConstraintsEngineAndForwardPaper(unittest.TestCase):
         from tscs_alpha.v3.embeddings.runner import EmbeddingRunner, data_fingerprint
         with tempfile.TemporaryDirectory() as td:
             out_dir = Path(td)
-            docs1 = [{"document_id": "d1", "text": "hello world", "content_hash": "aaa"}]
-            docs2 = [{"document_id": "d1", "text": "changed text", "content_hash": "bbb"}]
+            docs1 = [{"document_id": "d1", "text": "hello world", "content_hash": "aaa", "split_partition": "DEV_2013_2021"}]
+            docs2 = [{"document_id": "d1", "text": "changed text", "content_hash": "bbb", "split_partition": "DEV_2013_2021"}]
             self.assertNotEqual(data_fingerprint(docs1), data_fingerprint(docs2))
             # Pre-seed manifest for docs1
             (out_dir / "manifest.json").write_text(json.dumps({
