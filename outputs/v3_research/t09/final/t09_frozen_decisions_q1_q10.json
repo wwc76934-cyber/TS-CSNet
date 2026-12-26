@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-26 21:00:00",
+  "research_stage": "TS-T09",
+  "branch": "ts/v3-t09-risk-intelligence",
+  "governance": {
+    "v2_and_b0_prime_frozen": true,
+    "text_confirm_2022_2025_sealed": true,
+    "year_2026_untouched": true,
+    "paper_ledger_untouched": true,
+    "human_gold_status": "HUMAN_GOLD_PENDING"
+  },
+  "compute_ledger": {
+    "starting_balance_cu": 78.35,
+    "ending_balance_cu": 52.72,
+    "total_spent_cu": 25.63,
+    "autonomous_cap_cu": 35.0,
+    "within_cap": true,
+    "active_gpu_assignments": 0
+  },
+  "verdicts_q1_q10": {
+    "Q1_body_vs_title_incremental_prediction": {
+      "verdict": "REJECTED",
+      "evidence": "On expanded N=880 (398 firms) strict mature WF sample: TF-IDF -0.08 pp (p=0.996), BGE-M3 +0.84 pp (p=0.608), Qwen3-Emb-0.6B -5.47 pp (p=0.008). Legacy T08 matched-282 +10.1 pp jump was a small-sample + 2018-concentration + selection-bias artifact."
+    },
+    "Q2_pit_historical_retrieval_and_dynamic_lifecycle": {
+      "verdict": "SUPPORTED",
+      "evidence": "Pure same-model Qwen3-8B-AWQ R5_HYBRID vs R0_NONE improved 160-doc Escalation Recall (0.0% -> 22.5%), Hybrid Stage F1 (0.2494 -> 0.3030), AND downstream N=880 avoidable tail-risk ROC-AUC by +5.62 pp (0.5552 -> 0.6114, Firm CI [+1.94, +9.25] pp, Firm p=0.002, Holm p=0.032, Block p=0.000, 6/6 yearly wins), doubling Top-15% avoidable loss capture (-3.073% -> -6.164%)."
+    },
+    "Q3_modern_llm_beats_rules_tfidf_embeddings": {
+      "verdict": "WEAK_EVIDENCE",
+      "evidence": "Qwen3-8B won structured semantic extraction and beat Qwen3-4B R5 downstream (+6.45 pp AUC, p=0.076) while isolating the deepest raw crash (-8.864% Ex20 / -6.164% Avoidable Ex20); however, its overall ROC-AUC (0.6114) did not surpass BGE-M3 (0.6461), TF-IDF (0.6195), or Title Rules (0.6265), and human gold review is pending."
+    },
+    "Q4_textual_increment_above_strong_structured_m0": {
+      "verdict": "REJECTED",
+      "evidence": "M0_Structured_Logit leads all 23 models (ROC-AUC 0.6895, PR-AUC 0.3363, Brier Skill +0.0531). All causal inner-OOF stacks M9a/b/c/Full (0.6455-0.6696) slightly trailed M0 on 20d ROC-AUC (p_Holm >= 0.980), though loss decomposition proves M0 captures post-surge reversal (+28.15% Pre10) whereas M8 captures low-runup fundamental shocks (+6.45% Pre10)."
+    },
+    "Q5_llm_extraction_quality_and_contamination_gate": {
+      "verdict": "PENDING_HUMAN_REVIEW",
+      "evidence": "All automated gates passed (first_disclosure collapse fixed 1 -> 4-7 classes, exact citation offset 81.3%-85.8%, 8B AWQ vs NF4 6-var agreement 80.04%, F4 anonymization agreement 91.7%-98.3%, F4 counterfactual/history flips 80%, repeatability 100%). Awaits independent human gold adjudication on blind review pack."
+    },
+    "Q6_fixed_portfolio_risk_control_improves_b0_prime": {
+      "verdict": "SUPPORTED",
+      "evidence": "Fixing A4 post-projection restoration raised actual exit rate on held triggers from 3.03% -> 88.96% (remaining 11.04% = 100% genuine lock-ups). P2_Title_Rules_HardExcl raised WF net excess from 5.477% (IR 1.1806) to 6.138% (+66.1 bps/yr, IR 1.3306, +0.1500, NW t=3.308, p=0.0009, Block 95% CI [+24.7, +105.8] bps/yr), winning 5/6 years with improved MaxDD and CVaR5."
+    },
+    "Q7_semantic_models_beat_simple_rules_in_portfolio": {
+      "verdict": "REJECTED",
+      "evidence": "All pre-registered semantic portfolios P5-P8 trailed P2_Title_Rules_HardExcl by -39.5 to -61.5 bps/yr (P8 vs P2 p=0.0134), and all 4 exploratory material-gated Top-60% variants trailed P2 by -41.7 to -57.7 bps/yr (p <= 0.0046). Broad CSI 500 enhanced indexing has near-zero false-positive exclusion cost but severe asymmetric false-negative crash cost."
+    },
+    "Q8_event_triggered_daily_overlay_beats_biweekly": {
+      "verdict": "WEAK_EVIDENCE",
+      "evidence": "Directionally positive across all 3 baselines (P3: 5.678% -> 5.790%, NW p vs P0 0.1118 -> 0.0185; exploratory P2: 6.138% -> 6.293%, IR 1.3590, vs P0 p=0.0003; P8: 5.501% -> 5.678%) with 80%+ Day-0 exit and <=0.07x turnover; direct daily-vs-biweekly spread (+11 to +14 bps/yr) has p=0.1834 over 6 years."
+    },
+    "Q9_passes_11_placebos_and_attribution_audit": {
+      "verdict": "SUPPORTED",
+      "evidence": "P2 decisively separated from all 11 placebos (same-industry -0.050 IR, same-cap-liq -0.009 IR, equal-turnover +0.013 IR vs P2 +0.150 IR, routine-only -0.067 IR, +10td delay +0.012 IR); +39.40 bps/yr direct avoided-risk contribution, +1.71 bps/yr Beta timing, 11.32% Top-5 stock concentration, <0.006z style shift, +60.8 bps/yr advantage at 30bp one-way cost stress."
+    },
+    "Q10_unseal_2022_2025_text_confirm_now": {
+      "verdict": "REJECTED",
+      "evidence": "Keep 2022-2025 TEXT_CONFIRM strictly sealed. Do NOT unseal for LLM/Embedding risk models. Only recommend user-approved one-shot confirmation of frozen deterministic rule baseline B0_Prime + P2_Title_Rules_HardExcl (+ optional DailyOverlay_ProRata) in TS-T10."
+    }
+  }
+}

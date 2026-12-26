@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-26 00:48:58",
+  "sample_split": "DEV_2013_2021_ONLY (2010-2012 warmup for causal retrieval)",
+  "n_dev_events": 4256,
+  "embedding_source_for_r4_r5": "T09_BGE_M3_TITLE_BODY_PLUS_T08_TITLES (n_body=1494)",
+  "dense_embedding_coverage_pct": 100.0,
+  "events_with_prior_365d_history_pct": 66.66,
+  "material_events_with_prior_mat_365d_pct": 45.58,
+  "case_id_match_events": 1,
+  "lifecycle_stage_distribution_all": {
+    "ROUTINE_NOTICE": 3150,
+    "FOLLOW_UP": 469,
+    "FIRST_DISCLOSURE": 253,
+    "ESCALATION": 204,
+    "CORRECTION": 152,
+    "RESOLUTION": 17,
+    "MITIGATION": 11
+  },
+  "lifecycle_stage_distribution_material": {
+    "FOLLOW_UP": 469,
+    "FIRST_DISCLOSURE": 253,
+    "ESCALATION": 204,
+    "CORRECTION": 99,
+    "RESOLUTION": 17,
+    "MITIGATION": 11
+  },
+  "risk_direction_distribution": {
+    "not_applicable": 3150,
+    "unchanged_followup": 469,
+    "new_event": 253,
+    "escalation": 204,
+    "UNKNOWN": 152,
+    "resolution_favorable": 12,
+    "mitigation": 11,
+    "resolution_adverse": 5
+  },
+  "m0_structured_feature_coverage_pct": {
+    "ret_past_5d": 100.0,
+    "ret_past_20d": 99.98,
+    "ret_past_60d": 99.93,
+    "vol_20d": 99.98,
+    "vol_60d": 99.98,
+    "downside_vol_60d": 99.98,
+    "max_dd_60d": 99.98,
+    "turnover_20d_pit": 100.0,
+    "amihud_proxy_20d": 94.36,
+    "log_float_mv": 100.0,
+    "beta_ewma_pit": 99.95,
+    "pit_roe_ttm": 99.93,
+    "pit_roa_ttm": 100.0,
+    "pit_leverage": 100.0,
+    "pit_ocf_to_assets": 100.0,
+    "pit_np_yoy": 99.58,
+    "prior_all_365d": 100.0,
+    "prior_mat_365d": 100.0,
+    "v2_z": 100.0,
+    "v2_rank_pct": 100.0
+  },
+  "elapsed_sec": 11.0
+}

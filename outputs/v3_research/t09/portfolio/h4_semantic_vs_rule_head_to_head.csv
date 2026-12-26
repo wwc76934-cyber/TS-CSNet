@@ -1,0 +1,13 @@
+Variant_A,Variant_B,Arith_Diff_Ann,IR_Diff,NW_t,NW_p,Boot_Lo,Boot_Hi
+P4_Body_Rules_HardExcl,P2_Title_Rules_HardExcl,-0.00359,-0.0851,-2.458,0.014,-0.00676,-0.00069
+P4_Body_Rules_HardExcl,P3_Title_Hist_HardExcl,0.00074,0.012,0.545,0.5856,-0.00216,0.00338
+P5_Best_Emb_HardExcl,P2_Title_Rules_HardExcl,-0.00506,-0.1435,-1.487,0.137,-0.01219,0.00064
+P5_Best_Emb_HardExcl,P3_Title_Hist_HardExcl,-0.00073,-0.0464,-0.225,0.8223,-0.00809,0.00442
+P6_LLM_SingleDoc_HardExcl,P2_Title_Rules_HardExcl,-0.00395,-0.0969,-1.054,0.2919,-0.01115,0.0037
+P6_LLM_SingleDoc_HardExcl,P3_Title_Hist_HardExcl,0.00039,0.0003,0.109,0.9132,-0.00601,0.00693
+P7_LLM_HistEnh_HardExcl,P2_Title_Rules_HardExcl,-0.00399,-0.1087,-1.153,0.249,-0.01065,0.00234
+P7_LLM_HistEnh_HardExcl,P3_Title_Hist_HardExcl,0.00034,-0.0115,0.102,0.919,-0.00654,0.00619
+P8_Struct_Plus_Sem_HardExcl,P2_Title_Rules_HardExcl,-0.00615,-0.1606,-2.474,0.0134,-0.0109,-0.0013
+P8_Struct_Plus_Sem_HardExcl,P3_Title_Hist_HardExcl,-0.00182,-0.0635,-0.822,0.4109,-0.00661,0.00277
+P8b_M0_Struct_Only_HardExcl,P2_Title_Rules_HardExcl,-0.00553,-0.1441,-2.515,0.0119,-0.01043,-0.00115
+P8b_M0_Struct_Only_HardExcl,P3_Title_Hist_HardExcl,-0.0012,-0.0469,-0.633,0.5265,-0.00556,0.00263

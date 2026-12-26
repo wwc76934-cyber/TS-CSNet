@@ -87,6 +87,34 @@ def t08_fundamentals_dir(*parts: str) -> Path:
     return p
 
 
+def t09_out_dir(*parts: str) -> Path:
+    """Writable output directory under outputs/v3_research/t09/."""
+    p = PROJECT_ROOT / "outputs" / "v3_research" / "t09"
+    for part in parts:
+        p = p / part
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def t09_data_dir(*parts: str) -> Path:
+    """Writable gitignored data directory under data/text_t09/."""
+    p = PROJECT_ROOT / "data" / "text_t09"
+    for part in parts:
+        p = p / part
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def t09_colab_upload_dev_dir(*parts: str) -> Path:
+    """Canonical strictly DEV-only Colab upload pack directory under data/text_t09/colab_upload_dev/."""
+    return t09_data_dir("colab_upload_dev", *parts)
+
+
+def t09_colab_imported_dir(*parts: str) -> Path:
+    """Canonical unified local import root for verified TS-T09 Colab GPU outputs."""
+    return t09_data_dir("colab_imported", *parts)
+
+
 def panel_13y_path() -> Path:
     return resolve_readonly("outputs/v2_research/b_extended/panel_extended_2009_2025.npz")
 

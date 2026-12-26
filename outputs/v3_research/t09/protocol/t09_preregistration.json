@@ -1,0 +1,59 @@
+{
+  "research_id": "TS-T09-RISK-INTELLIGENCE-V1",
+  "frozen_at": "2026-12-26",
+  "status": "FROZEN_BEFORE_NEW_RESULTS",
+  "git_baseline_commit": "8953e17ec0e455885d9ceff6b42736cd9044cb7d",
+  "git_branch": "ts/v3-t09-risk-intelligence",
+  "frozen_portfolio_baseline": "B0_Prime_C_DeepEff_HardBeta",
+  "sample_governance": {
+    "warmup_history_pool": "2010-01-01..2012-12-31",
+    "dev_period": "2013-01-01..2021-12-31",
+    "formal_wf_eval_period": "2016-01-01..2021-12-31",
+    "text_confirm_2022_2025": "STRICTLY_SEALED",
+    "holdout_2026": "EXCLUDED_FROM_TEXT_EVAL_AND_TUNING",
+    "label_maturity_rule": "label_available_at <= training_cutoff (exact trading calendar)",
+    "historical_retrieval_rule": "historical_published_at < current_decision_at"
+  },
+  "primary_target": {
+    "name": "avoidable_ex_20d <= -0.15",
+    "definition": "Excess return vs H00905 over 20 trading days starting at first actually sellable open (can_sell_open=True)",
+    "maturity_field": "label_available_at_avoid20d"
+  },
+  "secondary_targets": [
+    "ex_20d <= -0.15",
+    "avoidable_ex_5d",
+    "avoidable_ex_10d",
+    "avoidable_ex_20d",
+    "avoidable_ex_60d",
+    "future_rel_maxdd_20d",
+    "future_downside_vol_20d",
+    "consec_limit_down_ge2"
+  ],
+  "hypotheses": [
+    {"id": "H1", "statement": "Risk announcement PDF body adds incremental tail-risk predictive power over title alone on identical events."},
+    {"id": "H2", "statement": "PIT historical event retrieval improves dynamic risk lifecycle understanding and risk prediction over static single-document inference."},
+    {"id": "H3", "statement": "LLM structured risk variables outperform deterministic rules, TF-IDF, and frozen embeddings on avoidable tail-risk prediction."},
+    {"id": "H4", "statement": "Risk severity, incremental information, and risk-subject materiality predict truly avoidable post-unlock tail losses."},
+    {"id": "H5", "statement": "Explicit post-projection risk controls improve net excess return, IR, or tail risk on frozen B0_Prime after turnover, costs, industry caps, and Beta bounds."},
+    {"id": "H6", "statement": "Semantic risk models generate incremental economic portfolio value beyond simple announcement rules and 11-way placebos."}
+  ],
+  "prediction_ladder": ["M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9"],
+  "portfolio_ladder": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"],
+  "statistical_methods": {
+    "roc_auc": "Exact Mann-Whitney U (tie-safe)",
+    "pr_auc": "Unique-threshold Average Precision (tie-safe)",
+    "bootstrap_ci": ["firm_cluster_1000", "time_block_3m_1000"],
+    "stability": ["yearly_breakdown", "leave_one_year_out", "repeat_event_icc"],
+    "multiple_testing": "Holm-Bonferroni",
+    "power_analysis": "Hanley-McNeil MDE at 80% power, alpha=0.05",
+    "portfolio_inference": ["paired_daily_newey_west", "paired_block_bootstrap", "cost_stress_15_20_30bp"]
+  },
+  "compute_budget": {
+    "starting_balance_cu": 78.35,
+    "autonomous_cap_cu": 35.0,
+    "min_ending_balance_cu": 43.35,
+    "preferred_gpu": "T4 (1.32 CU/hr, fp16 / 4-bit NF4 fp16 compute)"
+  },
+  "random_seeds": [42, 101, 2026],
+  "verdict_enum": ["SUPPORTED", "WEAK_EVIDENCE", "INCONCLUSIVE", "REJECTED", "PENDING_DATA", "PENDING_HUMAN_REVIEW"]
+}

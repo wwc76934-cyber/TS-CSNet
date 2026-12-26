@@ -69,10 +69,14 @@ def project_industry_and_box_simplex(
     ind_dev_cap: float,
     max_stock_w: float,
     eligible_mask: Optional[np.ndarray] = None,
+    ub_override: Optional[np.ndarray] = None,
+    conflict_log: Optional[list] = None,
 ) -> np.ndarray:
-    """Exact two-level projection guaranteeing sum(w)==1, 0<=w_i<=max_stock_w, and |W_g - W_{b,g}|<=ind_dev_cap.
+    """Exact two-level projection guaranteeing sum(w)==1, 0<=w_i<=ub_i, and |W_g - W_{b,g}|<=ind_dev_cap.
 
     Zero post-projection renormalization leakage (eliminates V2's 1.53% > 1.50% overshoot!).
+    Supports per-stock `ub_override` (for HARD_EXCLUDE=0, NO_WEIGHT_INCREASE<=w_prev, GRADUAL_EXIT)
+    and logs any industry lower-bound feasibility conflict instead of silently restoring forbidden weights.
     """
     n = len(w_raw)
     if n == 0:
@@ -83,6 +87,8 @@ def project_industry_and_box_simplex(
     wb_norm = wb_norm / max(float(wb_norm.sum()), 1e-12)
 
     ub = np.full(n, float(max_stock_w), dtype=np.float64)
+    if ub_override is not None:
+        ub = np.minimum(ub, np.maximum(np.asarray(ub_override, dtype=np.float64), 0.0))
     if eligible_mask is not None:
         ub = np.where(eligible_mask, ub, 0.0)
     lb = np.zeros(n, dtype=np.float64)
@@ -116,32 +122,53 @@ def project_industry_and_box_simplex(
             U_g[j] = W_cap_ub[j]
         # Guard rare edge case where eligible stock capacity in an industry < L_g
         if L_g[j] > U_g[j]:
+            if conflict_log is not None:
+                conflict_log.append({
+                    "conflict_type": "INDUSTRY_MIN_CAP_CONFLICT_WITH_RISK_UB",
+                    "industry_id": int(g),
+                    "required_min": round(float(L_g[j]), 6),
+                    "available_ub": round(float(U_g[j]), 6),
+                })
             L_g[j] = U_g[j]
+
+    # Guard rare edge case where hard risk exclusions push sum(U_g) < 1.0:
+    # relax industry upper bounds toward feasible stock capacity W_cap_ub (NEVER violating per-stock risk ub!)
+    if float(U_g.sum()) < 1.0 - 1e-9 and float(W_cap_ub.sum()) >= 1.0 - 1e-9:
+        shortfall = 1.0 - float(U_g.sum())
+        headroom = np.maximum(W_cap_ub - U_g, 0.0)
+        hr_sum = float(headroom.sum())
+        if hr_sum > 1e-12:
+            if conflict_log is not None:
+                conflict_log.append({
+                    "conflict_type": "INDUSTRY_MAX_CAP_RELAXED_FOR_SIMPLEX_UNDER_RISK_UB",
+                    "shortfall": round(shortfall, 6),
+                })
+            U_g = np.minimum(W_cap_ub, U_g + headroom * min(1.0, (shortfall + 1e-6) / hr_sum))
 
     # Exact simplex projection of industry totals
     W_tgt = _waterfill_box_sum(W_raw, L_g, U_g, 1.0)
 
     # Within each industry, allocate W_tgt[j] proportionally to w_init[m] (or wb_norm[m] if w_init[m] == 0)
-    # respecting per-stock upper bound ub[m]
+    # respecting per-stock upper bound ub[m] (strictly zeroing ineligible/excluded names!)
     w_out = np.zeros(n, dtype=np.float64)
     for j, m in enumerate(grp_masks):
         wt = float(W_tgt[j])
         if wt <= 1e-14:
             continue
-        sub_raw = w_init[m]
+        sub_ub = ub[m]
+        sub_raw = np.where(sub_ub > 1e-14, w_init[m], 0.0)
         sub_sum = float(sub_raw.sum())
         if sub_sum > 1e-12:
             sub_prop = sub_raw * (wt / sub_sum)
         else:
-            sub_b = wb_norm[m]
+            sub_b = np.where(sub_ub > 1e-14, wb_norm[m], 0.0)
             sb_sum = float(sub_b.sum())
             if sb_sum > 1e-12:
                 sub_prop = sub_b * (wt / sb_sum)
             else:
-                sub_ub = ub[m]
                 sub_prop = sub_ub * (wt / max(float(sub_ub.sum()), 1e-12))
         # Exact proportional water-filling within industry (preserves zero weights where possible)
-        sub_w = _proportional_cap_fill(sub_prop, ub[m], wt)
+        sub_w = _proportional_cap_fill(sub_prop, sub_ub, wt)
         w_out[m] = sub_w
 
     return w_out
@@ -347,13 +374,16 @@ def apply_portfolio_beta_control(
     beta_bounds: Tuple[float, float],
     mode: str = "hard_qp",
     soft_penalty: float = 0.5,
+    ub_override: Optional[np.ndarray] = None,
+    conflict_log: Optional[list] = None,
 ) -> np.ndarray:
-    """Enforce ex-ante portfolio Beta control while preserving exact simplex, box, and industry caps.
+    """Enforce ex-ante portfolio Beta control while preserving exact simplex, box, risk UB, and industry caps.
 
-    * mode == "hard_qp": if port_beta outside [b_lo, b_hi], solves a minimal-tracking-error QP
-      centered at current w with hard linear constraint b^T w in [b_lo, b_hi] + industry caps.
-    * mode == "soft_blend": blends half of the excess Beta gap toward a beta-tilted feasible target
-      so turnover stays low while pulling Beta back toward 1.0.
+    Priority order (TS-T09-A4):
+      1. Hard risk exclusions / stock upper bounds (`ub` / `eligible_mask`) — NEVER violated!
+      2. Simplex sum(w) == 1.0 and single-stock caps
+      3. Industry deviation caps (`ind_dev_cap`)
+      4. Ex-ante Beta bounds (`beta_bounds`) — logged in `conflict_log` if infeasible under hard risk UBs!
     """
     b_lo, b_hi = float(beta_bounds[0]), float(beta_bounds[1])
     port_b = float(betas @ w)
@@ -362,12 +392,13 @@ def apply_portfolio_beta_control(
 
     n = len(w)
     ub = np.where(eligible_mask, float(max_stock_w), 0.0)
+    if ub_override is not None:
+        ub = np.minimum(ub, np.maximum(np.asarray(ub_override, dtype=np.float64), 0.0))
     lb = np.zeros(n, dtype=np.float64)
     ind_mat = _build_ind_matrix(ind_sub) if ind_dev_cap is not None else None
 
     if mode == "soft_blend":
         target_b = b_lo if port_b < b_lo else b_hi
-        # Compute minimum-displacement beta-adjusted portfolio, then blend by soft_penalty
         qp = solve_alpha_risk_cost_qp(
             alpha=np.zeros(n, dtype=np.float64),
             wb=w,
@@ -385,7 +416,16 @@ def apply_portfolio_beta_control(
         )
         if qp.status != "INFEASIBLE_FALLBACK":
             w_adj = (1.0 - float(soft_penalty)) * w + float(soft_penalty) * qp.weights
-            return project_industry_and_box_simplex(w_adj, wb, ind_sub, ind_dev_cap or 0.0, max_stock_w, eligible_mask)
+            return project_industry_and_box_simplex(
+                w_adj, wb, ind_sub, ind_dev_cap or 0.0, max_stock_w, eligible_mask,
+                ub_override=ub, conflict_log=conflict_log,
+            )
+        if conflict_log is not None:
+            conflict_log.append({
+                "conflict_type": "BETA_SOFT_QP_INFEASIBLE_UNDER_RISK_UB",
+                "port_beta": round(port_b, 4),
+                "beta_bounds": [b_lo, b_hi],
+            })
         return w
 
     # Hard QP centered at current w (minimal perturbation to achieve Beta in [b_lo, b_hi])
@@ -405,15 +445,43 @@ def apply_portfolio_beta_control(
         max_iter=700,
     )
     if qp.status != "INFEASIBLE_FALLBACK":
-        return qp.weights
+        # Strictly verify stock UB (never allow numeric solver epsilon on hard-excluded stocks!)
+        w_q = np.where(ub <= 1e-14, 0.0, np.minimum(np.maximum(qp.weights, 0.0), ub))
+        s_q = float(w_q.sum())
+        if s_q > 1e-12:
+            if abs(s_q - 1.0) > 1e-8:
+                w_q = project_industry_and_box_simplex(
+                    w_q, wb, ind_sub, ind_dev_cap or 0.0, max_stock_w, eligible_mask,
+                    ub_override=ub, conflict_log=conflict_log,
+                )
+            return w_q
 
-    # Deterministic fallback: blend toward wb (or highest-beta eligible weights if wb itself is below b_lo)
-    wb_b = float(betas @ wb)
-    target_b = b_lo if port_b < b_lo else b_hi
-    if (port_b < b_lo and wb_b > port_b + 1e-4) or (port_b > b_hi and wb_b < port_b - 1e-4):
-        alpha_b = float(np.clip((target_b - port_b) / (wb_b - port_b), 0.0, 1.0))
-        w_blend = (1.0 - alpha_b) * w + alpha_b * wb
-        return project_industry_and_box_simplex(w_blend, wb, ind_sub, ind_dev_cap or 0.0, max_stock_w, eligible_mask)
+    # Deterministic fallback: blend toward feasible wb_elig respecting ub strictly!
+    wb_elig = np.where(ub > 1e-14, wb, 0.0)
+    wb_e_sum = float(wb_elig.sum())
+    if wb_e_sum > 1e-12:
+        wb_elig = wb_elig / wb_e_sum
+        wb_b = float(betas @ wb_elig)
+        target_b = b_lo if port_b < b_lo else b_hi
+        if (port_b < b_lo and wb_b > port_b + 1e-4) or (port_b > b_hi and wb_b < port_b - 1e-4):
+            alpha_b = float(np.clip((target_b - port_b) / (wb_b - port_b), 0.0, 1.0))
+            w_blend = (1.0 - alpha_b) * w + alpha_b * wb_elig
+            if conflict_log is not None:
+                conflict_log.append({
+                    "conflict_type": "BETA_HARD_QP_FALLBACK_TO_FEASIBLE_WB_BLEND",
+                    "port_beta_before": round(port_b, 4),
+                    "alpha_blend": round(alpha_b, 4),
+                })
+            return project_industry_and_box_simplex(
+                w_blend, wb, ind_sub, ind_dev_cap or 0.0, max_stock_w, eligible_mask,
+                ub_override=ub, conflict_log=conflict_log,
+            )
+    if conflict_log is not None:
+        conflict_log.append({
+            "conflict_type": "BETA_BOUND_RELAXED_TO_PRESERVE_HARD_RISK_UB",
+            "port_beta": round(port_b, 4),
+            "beta_bounds": [b_lo, b_hi],
+        })
     return w
 
 

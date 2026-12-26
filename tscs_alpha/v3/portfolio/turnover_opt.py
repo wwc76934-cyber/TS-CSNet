@@ -270,8 +270,14 @@ def make_t07_portfolio_weight_fn(
     beta_bounds: Optional[Tuple[float, float]] = None,
     beta_ctrl_mode: str = "hard_qp",
     beta_soft_penalty: float = 0.5,
-    # Optional stock-level exemption / risk mask hook (for H5 & H3!)
+    # Optional stock-level exemption / risk mask hook (legacy T07/T08 — preserved bit-for-bit!)
     custom_hook: Optional[Any] = None,
+    # TS-T09-A4 explicit post-projection risk policy hook & audit sink
+    # Hook returns dict[int(sid), dict(action=..., mult_scale=..., gradual_factor=...)]
+    # Supported actions:
+    #   SOFT_PENALTY | NO_NEW_BUY | NO_WEIGHT_INCREASE | GRADUAL_EXIT | HARD_EXCLUDE | FORCED_EXIT_WHEN_TRADABLE
+    risk_policy_hook: Optional[Any] = None,
+    risk_audit_sink: Optional[List[Dict[str, Any]]] = None,
 ) -> WeightFn:
     """Unified, strictly causal TS-T07 portfolio constructor supporting all C3/D2/F3/F4 mechanisms."""
 
@@ -350,13 +356,84 @@ def make_t07_portfolio_weight_fn(
             [bool(elig_sub[i]) or (int(stock_ids[i]) in prev_w) for i in range(len(slots))],
             dtype=bool,
         )
-        w_raw = np.where(active_or_held, w_raw, 0.0)
+
+        # Build aligned drifted prev_w vector on current members early for explicit risk-policy upper bounds
+        w_prev_vec = np.array([float(prev_w.get(int(s), 0.0)) for s in stock_ids], dtype=np.float64)
+        prev_in_mem_sum = float(w_prev_vec.sum())
+        w_prev_norm_early = (w_prev_vec / prev_in_mem_sum) if prev_in_mem_sum > 1e-12 else w_prev_vec.copy()
+
+        # TS-T09-A4: Explicit risk policy semantics (strictly enforced through projection, Beta QP, and NTR!)
+        risk_actions: Dict[int, Dict[str, Any]] = {}
+        ub_risk = np.full(len(slots), float(max_stock_weight), dtype=np.float64)
+        bypass_ntr_mask = np.zeros(len(slots), dtype=bool)
+        hard_zero_mask = np.zeros(len(slots), dtype=bool)
+        step_conflicts: List[Dict[str, Any]] = []
+
+        if risk_policy_hook is not None:
+            risk_actions = risk_policy_hook(k, signal_date, panel, slots, stock_ids, z, wb, prev_w, state) or {}
+            for i, s_raw in enumerate(stock_ids):
+                sid = int(s_raw)
+                pol = risk_actions.get(sid)
+                if not pol:
+                    continue
+                act = str(pol.get("action", "NONE")).upper()
+                is_held_i = w_prev_vec[i] > 1e-8
+                if act == "SOFT_PENALTY":
+                    scale = float(np.clip(pol.get("mult_scale", 0.50), 0.0, 1.0))
+                    w_raw[i] *= scale
+                    if scale <= 1e-12:
+                        ub_risk[i] = 0.0
+                        hard_zero_mask[i] = True
+                        bypass_ntr_mask[i] = True
+                elif act == "NO_NEW_BUY":
+                    if not is_held_i:
+                        w_raw[i] = 0.0
+                        ub_risk[i] = 0.0
+                        hard_zero_mask[i] = True
+                        bypass_ntr_mask[i] = True
+                elif act == "NO_WEIGHT_INCREASE":
+                    if not is_held_i:
+                        w_raw[i] = 0.0
+                        ub_risk[i] = 0.0
+                        hard_zero_mask[i] = True
+                        bypass_ntr_mask[i] = True
+                    else:
+                        cap_i = min(float(max_stock_weight), float(w_prev_norm_early[i]))
+                        ub_risk[i] = cap_i
+                        w_raw[i] = min(w_raw[i], cap_i)
+                elif act == "GRADUAL_EXIT":
+                    if not is_held_i:
+                        w_raw[i] = 0.0
+                        ub_risk[i] = 0.0
+                        hard_zero_mask[i] = True
+                        bypass_ntr_mask[i] = True
+                    else:
+                        g_fac = float(np.clip(pol.get("gradual_factor", 0.50), 0.0, 0.99))
+                        cap_i = float(w_prev_norm_early[i]) * g_fac
+                        if cap_i < 0.0005:  # < 5bp -> clean exit
+                            cap_i = 0.0
+                            hard_zero_mask[i] = True
+                        ub_risk[i] = min(float(max_stock_weight), cap_i)
+                        w_raw[i] = min(w_raw[i], ub_risk[i])
+                        bypass_ntr_mask[i] = True
+                elif act in ("HARD_EXCLUDE", "FORCED_EXIT_WHEN_TRADABLE"):
+                    w_raw[i] = 0.0
+                    ub_risk[i] = 0.0
+                    hard_zero_mask[i] = True
+                    bypass_ntr_mask[i] = True
+                else:
+                    raise ValueError(f"Unknown TS-T09-A4 risk action: {act}")
+
+        eff_eligible = active_or_held & (~hard_zero_mask)
+        w_raw = np.where(eff_eligible, w_raw, 0.0)
         ind_sub = panel.industry_id[k, slots]
+        use_ub_override = ub_risk if risk_policy_hook is not None else None
 
         # Industry & single-stock cap projection
         if exact_ind_projection:
             w_ideal = project_industry_and_box_simplex(
-                w_raw, wb, ind_sub, ind_dev_cap or 0.0, max_stock_weight, eligible_mask=active_or_held
+                w_raw, wb, ind_sub, ind_dev_cap or 0.0, max_stock_weight,
+                eligible_mask=eff_eligible, ub_override=use_ub_override, conflict_log=step_conflicts,
             )
         else:
             w_tmp = cap_and_renormalize(w_raw, max_stock_weight)
@@ -365,6 +442,7 @@ def make_t07_portfolio_weight_fn(
                 if ind_dev_cap is not None
                 else w_tmp
             )
+        w_after_ind = w_ideal.copy()
 
         # Optional D2 Ex-Ante Beta control
         if beta_bounds is not None:
@@ -375,17 +453,16 @@ def make_t07_portfolio_weight_fn(
                 z=z,
                 betas=betas,
                 ind_sub=ind_sub,
-                eligible_mask=active_or_held,
+                eligible_mask=eff_eligible,
                 max_stock_w=max_stock_weight,
                 ind_dev_cap=ind_dev_cap,
                 beta_bounds=beta_bounds,
                 mode=beta_ctrl_mode,
                 soft_penalty=beta_soft_penalty,
+                ub_override=use_ub_override,
+                conflict_log=step_conflicts,
             )
-
-        # Build aligned drifted prev_w vector on current members
-        w_prev_vec = np.array([float(prev_w.get(int(s), 0.0)) for s in stock_ids], dtype=np.float64)
-        prev_in_mem_sum = float(w_prev_vec.sum())
+        w_after_beta = w_ideal.copy()
 
         # C3-4 No-Trade Region (NTR) against actual drifted w_prev_vec
         w_final = w_ideal.copy()
@@ -394,17 +471,22 @@ def make_t07_portfolio_weight_fn(
             w_prev_norm = w_prev_vec / prev_in_mem_sum
             diff = w_ideal - w_prev_norm
             band = np.maximum(float(ntr_abs), float(ntr_rel) * w_prev_norm)
+            if risk_policy_hook is not None:
+                # Hard-excluded / forced-exit / gradual-exit names MUST NOT retain an NTR hold-inertia stub!
+                band = np.where(bypass_ntr_mask, 0.0, band)
             if ntr_trade_to_edge:
                 # Davis-Norman trade-to-boundary: zero trade inside band; outside band, trade only excess beyond band!
                 adj = np.sign(diff) * np.maximum(np.abs(diff) - band, 0.0)
-                w_cand = np.clip(w_prev_norm + adj, 0.0, np.where(active_or_held, max_stock_weight, 0.0))
+                w_cand = np.clip(w_prev_norm + adj, 0.0, np.where(eff_eligible, ub_risk, 0.0))
             else:
                 w_cand = np.where(np.abs(diff) <= band, w_prev_norm, w_ideal)
-            # Re-project gently onto simplex + caps without creating excess trades
+                if risk_policy_hook is not None:
+                    w_cand = np.minimum(w_cand, np.where(eff_eligible, ub_risk, 0.0))
+            # Re-project gently onto simplex + caps without creating excess trades or restoring excluded names
             if exact_ind_projection and ind_dev_cap is not None:
-                # Only re-project if any industry violates cap + 1bp or sum drifts
                 w_final = project_industry_and_box_simplex(
-                    w_cand, wb, ind_sub, ind_dev_cap, max_stock_weight, eligible_mask=active_or_held
+                    w_cand, wb, ind_sub, ind_dev_cap, max_stock_weight,
+                    eligible_mask=eff_eligible, ub_override=use_ub_override, conflict_log=step_conflicts,
                 )
             else:
                 w_final = cap_and_renormalize(w_cand, max_stock_weight)
@@ -429,20 +511,51 @@ def make_t07_portfolio_weight_fn(
 
             w_prev_norm = w_prev_vec / prev_in_mem_sum
             diff = w_ideal - w_prev_norm
-            # Expected net benefit of moving toward w_ideal:
-            # Buy stock i only if exp_alpha[i] - weighted_avg_alpha > hurdle; sell only if avg - exp_alpha[i] > hurdle
             avg_alpha = float(np.sum(w_prev_norm * exp_alpha))
             hurdle = float(marginal_benefit_mult) * float(round_trip_cost_est)
             marginal_gain = np.where(diff > 0, exp_alpha - avg_alpha, avg_alpha - exp_alpha)
-            # Smooth shrinkage factor in [0, 1]: 0 if marginal_gain <= hurdle, ramps to 1 at 2*hurdle
             trade_frac = np.clip((marginal_gain - hurdle) / max(hurdle, 1e-6), 0.0, 1.0)
-            w_cand = np.clip(w_prev_norm + trade_frac * diff, 0.0, np.where(active_or_held, max_stock_weight, 0.0))
+            if risk_policy_hook is not None:
+                trade_frac = np.where(bypass_ntr_mask, 1.0, trade_frac)
+            w_cand = np.clip(w_prev_norm + trade_frac * diff, 0.0, np.where(eff_eligible, ub_risk, 0.0))
             if exact_ind_projection and ind_dev_cap is not None:
                 w_final = project_industry_and_box_simplex(
-                    w_cand, wb, ind_sub, ind_dev_cap, max_stock_weight, eligible_mask=active_or_held
+                    w_cand, wb, ind_sub, ind_dev_cap, max_stock_weight,
+                    eligible_mask=eff_eligible, ub_override=use_ub_override, conflict_log=step_conflicts,
                 )
             else:
                 w_final = cap_and_renormalize(w_cand, max_stock_weight)
+
+        # Hard invariant guard for TS-T09-A4: strictly zero hard-excluded stocks post-optimization!
+        if risk_policy_hook is not None and np.any(hard_zero_mask):
+            if float(np.max(w_final[hard_zero_mask])) > 1e-12:
+                raise AssertionError(
+                    f"TS-T09-A4 invariant violated on {signal_date}: hard-excluded stock received target weight "
+                    f"{float(np.max(w_final[hard_zero_mask])):.6f}"
+                )
+
+        if risk_audit_sink is not None and (risk_actions or custom_hook is not None):
+            for i, s_raw in enumerate(stock_ids):
+                sid = int(s_raw)
+                pol = risk_actions.get(sid)
+                if pol is not None:
+                    risk_audit_sink.append({
+                        "k": int(k),
+                        "signal_date": str(signal_date),
+                        "sid": sid,
+                        "action": str(pol.get("action", "NONE")).upper(),
+                        "w_prev_drifted": float(w_prev_vec[i]),
+                        "w_raw_pre_opt": float(w_raw[i]),
+                        "w_after_ind": float(w_after_ind[i]),
+                        "w_after_beta": float(w_after_beta[i]),
+                        "w_target_final": float(w_final[i]),
+                        "ub_cap": float(ub_risk[i]),
+                        "n_step_conflicts": len(step_conflicts),
+                    })
+            if step_conflicts:
+                state.setdefault("risk_conflicts", []).extend(
+                    [{"signal_date": str(signal_date), **c} for c in step_conflicts]
+                )
 
         return {int(stock_ids[i]): float(w_final[i]) for i in range(len(slots)) if w_final[i] > 1e-12}
 
