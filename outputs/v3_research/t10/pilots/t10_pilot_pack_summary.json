@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-12-27 01:31:05",
+  "pilot_a_ir": {
+    "n_total": 535,
+    "n_firms": 102,
+    "n_with_b0_fin": 535,
+    "n_with_f1_fin": 493,
+    "n_with_f2_fin": 475,
+    "n_with_ret20d": 513,
+    "n_with_a1_score": 433,
+    "median_survey_to_pub_ex_ret_bps": -23.94,
+    "mean_survey_to_pub_ex_ret_bps": 23.03
+  },
+  "pilot_b_ir_hist": {
+    "n_total": 305,
+    "n_firms": 100,
+    "n_with_f1_fin": 274,
+    "n_with_ret20d": 289
+  },
+  "pilot_c_mda": {
+    "n_total": 169,
+    "sh_n": 84,
+    "sz_n": 85,
+    "n_with_f1_fin": 168,
+    "n_with_ret20d": 169
+  },
+  "eval_ir_40": 40,
+  "eval_mda_20": 20,
+  "repeat_ir_30": 30,
+  "contamination_suite_total": 120,
+  "contamination_base_docs": 20,
+  "colab_bundle_path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t10\\colab_upload_dev\\t10_colab_pilot_bundle.tar.gz"
+}

@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-12-27 00:32:58",
+  "rem1_b0_prime_drift": {
+    "t08_frozen_ann_excess_geo": 0.054268,
+    "t08_frozen_ir": 1.1674,
+    "t09_fixed_proj_ann_excess_geo": 0.054767,
+    "t09_fixed_proj_ir": 1.1806,
+    "delta_ann_excess_bps": 4.99,
+    "first_nav_divergence_date": "2021-02-01",
+    "first_rebal_divergence": {
+      "first_rebal_idx": 129,
+      "rebal_date": "2021-02-01",
+      "l1_weight_diff": 0.032542,
+      "n_stocks_t08": 293,
+      "n_stocks_t09": 292,
+      "only_in_t08_sids": [
+        953
+      ],
+      "only_in_t09_sids": []
+    },
+    "root_cause": "In T09-A4, `project_industry_and_box_simplex` and `apply_portfolio_beta_control` were hardened to strictly zero weights where `ub <= 1e-14` (ineligible/excluded) and blend Beta-QP fallbacks toward `wb_elig` rather than full `wb`. On 2021-02-01 (rebal #129), T08 kept 1 additional low-weight/ineligible stock during projection/fallback (`n=293` vs `n=292`, L1=0.0325), shifting 2021 excess from 2.657% to 2.949%."
+  },
+  "rem2_p2_matched_placebos": {
+    "p2_trigger_stock_rebals": 1142,
+    "p2_net_excess": 0.06138,
+    "p2_ir": 1.3306,
+    "random_20seed_net_mean": 0.0532,
+    "random_20seed_net_std": 0.00265,
+    "random_20seed_net_max": 0.05813,
+    "random_20seed_ir_mean": 1.1417,
+    "random_20seed_ir_std": 0.0534,
+    "random_20seed_ir_max": 1.2384,
+    "p2_beats_all_20_random_seeds_ir": true,
+    "empirical_one_sided_p_net": 0.0476,
+    "empirical_one_sided_p_ir": 0.0476
+  },
+  "rem3_p1_true_trigger_exit_rate": {
+    "true_legacy_trigger_stock_rebals": 905,
+    "legacy_t09_wrong_trigger_count": 476,
+    "true_target_weight_gt0_count": 533,
+    "true_held_triggered": 553,
+    "true_held_exited": 19,
+    "true_actual_exit_rate_pct": 3.44,
+    "old_misaligned_exit_rate_pct": 3.03
+  },
+  "rem4_prediction_label_decoupling": {
+    "n_2019_with_nan_label_predicted": 50,
+    "n_2019_total": 50,
+    "max_abs_diff_vs_full_label_preds": 0.0,
+    "decoupling_invariant_passed": true
+  },
+  "rem5_dev_capped_attribution": {
+    "p2_dev_capped_attribution": {
+      "avoided_risk_stocks_gross_ann_bps": 39.75,
+      "reallocation_nonrisk_gross_ann_bps": 20.35,
+      "est_cost_delta_ann_bps": -5.41,
+      "beta_diff": 0.00262,
+      "beta_timing_contrib_ann_bps": 1.71,
+      "mean_size_z_shift": -0.0031,
+      "mean_turnover_z_shift": -0.00533,
+      "avg_max_ind_dev_strat": 0.01508,
+      "avg_max_ind_dev_base": 0.01501,
+      "n_stocks_touched_diff": 894,
+      "top1_stock_abs_contrib_share_pct": 2.73,
+      "top5_stock_abs_contrib_share_pct": 11.34,
+      "yearly_gross_diff_bps": {
+        "2016": 101.13,
+        "2017": 34.6,
+        "2018": 59.94,
+        "2019": 65.21,
+        "2020": 110.28,
+        "2021": -9.56
+      }
+    },
+    "invariant_to_50x_2022_price_perturbation": true,
+    "old_t09_uncapped_avoided_bps": 39.4,
+    "new_dev_capped_avoided_bps": 39.75,
+    "old_t09_uncapped_realloc_bps": 20.32,
+    "new_dev_capped_realloc_bps": 20.35
+  },
+  "rem6_corrected_label_file": "outputs/v3_research/t10/t09_remediation/rem6_g3_paired_comparisons_corrected_labels.csv",
+  "elapsed_sec": 912.6
+}

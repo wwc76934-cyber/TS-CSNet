@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-12-27 06:07:55",
+  "sample_split": "DEV_2013_2021_ONLY",
+  "repeatability_ir30": {
+    "status": "COMPLETED",
+    "n_common": 30,
+    "exact_score_match_pct": 100.0,
+    "enum_exact_match_pct": 100.0,
+    "score_spearman_r": 1.0
+  },
+  "mda_exchange_split": [
+    {
+      "exchange": "SH",
+      "target": "f1_sq_rev_yoy",
+      "n": 84,
+      "n_firms": 79,
+      "rank_ic": -0.0184,
+      "ci_lo": -0.2573,
+      "ci_hi": 0.2115,
+      "p_boot": 0.88
+    },
+    {
+      "exchange": "SH",
+      "target": "f1_sq_deduct_np_yoy_scaled",
+      "n": 84,
+      "n_firms": 79,
+      "rank_ic": 0.145,
+      "ci_lo": -0.078,
+      "ci_hi": 0.3424,
+      "p_boot": 0.196
+    },
+    {
+      "exchange": "SH",
+      "target": "post_ex_20d",
+      "n": 84,
+      "n_firms": 79,
+      "rank_ic": 0.0624,
+      "ci_lo": -0.1571,
+      "ci_hi": 0.2745,
+      "p_boot": 0.554
+    },
+    {
+      "exchange": "SZ",
+      "target": "f1_sq_rev_yoy",
+      "n": 84,
+      "n_firms": 80,
+      "rank_ic": 0.1978,
+      "ci_lo": -0.0039,
+      "ci_hi": 0.3874,
+      "p_boot": 0.057
+    },
+    {
+      "exchange": "SZ",
+      "target": "f1_sq_deduct_np_yoy_scaled",
+      "n": 84,
+      "n_firms": 80,
+      "rank_ic": 0.3272,
+      "ci_lo": 0.1377,
+      "ci_hi": 0.4972,
+      "p_boot": 0.001
+    },
+    {
+      "exchange": "SZ",
+      "target": "post_ex_20d",
+      "n": 85,
+      "n_firms": 81,
+      "rank_ic": 0.0161,
+      "ci_lo": -0.1866,
+      "ci_hi": 0.2277,
+      "p_boot": 0.906
+    }
+  ],
+  "prepricing_and_survey_lag_forensics": {
+    "ALL_IR": {
+      "n": 535,
+      "mean_survey_to_pub_ex_bps": 23.03,
+      "mean_drift_m10_bps": 94.55,
+      "mean_drift_p1_bps": 15.49,
+      "mean_drift_p5_bps": 13.93,
+      "mean_drift_p20_bps": 6.68,
+      "mean_drift_p40_bps": 73.07
+    },
+    "LLM_POSITIVE_GE1": {
+      "n": 171,
+      "mean_survey_to_pub_ex_bps": -6.06,
+      "mean_drift_m10_bps": 107.8,
+      "mean_drift_p1_bps": 32.97,
+      "mean_drift_p5_bps": 16.33,
+      "mean_drift_p20_bps": 60.82,
+      "mean_drift_p40_bps": 102.98
+    },
+    "LLM_NEUTRAL_OR_NEG_LE0": {
+      "n": 359,
+      "mean_survey_to_pub_ex_bps": 37.78,
+      "mean_drift_m10_bps": 92.39,
+      "mean_drift_p1_bps": 7.38,
+      "mean_drift_p5_bps": 13.11,
+      "mean_drift_p20_bps": -21.13,
+      "mean_drift_p40_bps": 49.18
+    }
+  },
+  "n_h2h_models": 8,
+  "n_contamination_rows": 10,
+  "n_benchmark_rows": 242
+}

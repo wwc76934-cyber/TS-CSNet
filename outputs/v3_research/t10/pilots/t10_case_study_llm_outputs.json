@@ -1,0 +1,155 @@
+[
+  {
+    "case_id": "CASE_1_IR_ORDER_AND_EXPANSION",
+    "sec_id": "sz.000050",
+    "pub_date": "2018-09-20",
+    "llm_parsed": {
+      "demand_order_trend": "moderate_expansion",
+      "order_binding_nature": "management_expectation_only",
+      "capacity_utilization_trend": "ramping_up",
+      "commercialization_stage": "mass_production",
+      "pricing_margin_outlook": "stable",
+      "capex_expansion_plan": "major_expansion",
+      "guidance_tone_nature": "qualitative_conditional_plan",
+      "management_evasiveness": "partially_evasive",
+      "quantitative_evidence_level": "moderate_partial_numbers",
+      "has_negation_or_caveat_reversal": false,
+      "delivery_or_supply_bottleneck": false,
+      "key_product_or_business_line": "AMOLED",
+      "forward_outlook_score": 1,
+      "information_novelty": "moderate_update",
+      "guidance_revision_vs_prior": "reaffirmed_on_track",
+      "commercialization_transition": "accelerated_stage_up",
+      "prior_promise_execution": "in_progress_on_track",
+      "incremental_fundamental_delta": 1,
+      "evidence_quotes": [
+        "天马有机发光第5.5代AMOLED量产线及扩产线合计产能为3万张/月（1/4切割后）的蒸镀基板，量产线已于2016年向移动智能终端品牌客户量产出货，目前主要量产FHD硬屏产品；扩产线已具备量产能力，目前产能和良率持续提升中。",
+        "武汉天马第6代LTPS AMOLED生产线兼具生产刚性屏和柔性屏的能力，刚性屏已于今年6月初正式向品牌客户量产出货，柔性屏预计今年四季度量产出货，目前产能和良率持续提升中。"
+      ]
+    }
+  },
+  {
+    "case_id": "CASE_2_IR_PROMOTIONAL_OR_CAVEAT_TRAP",
+    "sec_id": "sz.300146",
+    "pub_date": "2019-11-21",
+    "llm_parsed": {
+      "demand_order_trend": "stable_neutral",
+      "order_binding_nature": "management_expectation_only",
+      "capacity_utilization_trend": "normal",
+      "commercialization_stage": "mass_production",
+      "pricing_margin_outlook": "cost_or_price_pressure",
+      "capex_expansion_plan": "maintenance_only",
+      "guidance_tone_nature": "qualitative_conditional_plan",
+      "management_evasiveness": "direct_substantive",
+      "quantitative_evidence_level": "low_qualitative_only",
+      "has_negation_or_caveat_reversal": false,
+      "delivery_or_supply_bottleneck": false,
+      "key_product_or_business_line": "Life-Space",
+      "forward_outlook_score": 0,
+      "information_novelty": "moderate_update",
+      "guidance_revision_vs_prior": "soft_downgrade_or_caution",
+      "commercialization_transition": "on_schedule",
+      "prior_promise_execution": "in_progress_on_track",
+      "incremental_fundamental_delta": 0,
+      "evidence_quotes": [
+        "公司将‘Life-Space’国内产品作为第三个大单品，聚焦资源发力线下渠道，使其成长为国内益生菌行业第一阵营品牌，为将‘Life-Space’打造成全球益生菌知名品牌打下坚实基础，预计其在国内线下落地需要一定时间周期。",
+        "‘Life-Space’国内产品与跨境电商产品的区别答：‘Life-Space’国内产品主要在线下药店、母婴和商超等渠道销售，其在产品外包装、规格、剂型等方面与跨境电商产品有一定区隔。"
+      ]
+    }
+  },
+  {
+    "case_id": "CASE_3_IR_COMMERCIALIZATION_AND_HISTORY",
+    "sec_id": "sz.000050",
+    "pub_date": "2018-01-22",
+    "llm_parsed": {
+      "demand_order_trend": "moderate_expansion",
+      "order_binding_nature": "management_expectation_only",
+      "capacity_utilization_trend": "ramping_up",
+      "commercialization_stage": "mass_production",
+      "pricing_margin_outlook": "stable",
+      "capex_expansion_plan": "major_expansion",
+      "guidance_tone_nature": "qualitative_conditional_plan",
+      "management_evasiveness": "partially_evasive",
+      "quantitative_evidence_level": "moderate_partial_numbers",
+      "has_negation_or_caveat_reversal": false,
+      "delivery_or_supply_bottleneck": false,
+      "key_product_or_business_line": "AMOLED",
+      "forward_outlook_score": 1,
+      "information_novelty": "moderate_update",
+      "guidance_revision_vs_prior": "reaffirmed_on_track",
+      "commercialization_transition": "accelerated_stage_up",
+      "prior_promise_execution": "in_progress_on_track",
+      "incremental_fundamental_delta": 1,
+      "evidence_quotes": [
+        "天马有机发光于2013年底投资建设了一条第5.5代AMOLED量产线，该产线已于2016年向移动智能终端品牌大客户量产出货，HD、FHD产品现已量产，并于2017年10月达产转固。",
+        "武汉天马第6代LTPS AMOLED产线已于2017年4月20日在中国率先点亮，并同时点亮刚性和柔性显示屏。公司正在积极推进武汉天马第6代LTPS AMOLED产线量产, 现正处于产能和良率提升阶段。",
+        "公司托管经营的厦门天马拥有国内第一条LTPS产线（第5.5代），已于2015年下半年开始率先实现并保持满产满销，良率达到行业领先水平，并支持多家国内外移动智能终端品牌客户实现产品首发；"
+      ]
+    }
+  },
+  {
+    "case_id": "CASE_4_IR_HEADWIND_AND_PRESSURE",
+    "sec_id": "sz.002073",
+    "pub_date": "2016-11-03",
+    "llm_parsed": {
+      "demand_order_trend": "moderate_expansion",
+      "order_binding_nature": "management_expectation_only",
+      "capacity_utilization_trend": "ramping_up",
+      "commercialization_stage": "mass_production",
+      "pricing_margin_outlook": "stable",
+      "capex_expansion_plan": "major_expansion",
+      "guidance_tone_nature": "qualitative_conditional_plan",
+      "management_evasiveness": "direct_substantive",
+      "quantitative_evidence_level": "moderate_partial_numbers",
+      "has_negation_or_caveat_reversal": false,
+      "delivery_or_supply_bottleneck": false,
+      "key_product_or_business_line": "橡胶轮胎信息化装备与物流系统",
+      "forward_outlook_score": 1,
+      "information_novelty": "major_new_fact",
+      "guidance_revision_vs_prior": "reaffirmed_on_track",
+      "commercialization_transition": "accelerated_stage_up",
+      "prior_promise_execution": "in_progress_on_track",
+      "incremental_fundamental_delta": 1,
+      "evidence_quotes": [
+        "软控从成立之初的单一产品的生产销售，不断围绕轮胎生产工序进行研发创新，逐步开发出轮胎各生产工序的主关键装备，并成功推向市场，包括配料、密炼、压延、裁断、成型、硫化、检测及自动化物流生产线，成为可向轮胎企业提供交钥匙工程的供应商。",
+        "公司先后承建了行业唯一的国家橡胶与轮胎工程技术研究中心、轮胎先进装备与关键材料国家工程实验室，搭建了行业最优的技术研发平台，并以国家橡胶与轮胎工程技术研究中心为依托，致力打造橡胶轮胎生态链。"
+      ]
+    }
+  },
+  {
+    "case_id": "CASE_5_SSE_MDA_LAZY_PRICES_SHIFT",
+    "sec_id": "sh.600586",
+    "pub_date": "2017-04-28",
+    "llm_parsed": {
+      "narrative_shift_direction": "positive_expansion",
+      "new_growth_driver_strength": "strong_concrete",
+      "new_risk_or_headwind_severity": "none",
+      "cost_or_competition_pressure_shift": "stable",
+      "capex_or_rd_commitment_shift": "accelerating",
+      "cashflow_or_inventory_warning": false,
+      "directional_lazy_prices_score": 2,
+      "evidence_quotes": [
+        "产品结构调整取得突破，差异化产品比例、产品质量逐步提升",
+        "公司组织完成了“十三五”发展规划，与中科院联合创建实验室，在青岛成立技术中心，招募重点大学的博士、硕士等高层次人才，为未来壮大研发实力奠定基础"
+      ]
+    }
+  },
+  {
+    "case_id": "CASE_6_MDA_HEADWIND_DETERIORATION",
+    "sec_id": "sz.300032",
+    "pub_date": "2018-04-20",
+    "llm_parsed": {
+      "narrative_shift_direction": "negative_deterioration",
+      "new_growth_driver_strength": "weak_or_generic",
+      "new_risk_or_headwind_severity": "moderate_headwind",
+      "cost_or_competition_pressure_shift": "intensifying",
+      "capex_or_rd_commitment_shift": "stable",
+      "cashflow_or_inventory_warning": true,
+      "directional_lazy_prices_score": -2,
+      "evidence_quotes": [
+        "公司实现营业利润-436,897,068.33元，较上年同期减少533.65%；实现利润总额-411,367,537.25元，较上年同期减少398.67%；实现归属于上市公司股东的净利润-418,562,856.91元，较上年同期减少406.99%",
+        "公司2017年度对并购上述两家子公司形成的商誉计提减值准备22,196.86万元；报告期内，公司线性马达产品毛利率下降，利润同比下降6,233.33万元；报告期内，公司参股公司业绩未达预期，公司2017年度对长期股权投资计提减值准备1,644.83万元；报告期末，公司对存货进行减值测试判断，认为部分存货存在一定的减值迹象，公司基于谨慎性原则对2017年期末存货计提了跌价准备8,980.61万元"
+      ]
+    }
+  }
+]

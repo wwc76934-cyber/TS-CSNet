@@ -458,10 +458,20 @@ def decompose_portfolio_attribution(
     bt_strat: V2BacktestResult,
     bt_base: V2BacktestResult,
     triggered_by_k: Dict[int, set],
+    max_end_date: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Decompose `bt_strat - bt_base` into avoided risk-stock losses, reallocation, Beta, style & concentration (TS-T09-H4)."""
+    """Decompose `bt_strat - bt_base` into avoided risk-stock losses, reallocation, Beta, style & concentration.
+
+    TS-T10 Remediation #5: Strictly caps attribution holding-period end index `e1` at `max_end_date`
+    (defaulting to `str(bt_strat.dates[-1])`, e.g., `2021-12-31` for DEV WF) so DEV attribution NEVER
+    reads sealed `2022–2025 TEXT_CONFIRM` prices!
+    """
     rebal_indices = get_oos_rebalance_indices_v2(panel, cfg)
     n_years = max(len(bt_strat.dates) / 242.0, 1e-6)
+    cal_str = np.asarray(panel.cal_dates).astype(str)
+    cap_date = str(max_end_date) if max_end_date is not None else str(bt_strat.dates[-1])
+    cap_candidates = np.where(cal_str <= cap_date)[0]
+    max_cal_idx = int(cap_candidates[-1]) if len(cap_candidates) else (len(cal_str) - 1)
 
     avoided_risk_gross = 0.0
     reallocation_gross = 0.0
@@ -477,8 +487,16 @@ def decompose_portfolio_attribution(
             break
         k = int(k)
         e0 = int(panel.exec_cal_idx[k])
-        e1 = int(panel.exec_cal_idx[k + cfg.horizon_steps]) if (k + cfg.horizon_steps < len(panel.exec_cal_idx)) else -1
-        if e1 < 0:
+        if e0 > max_cal_idx:
+            continue
+        raw_e1 = int(panel.exec_cal_idx[k + cfg.horizon_steps]) if (k + cfg.horizon_steps < len(panel.exec_cal_idx)) else -1
+        if raw_e1 < 0 or raw_e1 > max_cal_idx:
+            e1 = max_cal_idx
+            use_close_end = True
+        else:
+            e1 = raw_e1
+            use_close_end = False
+        if e1 <= e0 and not use_close_end:
             continue
         yr = int(str(panel.cal_dates[e0])[:4])
         ws = bt_strat.rebal_weights[idx_r]
@@ -492,7 +510,8 @@ def decompose_portfolio_attribution(
             dw = float(ws.get(s, 0.0)) - float(wb_d.get(s, 0.0))
             if abs(dw) < 1e-10:
                 continue
-            p0, p1 = float(panel.hfq_open[e0, s]), float(panel.hfq_open[e1, s])
+            p0 = float(panel.hfq_open[e0, s])
+            p1 = float(panel.hfq_close[e1, s]) if use_close_end else float(panel.hfq_open[e1, s])
             r_s = (p1 / p0 - 1.0) if (np.isfinite(p0) and p0 > 0 and np.isfinite(p1) and p1 > 0) else r_b
             c = dw * (r_s - r_b)
             if s in trig_set:

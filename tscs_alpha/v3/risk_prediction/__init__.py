@@ -172,11 +172,13 @@ def walkforward_predict_tabular(
     test_years: Sequence[int] = (2016, 2017, 2018, 2019, 2020, 2021),
     min_train: int = 40,
     calibrate_proba: bool = True,
+    predict_eligible_mask: Optional[np.ndarray] = None,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Strict mature-label expanding walk-forward returning `(raw_oof_scores, calibrated_oof_probs)`.
 
-    For calibration, computes inner-fold chronological OOF scores inside the mature training set
-    so Platt scaling NEVER overfits to in-sample predictions!
+    TS-T10 Remediation #4: Prediction generation eligibility (`te`) depends ONLY on `pub_years`
+    and optional PIT feature mask `predict_eligible_mask`, NEVER on whether future `y` is finite!
+    Label finiteness is checked ONLY in the mature training set (`tr`) and post-hoc evaluation.
     """
     n = len(y)
     raw_oof = np.full(n, np.nan, dtype=np.float64)
@@ -184,11 +186,12 @@ def walkforward_predict_tabular(
     yrs = np.asarray(pub_years, dtype=int)
     y_arr = np.asarray(y, dtype=np.float64)
     avail_arr = np.asarray([str(x) if x is not None else "" for x in label_available_at], dtype=object)
+    elig_arr = np.ones(n, dtype=bool) if predict_eligible_mask is None else np.asarray(predict_eligible_mask, dtype=bool)
 
     for yr in test_years:
         cut = f"{yr - 1}-12-31"
-        tr = strict_mature_train_mask(avail_arr, cut, y_arr)
-        te = (yrs == yr) & np.isfinite(y_arr)
+        tr = strict_mature_train_mask(avail_arr, cut, y_arr) & elig_arr
+        te = (yrs == yr) & elig_arr
         if int(tr.sum()) < min_train or int(te.sum()) < 1:
             continue
         uniq_tr = np.unique(y_arr[tr])
@@ -238,8 +241,12 @@ def walkforward_predict_text_tfidf(
     alpha: float = 25.0,
     max_features: int = 3500,
     min_train: int = 40,
+    predict_eligible_mask: Optional[np.ndarray] = None,
 ) -> Tuple[np.ndarray, np.ndarray]:
-    """Strict mature-label expanding walk-forward for TF-IDF + Ridge with inner-OOF Platt calibration."""
+    """Strict mature-label expanding walk-forward for TF-IDF + Ridge with inner-OOF Platt calibration.
+
+    TS-T10 Remediation #4: Prediction eligibility `te` is strictly decoupled from future label finiteness.
+    """
     n = len(y)
     raw_oof = np.full(n, np.nan, dtype=np.float64)
     prob_oof = np.full(n, np.nan, dtype=np.float64)
@@ -247,11 +254,12 @@ def walkforward_predict_text_tfidf(
     y_arr = np.asarray(y, dtype=np.float64)
     avail_arr = np.asarray([str(x) if x is not None else "" for x in label_available_at], dtype=object)
     txt_arr = [str(t or "") for t in texts]
+    elig_arr = np.ones(n, dtype=bool) if predict_eligible_mask is None else np.asarray(predict_eligible_mask, dtype=bool)
 
     for yr in test_years:
         cut = f"{yr - 1}-12-31"
-        tr = strict_mature_train_mask(avail_arr, cut, y_arr)
-        te = (yrs == yr) & np.isfinite(y_arr)
+        tr = strict_mature_train_mask(avail_arr, cut, y_arr) & elig_arr
+        te = (yrs == yr) & elig_arr
         if int(tr.sum()) < min_train or int(te.sum()) < 1 or len(np.unique(y_arr[tr])) < 2:
             continue
         tr_idx = np.where(tr)[0]

@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-27 01:29:09",
+  "sample_split": "DEV_2013_2021_ONLY",
+  "ir_sample_quality": {
+    "n_selected": 253,
+    "n_downloaded": 253,
+    "n_parse_ok": 238,
+    "parse_ok_rate_pct": 94.07,
+    "unique_firms": 42,
+    "has_qa_rate_pct": 74.79,
+    "median_qa_turns": 5.0,
+    "median_tokens": 1348.0,
+    "p90_tokens": 3225.300000000001,
+    "mean_fwd_sentence_share_pct": 16.44,
+    "survey_date_parsed_pct": 98.74,
+    "median_survey_to_pub_lag_days": 1.0,
+    "pct_lag_gt0_days": 87.66
+  },
+  "mda_yoy_quality": {
+    "n_pairs_selected": 170,
+    "n_unique_ar_pdfs_downloaded": 333,
+    "n_ar_mda_parse_ok": 332,
+    "n_valid_yoy_pairs": 169,
+    "sh_pairs": 84,
+    "sz_pairs": 85,
+    "median_mda_tokens": 12199.0,
+    "median_outlook_tokens": 3173.0,
+    "mean_jaccard_sim": 0.3539,
+    "mean_novel_sent_ratio": 0.6042,
+    "top5_customer_naming_audit": {
+      "PARTIAL_OR_TABLE": 128,
+      "ANONYMIZED_ONLY": 123,
+      "NAMED_ENTITIES": 63,
+      "NOT_FOUND": 18
+    }
+  },
+  "operating_events_quality": {
+    "n_selected": 220,
+    "n_parse_ok": 218,
+    "parse_ok_rate_pct": 99.09,
+    "subtype_counts": {
+      "bid_win": 92,
+      "framework_agreement": 62,
+      "binding_contract": 33,
+      "monthly_sales_flash": 23,
+      "capacity_commercialization": 7,
+      "other_operating": 1
+    },
+    "framework_share_pct": 34.4,
+    "median_tokens": 804.0
+  },
+  "equity_incentive_quality": {
+    "n_selected": 80,
+    "n_parse_ok": 80,
+    "parse_ok_rate_pct": 100.0,
+    "pct_with_parsed_kpi_hurdle": 63.75,
+    "median_max_kpi_growth_pct": 50.0
+  },
+  "elapsed_sec": 2165.6,
+  "ir_expanded_pdf_plus_docx_quality": {
+    "n_total_downloaded": 551,
+    "n_parse_ok": 536,
+    "parse_ok_rate_pct": 97.28,
+    "unique_firms": 102,
+    "parse_methods": {
+      "pymupdf": 305,
+      "ooxml_docx": 231
+    },
+    "parse_ok_by_year": {
+      "2014": 53,
+      "2015": 47,
+      "2016": 73,
+      "2017": 57,
+      "2018": 67,
+      "2019": 75,
+      "2020": 54,
+      "2021": 110
+    },
+    "has_qa_rate_pct": 77.43,
+    "median_qa_turns": 5.0,
+    "median_tokens": 1301.5,
+    "p90_tokens": 3393.5,
+    "mean_fwd_sentence_share_pct": 17.65,
+    "survey_date_parsed_pct": 98.32,
+    "median_survey_to_pub_lag_days": 1.0,
+    "pct_lag_gt0_days": 87.29,
+    "elapsed_sec": 51.8
+  }
+}
