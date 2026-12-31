@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-30 21:51:22",
+  "sample_split": "DEV_2013_2021_ONLY",
+  "track1_mda": {
+    "n_target_pairs": 3995,
+    "n_unique_pdfs_needed": 5073,
+    "n_pdfs_parse_ok": 3791,
+    "n_valid_yoy_pairs": 2794,
+    "sh_pairs": 1314,
+    "sz_pairs": 1480,
+    "wf_2016_2021_pairs": 2789,
+    "elapsed_sec": 300806.2
+  },
+  "track2_ir": {
+    "n_target_ir": 8225,
+    "n_parse_ok": 8134,
+    "parse_ok_rate_pct": 98.89,
+    "unique_firms": 509,
+    "parse_methods": {
+      "ole2_doc_utf16": 3716,
+      "ooxml_docx": 2576,
+      "pymupdf": 1842
+    },
+    "by_year": {
+      "2014": 1695,
+      "2015": 911,
+      "2016": 1131,
+      "2017": 990,
+      "2018": 891,
+      "2019": 768,
+      "2020": 784,
+      "2021": 964
+    },
+    "elapsed_sec": 934.8
+  },
+  "track3_equity_incentives": {
+    "n_target_eq": 105,
+    "n_parse_ok": 105,
+    "pct_with_kpi": 60.95,
+    "median_max_kpi_pct": 50.0,
+    "elapsed_sec": 24.5
+  },
+  "total_elapsed_sec": 301766.0
+}

@@ -1,0 +1,95 @@
+{
+  "generated_at": "2027-01-01 07:25:58",
+  "sample_split": "DEV_WF_2016_2021_ONLY",
+  "semantic_quality": [
+    {
+      "model_label": "T11_FullDEV_MDA_Qwen3_8B",
+      "task": "PILOT_C",
+      "n_docs": 2794,
+      "json_valid_pct": 99.93,
+      "schema_valid_pct": 99.93,
+      "exact_cite_pct": 83.33,
+      "norm_cite_pct": 95.08,
+      "unknown_rate_pct": 0.12,
+      "contradiction_pct": 0.0,
+      "primary_enum_entropy": 0.3251,
+      "secondary_enum_entropy": 0.7479,
+      "docs_per_sec": null,
+      "est_cu_per_1000_docs": null,
+      "model_revision": "4da05a8edb55c6046cce958586c33b61da07bb79"
+    },
+    {
+      "model_label": "T11_FullDEV_IR_Hist_Qwen3_8B",
+      "task": "PILOT_B",
+      "n_docs": 4637,
+      "json_valid_pct": 99.29,
+      "schema_valid_pct": 99.16,
+      "exact_cite_pct": 80.07,
+      "norm_cite_pct": 91.38,
+      "unknown_rate_pct": 0.89,
+      "contradiction_pct": 0.0,
+      "primary_enum_entropy": 0.339,
+      "secondary_enum_entropy": 0.6638,
+      "docs_per_sec": null,
+      "est_cu_per_1000_docs": null,
+      "model_revision": "4da05a8edb55c6046cce958586c33b61da07bb79"
+    }
+  ],
+  "case4_remediation_check_002073": [
+    {
+      "document_id": "cninfo:1202840622",
+      "pub_date": "2016-11-23",
+      "llm_forward_outlook_score": -1.0,
+      "llm_h_n1_spec_weighted_fwd": -0.39,
+      "llm_management_evasiveness": 1.0,
+      "rule_net_score": 0.0
+    }
+  ],
+  "track3_equity_incentive_kpi_eval": [
+    {
+      "target": "f1_sq_rev_yoy",
+      "n": 61,
+      "n_firms": 54,
+      "rank_ic": 0.242,
+      "ci_lo": -0.0581,
+      "ci_hi": 0.4901,
+      "p_boot": 0.1175
+    },
+    {
+      "target": "f1_sq_deduct_np_yoy_scaled",
+      "n": 61,
+      "n_firms": 54,
+      "rank_ic": 0.2045,
+      "ci_lo": -0.0278,
+      "ci_hi": 0.4209,
+      "p_boot": 0.1075
+    },
+    {
+      "target": "f2_sq_deduct_np_yoy_scaled",
+      "n": 58,
+      "n_firms": 52,
+      "rank_ic": 0.1212,
+      "ci_lo": -0.1559,
+      "ci_hi": 0.3558,
+      "p_boot": 0.365
+    },
+    {
+      "target": "post_ex_20d",
+      "n": 63,
+      "n_firms": 56,
+      "rank_ic": 0.1114,
+      "ci_lo": -0.1392,
+      "ci_hi": 0.3552,
+      "p_boot": 0.38
+    },
+    {
+      "target": "post_ex_60d",
+      "n": 59,
+      "n_firms": 52,
+      "rank_ic": 0.1656,
+      "ci_lo": -0.0947,
+      "ci_hi": 0.3976,
+      "p_boot": 0.22
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-30 21:52:48",
+  "track1_mda_master": {
+    "n_total": 2794,
+    "sh_n": 1314,
+    "sz_n": 1480,
+    "wf_2016_2021_n": 2789,
+    "n_firms": 871,
+    "n_with_f1_fin": 2788,
+    "n_with_a1": 2414
+  },
+  "track2_ir_master": {
+    "n_total_2015_2021": 6437,
+    "wf_2016_2021_n": 5526,
+    "n_with_pit_prior": 6040,
+    "n_firms": 479,
+    "parse_methods": {
+      "ole2_doc_utf16": 2658,
+      "ooxml_docx": 2124,
+      "pymupdf": 1655
+    },
+    "n_with_f1_fin": 6222,
+    "n_with_a1": 5400
+  },
+  "track3_eq_master": {
+    "n_total": 105,
+    "n_with_kpi": 64
+  },
+  "colab_bundle_path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t11\\colab_upload_dev\\t11_colab_full_dev_bundle.tar.gz",
+  "colab_bundle_mb": 18.72
+}

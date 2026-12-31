@@ -1,0 +1,91 @@
+{
+  "stage": "TS-T11",
+  "branch": "ts/v3-t11-full-dev-forward-alpha",
+  "base_commit": "a4f7484cd9b2d687c53b26e7a3e420b5fcbe9d39",
+  "completed_at": "2027-01-01 08:05:00",
+  "governance": {
+    "dev_window": "2013-2021 (Formal WF: 2016-2021)",
+    "text_confirm_2022_2025_sealed": true,
+    "y2026_untouched": true,
+    "b0_prime_frozen": true,
+    "t09_p2_untuned_preserved": true,
+    "paper_trading_ledger_untouched": true,
+    "attribution_50x_2022_perturbation_invariant": true
+  },
+  "colab_compute_audit": {
+    "start_balance_cu": 46.98,
+    "end_balance_cu": 20.0,
+    "total_spent_cu": 26.98,
+    "protocol_cap_cu": 28.0,
+    "confirm_reserve_floor_cu": 18.98,
+    "active_assignments": 0,
+    "docs_processed_qwen3_8b_awq": {
+      "track1_mda_pairs": 2794,
+      "track1_json_valid_pct": 99.93,
+      "track1_norm_cite_pct": 95.08,
+      "track2_ir_hist_nodes": 4637,
+      "track2_json_valid_pct": 99.29,
+      "track2_norm_cite_pct": 91.38
+    },
+    "docs_embedded_bge_m3": {
+      "track1_mda_pairs": 2794,
+      "track2_ir_hist_nodes": 4637
+    }
+  },
+  "hypothesis_verdicts": {
+    "H-T11-1_FullDEV_MDA_DirLazy": {
+      "verdict": "PARTIAL_PASS",
+      "f1_deduct_np_rank_ic": 0.0994,
+      "f1_deduct_np_partial_ic_ctrl_b0": 0.0475,
+      "f1_deduct_np_partial_p": 0.006,
+      "post_60d_partial_ic_ctrl_a1_risk_headwind": 0.0684,
+      "post_60d_partial_p": 0.0,
+      "caveat": "Strong SSE/SZSE fundamental asymmetry (SZ +14.68% vs SH +1.83%), though 60d return partial IC is positive & significant in BOTH SH (+5.73% p=0.023) and SZ (+7.11% p=0.013); B6(B0+LLM) did not beat B0 on fundamental RankIC."
+    },
+    "H-T11-2_FullDEV_IR_Hist_HN1": {
+      "verdict": "PASS_WITH_CAVEAT",
+      "f1_rev_partial_ic_ctrl_b0": 0.0516,
+      "f1_deduct_np_hn1_partial_ic_ctrl_b0": 0.0607,
+      "f1_gm_negevasiveness_partial_ic": 0.0511,
+      "post_20d_partial_ic_ctrl_a1": 0.0561,
+      "post_60d_negevasiveness_partial_ic_ctrl_a1": 0.0489,
+      "all_three_formats_positive_pdf_docx_doc": true,
+      "case4_002073_remediated": true,
+      "caveat": "Decisively beats B1/B2/B3 on fundamentals (+7.8 to +16.3pp, p<=0.002), but paired return diff vs lexical B1_Rule_NetScore is not significant (20d +2.11pp p=0.307, 60d -0.50pp p=0.780)."
+    },
+    "H-T11-3_LowDoF_Portfolio_Fusion": {
+      "verdict": "WEAK_POSITIVE_EVIDENCE_NOT_PROMOTED",
+      "baseline_f0_excess": 0.054767,
+      "baseline_f0_ir": 1.1806,
+      "preserved_p2_excess": 0.061382,
+      "preserved_p2_ir": 1.3306,
+      "best_text_only": "F1_MDA_DirLazy_Tilt_w10",
+      "best_text_only_excess": 0.056455,
+      "best_text_only_ir": 1.2251,
+      "best_text_only_nw_p_vs_f0": 0.5712,
+      "best_text_only_holm_p_vs_f0": 1.0,
+      "best_p2_plus_text": "F4b_P2_Plus_MDA10",
+      "best_p2_plus_text_excess": 0.06338,
+      "best_p2_plus_text_ir": 1.3815,
+      "best_p2_plus_text_nw_p_vs_p2": 0.5078,
+      "best_p2_plus_text_holm_p_vs_p2": 1.0,
+      "placebo_20seed_f4a_beats": "18/20",
+      "placebo_20seed_f4d_beats": "20/20 (emp_p=0.0476)",
+      "reason_not_promoted": "Fails pre-registered Holm-adjusted NW p<0.05 vs F0/P2 and sub-period uniformity due to 2019 (-180.5 bps) drawdown and 365d stale-window dilution."
+    },
+    "H-T11-4_OpenB5_Equity_Incentives": {
+      "verdict": "INCONCLUSIVE_SMALL_N",
+      "n_parsed": 105,
+      "n_eval_kpi": 61,
+      "f1_rev_rank_ic": 0.242,
+      "f1_deduct_np_rank_ic": 0.2045,
+      "p_boot_min": 0.1075
+    }
+  },
+  "frozen_portfolio_candidates_for_future_confirm": {
+    "primary_baseline": "F0_B0_Prime_T09",
+    "only_dev_verified_promoted_candidate": "F0_Plus_P2_TitleRules",
+    "exploratory_secondary_observer_only": "F4b_P2_Plus_MDA10",
+    "unseal_confirm_authorized_by_agent": false
+  }
+}
