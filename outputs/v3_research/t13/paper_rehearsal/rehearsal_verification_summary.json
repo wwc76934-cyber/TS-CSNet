@@ -1,0 +1,68 @@
+{
+  "rehearsal_status": "PASS",
+  "live_pytorch_inference_check": {
+    "checkpoint": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\outputs\\live_tscsnet_2025end.pt",
+    "sample_signal_date": "2026-12-04",
+    "n_valid_scores": 500,
+    "score_mean": 0.0,
+    "score_std": 1.0,
+    "mean_fusion_gate": 0.44793,
+    "passed": true
+  },
+  "rebalance_1": {
+    "commit_hash": "c82ae47dcb24947e",
+    "preview_orders": 3,
+    "exec": {
+      "status": "EXECUTED",
+      "exec_key": "2027-01-04__2027-01-05",
+      "n_trades": 3,
+      "total_buy_rmb": 9948900.0,
+      "total_sell_rmb": 0.0,
+      "fees_rmb": 9948.9,
+      "corp_cash_rmb": 0.0,
+      "locked_positions": 0,
+      "cap_err_rmb": 0.0,
+      "one_way_turnover": 0.49745
+    },
+    "idempotent_dup": "IDEMPOTENT_SKIP_ALREADY_EXECUTED",
+    "settlement": {
+      "status": "SETTLED",
+      "date": "2027-01-05",
+      "nav": 1.00837811,
+      "bench_nav": 1.0,
+      "excess_nav": 1.00837811
+    },
+    "settlement_dup": "IDEMPOTENT_SKIP_ALREADY_SETTLED"
+  },
+  "rebalance_2_locks_and_dividend": {
+    "commit_hash": "2fb77633db92c966",
+    "exec": {
+      "status": "EXECUTED",
+      "exec_key": "2027-01-18__2027-01-19",
+      "n_trades": 1,
+      "total_buy_rmb": 187950.0,
+      "total_sell_rmb": 0.0,
+      "fees_rmb": 187.95,
+      "corp_cash_rmb": 197000.0,
+      "locked_positions": 2,
+      "cap_err_rmb": 0.0,
+      "one_way_turnover": 0.00938
+    },
+    "settlement": {
+      "status": "SETTLED",
+      "date": "2027-01-19",
+      "nav": 1.005586515,
+      "bench_nav": 1.005,
+      "excess_nav": 1.0005835970149255
+    }
+  },
+  "verify_account": {
+    "valid": true,
+    "strategy_id": "REHEARSAL_FINAL_V3",
+    "record_type": "REHEARSAL_DRILL_ONLY",
+    "n_commitments": 2,
+    "errors": []
+  },
+  "daily_report_path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\outputs\\v3_research\\t13\\paper_rehearsal\\REHEARSAL_FINAL_V3\\reports\\daily_report_2027-01-19.md",
+  "monthly_report_path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\outputs\\v3_research\\t13\\paper_rehearsal\\REHEARSAL_FINAL_V3\\reports\\monthly_report_2027-01.md"
+}

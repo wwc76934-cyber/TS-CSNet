@@ -1,0 +1,25 @@
+{
+  "strategy_id": "S1_B0_Prime_T09_FixedProj",
+  "strategy_version": "V3.0_Quant_Baseline",
+  "record_type": "FORWARD_PAPER_V3_FINAL",
+  "config_hash": "a9e91deb698395bf4286796ee7c436fe90c627a265ff14c07e1d3367e620e6a4",
+  "config": {
+    "ema_alpha": 0.3,
+    "hyst_buy": 0.65,
+    "hyst_sell": 0.35,
+    "ntr_rel": 0.2,
+    "beta_hl": 40.0,
+    "beta_bounds": [
+      0.95,
+      1.05
+    ],
+    "ind_dev_cap": 0.015,
+    "max_stock_weight": 0.03
+  },
+  "git_commit": "b2d6c09547e21f8f580b6a015d6abd8f59af36f7",
+  "freeze_anchor_date": "2027-01-01",
+  "initial_capital_rmb": 10000000.0,
+  "lot_size": 100,
+  "created_at_bj": "2027-01-01 17:49:18",
+  "status": "FORWARD_READY_AWAITING_NEW_MARKET_DATA"
+}

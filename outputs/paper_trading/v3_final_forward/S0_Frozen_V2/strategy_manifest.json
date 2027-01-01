@@ -1,0 +1,21 @@
+{
+  "strategy_id": "S0_Frozen_V2",
+  "strategy_version": "V2.0_Final",
+  "record_type": "FORWARD_PAPER_V3_FINAL",
+  "config_hash": "4a3ad40152fb85fbd202f7d3d7c4e3b782f5f135b2b09964862178239bceade0",
+  "config": {
+    "base_method": "raw_float_mv_cap2",
+    "ema_alpha": 0.5,
+    "orth_strength": 0.35,
+    "gamma": 1.5,
+    "tail_drop_pct": 0.5,
+    "ind_dev_cap": 0.015,
+    "max_stock_weight": 0.03
+  },
+  "git_commit": "b2d6c09547e21f8f580b6a015d6abd8f59af36f7",
+  "freeze_anchor_date": "2027-01-01",
+  "initial_capital_rmb": 10000000.0,
+  "lot_size": 100,
+  "created_at_bj": "2027-01-01 17:49:17",
+  "status": "FORWARD_READY_AWAITING_NEW_MARKET_DATA"
+}

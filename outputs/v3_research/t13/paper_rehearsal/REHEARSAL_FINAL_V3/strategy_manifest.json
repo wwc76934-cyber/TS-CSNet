@@ -1,0 +1,15 @@
+{
+  "strategy_id": "REHEARSAL_FINAL_V3",
+  "strategy_version": "V3.0_Rehearsal",
+  "record_type": "REHEARSAL_DRILL_ONLY",
+  "config_hash": "f00b12837924f95a62c84242fe7a8fa685e99b72f66df10c134521cedcac4da2",
+  "config": {
+    "mode": "rehearsal_100lot"
+  },
+  "git_commit": "1dd7a23213ce83ad77b7e080d14f1b8c6086733c",
+  "freeze_anchor_date": "2027-01-01",
+  "initial_capital_rmb": 10000000.0,
+  "lot_size": 100,
+  "created_at_bj": "2027-01-01 15:28:38",
+  "status": "FORWARD_READY_AWAITING_NEW_MARKET_DATA"
+}

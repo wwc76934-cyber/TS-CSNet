@@ -187,6 +187,74 @@ class TestV3T13AuditIsolationAndConfirmHarness(unittest.TestCase):
             _, info_e = run_execution_audit_backtest(f"S1_{em}", panel, make_b0_prime_risk_weight_fn(scores, cfg_20), cfg_20, exec_mode=em)
             self.assertLess(info_e["max_conservation_err"], 1e-8)
 
+    def test_06_forward_paper_zero_backfill_idempotency_locks_and_tamper(self) -> None:
+        from tscs_alpha.v3.forward_paper_v3 import RECORD_TYPE_LIVE_FORWARD, V3ForwardPaperAccount
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            acc = V3ForwardPaperAccount(root, "FINAL_V3", record_type=RECORD_TYPE_LIVE_FORWARD)
+            acc.initialize("V3.0_Test", {"alpha": 0.30}, "deadbeef", freeze_anchor_date="2027-01-01", initial_capital_rmb=10_000_000.0)
+
+            preds = pd.DataFrame([{"code": "sh.600001", "score": 1.5}, {"code": "sh.600002", "score": 1.0}])
+            # Historical backfill BEFORE freeze_anchor_date MUST be rejected!
+            with self.assertRaises(RuntimeError):
+                acc.commit_signal("2026-12-15", "2026-12-16", preds, {"sh.600001": 0.5}, [], {}, "deadbeef")
+
+            # Valid post-freeze commitment + idempotent execution & settlement + limit-down lock + dividend
+            acc.commit_signal("2027-01-04", "2027-01-05", preds, {"sh.600001": 0.50, "sh.600002": 0.50}, [], {"k": 1}, "deadbeef")
+            ex1 = acc.execute_paper(
+                "2027-01-04", "2027-01-05",
+                open_prices={"sh.600001": 10.0, "sh.600002": 20.0},
+                can_buy_open={"sh.600001": True, "sh.600002": True},
+                can_sell_open={"sh.600001": True, "sh.600002": True},
+            )
+            self.assertEqual(ex1["status"], "EXECUTED")
+            self.assertLess(ex1["cap_err_rmb"], 1e-4)
+            ex1_dup = acc.execute_paper(
+                "2027-01-04", "2027-01-05",
+                open_prices={"sh.600001": 10.0, "sh.600002": 20.0},
+                can_buy_open={"sh.600001": True, "sh.600002": True},
+                can_sell_open={"sh.600001": True, "sh.600002": True},
+            )
+            self.assertEqual(ex1_dup["status"], "IDEMPOTENT_SKIP_ALREADY_EXECUTED")
+            st1 = acc.daily_settlement("2027-01-05", {"sh.600001": 10.2, "sh.600002": 20.0}, bench_close=5000.0)
+            self.assertEqual(st1["status"], "SETTLED")
+            st1_dup = acc.daily_settlement("2027-01-05", {"sh.600001": 10.2, "sh.600002": 20.0}, bench_close=5000.0)
+            self.assertEqual(st1_dup["status"], "IDEMPOTENT_SKIP_ALREADY_SETTLED")
+
+            # Rebalance 2: risk-exclude sh.600002 while limit-down locked -> MUST stay locked, dividend added!
+            acc.commit_signal("2027-01-18", "2027-01-19", preds, {"sh.600001": 1.0}, ["sh.600002"], {"k": 2}, "deadbeef")
+            ex2 = acc.execute_paper(
+                "2027-01-18", "2027-01-19",
+                open_prices={"sh.600001": 10.5, "sh.600002": 18.0},
+                can_buy_open={"sh.600001": True, "sh.600002": True},
+                can_sell_open={"sh.600001": True, "sh.600002": False},
+                corp_action_cash={"sh.600001": 0.25},
+            )
+            self.assertEqual(ex2["locked_positions"], 1)
+            self.assertGreater(ex2["corp_cash_rmb"], 100_000.0)
+            self.assertTrue(acc.verify_account()["valid"])
+
+            # Tamper 1 byte in archived target_weights.csv -> verify_account MUST detect!
+            tw_p = acc.snapshots_dir / "2027-01-04" / "target_weights.csv"
+            tw_p.write_text(tw_p.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+            self.assertFalse(acc.verify_account()["valid"])
+
+    def test_07_live_pytorch_tscsnet_inference_determinism(self) -> None:
+        from tscs_alpha.v3.forward_paper_v3 import infer_live_tscsnet_scores
+        from tscs_alpha.v3.paths import resolve_readonly
+
+        ckpt = resolve_readonly("outputs/live_tscsnet_2025end.pt")
+        p26 = resolve_readonly("outputs/v2_research/holdout_2026/panel_holdout_2026.npz")
+        if not (ckpt.exists() and p26.exists()):
+            self.skipTest("Live checkpoint or 2026 panel unavailable")
+        panel = load_v2_panel(p26)
+        s1, g1 = infer_live_tscsnet_scores(ckpt, panel.X_seq[-1], panel.X_stat[-1], panel.valid_mask[-1])
+        s2, g2 = infer_live_tscsnet_scores(ckpt, panel.X_seq[-1], panel.X_stat[-1], panel.valid_mask[-1])
+        self.assertGreaterEqual(int(np.isfinite(s1).sum()), 450)
+        self.assertEqual(float(np.nanmax(np.abs(s1 - s2))), 0.0)
+        self.assertAlmostEqual(g1, g2, places=7)
+
 
 if __name__ == "__main__":
     unittest.main()

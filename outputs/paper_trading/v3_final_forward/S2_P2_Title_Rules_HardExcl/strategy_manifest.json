@@ -1,0 +1,18 @@
+{
+  "strategy_id": "S2_P2_Title_Rules_HardExcl",
+  "strategy_version": "V3.0_P2_Risk_Candidate",
+  "record_type": "FORWARD_PAPER_V3_FINAL",
+  "config_hash": "172f6d084b4e688dc9edba8eb3ed91e4b95d9ace33724f77c5689cb26abcbaee",
+  "config": {
+    "base": "S1_B0_Prime_T09_FixedProj",
+    "p2_producer": "p2_standalone_pure_pit_v1.0",
+    "lookback_td": 20,
+    "action": "HARD_EXCLUDE"
+  },
+  "git_commit": "b2d6c09547e21f8f580b6a015d6abd8f59af36f7",
+  "freeze_anchor_date": "2027-01-01",
+  "initial_capital_rmb": 10000000.0,
+  "lot_size": 100,
+  "created_at_bj": "2027-01-01 17:49:18",
+  "status": "FORWARD_READY_AWAITING_NEW_MARKET_DATA"
+}

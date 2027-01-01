@@ -1,0 +1,49 @@
+{
+  "strategy_id": "REHEARSAL_FINAL_V3",
+  "record_type": "REHEARSAL_DRILL_ONLY",
+  "initial_capital_rmb": 10000000.0,
+  "lot_size": 100,
+  "cash": 50013.149999999616,
+  "positions": {
+    "sh.600001": {
+      "shares": 411900,
+      "avg_cost": 10.127500242777373,
+      "last_price": 10.6,
+      "bought_date": "2027-01-19"
+    },
+    "sh.600002": {
+      "shares": 174100,
+      "avg_cost": 20.02,
+      "last_price": 17.82,
+      "bought_date": "2027-01-05"
+    },
+    "sz.000001": {
+      "shares": 99500,
+      "avg_cost": 25.025,
+      "last_price": 25.5,
+      "bought_date": "2027-01-05"
+    }
+  },
+  "total_equity": 10055865.15,
+  "nav": 1.005586515,
+  "peak_nav": 1.00837811,
+  "bench_base_close": 6000.0,
+  "bench_nav": 1.005,
+  "cumulative_fees": 10136.85,
+  "cumulative_corp_cash": 197000.0,
+  "executed_keys": [
+    "2027-01-04__2027-01-05",
+    "2027-01-18__2027-01-19"
+  ],
+  "settled_dates": [
+    "2027-01-05",
+    "2027-01-19"
+  ],
+  "last_signal_date": "2027-01-18",
+  "last_exec_date": "2027-01-19",
+  "last_val_date": "2027-01-19",
+  "status": "REHEARSAL_EXECUTED",
+  "last_rebal_turnover": 0.009383553131145647,
+  "last_rebal_fees": 187.95000000000002,
+  "last_locked_count": 2
+}

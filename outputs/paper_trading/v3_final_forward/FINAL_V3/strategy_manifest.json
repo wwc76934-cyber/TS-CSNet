@@ -1,0 +1,26 @@
+{
+  "strategy_id": "FINAL_V3",
+  "strategy_version": "V3.0_FINAL_BOUND_TO_S1_B0_Prime_T09_FixedProj",
+  "record_type": "FORWARD_PAPER_V3_FINAL",
+  "config_hash": "b6d2bd2b1a90edc92dbec81f3814f8c5b88cad4cc408f9c0d4dfb03a4072d6e9",
+  "config": {
+    "bound_strategy": "S1_B0_Prime_T09_FixedProj",
+    "ema_alpha": 0.3,
+    "hyst_buy": 0.65,
+    "hyst_sell": 0.35,
+    "ntr_rel": 0.2,
+    "beta_hl": 40.0,
+    "beta_bounds": [
+      0.95,
+      1.05
+    ],
+    "ind_dev_cap": 0.015,
+    "max_stock_weight": 0.03
+  },
+  "git_commit": "b2d6c09547e21f8f580b6a015d6abd8f59af36f7",
+  "freeze_anchor_date": "2027-01-01",
+  "initial_capital_rmb": 10000000.0,
+  "lot_size": 100,
+  "created_at_bj": "2027-01-01 17:49:18",
+  "status": "FORWARD_READY_AWAITING_NEW_MARKET_DATA"
+}

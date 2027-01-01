@@ -1,0 +1,21 @@
+{
+  "strategy_id": "S2_P2_Title_Rules_HardExcl",
+  "record_type": "FORWARD_PAPER_V3_FINAL",
+  "initial_capital_rmb": 10000000.0,
+  "lot_size": 100,
+  "cash": 10000000.0,
+  "positions": {},
+  "total_equity": 10000000.0,
+  "nav": 1.0,
+  "peak_nav": 1.0,
+  "bench_base_close": null,
+  "bench_nav": 1.0,
+  "cumulative_fees": 0.0,
+  "cumulative_corp_cash": 0.0,
+  "executed_keys": [],
+  "settled_dates": [],
+  "last_signal_date": null,
+  "last_exec_date": null,
+  "last_val_date": null,
+  "status": "FORWARD_READY_AWAITING_NEW_MARKET_DATA"
+}
