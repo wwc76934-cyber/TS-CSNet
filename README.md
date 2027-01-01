@@ -1,110 +1,70 @@
-# 中证500量价与基本面融合增强策略（TS-CSNet 实现与实证）
+# TS-CSNet V3.0：中证 500 指数增强量化研究、金融大模型实证与前瞻模拟交易系统
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](#) [![PyTorch CPU](https://img.shields.io/badge/PyTorch-CPU%20Lightweight-orange.svg)](#) [![Tests](https://img.shields.io/badge/Unit%20Tests-4%2F4%20Passed-brightgreen.svg)](#)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](#) [![PyTorch CPU](https://img.shields.io/badge/PyTorch-CPU%20Reproducible-orange.svg)](#) [![Unit Tests](https://img.shields.io/badge/Regression%20Tests-57%2F57%20Passed-brightgreen.svg)](#) [![Governance](https://img.shields.io/badge/Confirm%20Verdict-NOT__CONFIRMED%20%E2%86%92%20S1%20Frozen-informational.svg)](#)
 
-本项目面向**北京大学量化投资课程实践与中期/结项汇报**，从 0 到 1 构建并迭代了**「中证500量价与基本面融合增强策略」**（底层选股打分引擎为自建轻量级时序-截面排序模型 `TS-CSNet`，14,977 参数，纯 CPU 友好；组合配置采用基准锚定 `Soft-Tilt` 软倾斜方案）。项目基于严格 Point-in-Time（PIT）中证 500 历史周度成分股与日频行情/估值数据（`2014–2025` 历史回测，`2026-11-24` 实时模拟建仓），完成了 9 年样本外递进消融、深度持仓/Brinson/风格归因、市场适用性分析以及 1,000 万元实盘合规模拟建仓计划。
+**TS-CSNet V3.0** 是一套具备专业买方量化研究标准、严格防过拟合治理、完整代码可复现性与真实经济价值评估的**中证 500 指数增强研究系统**。项目历经 **V1.0 筑基 -> V2.0 残差升级 -> V3.0（TS-T06 至 TS-T13）** 全周期演进，系统回答了两大核心问题：
 
-> **核心汇报文档直达**：
-> - 📄 [课程项目中期进展报告（金融逻辑主线 · 15%/25%/40%/20% 完整版）](docs/MIDTERM_PROGRESS_REPORT.md)
-> - 🎞️ [中期汇报配套 PPT（26 页北大学术路演风 · 独立高清大图排版 · PowerPoint/WPS 原生可编辑）](docs/中证500量价与基本面融合增强策略_中期汇报PPT.pptx)
-> - 🎨 [PPT 视觉设计规范（Spec-First 26 页版式契约）](docs/ppt_design_spec.md)
-> - 🎤 [课程答辩讲解手册（高频追问回答）](docs/DEFENSE_GUIDE.md)
-> - 📊 [2026-11-24 模拟交易全量建仓清单（422 只标的，主板 100 股/科创板 ≥200 股合规）](outputs/paper_portfolio_live_full.csv)
+1. **量化组合转化效率**：如何在严格控制换手、交易成本、行业与 Beta 暴露的前提下，将自建轻量时序-截面排序网络 `TS-CSNet`（14,977 参）的选股排序能力转化为稳健的扣费后净超额；
+2. **金融文本与大语言模型真实增量**：在控制强结构化特征与真实组合约束后，现代 Embedding（`BGE-M3`、`Qwen3-Embedding-0.6B`）、生成式大模型（`Qwen3-4B/8B-AWQ`）以及确定性公告风险规则能否在样本外改善实际指数增强策略。
+
+> **最终 V3.0 正式冻结主策略**：**`S1_B0_Prime_T09_FixedProj`**（在 `2022–2025` 一次性物理封存确认中，唯一文本风控候选 `P2` 录得 `-3.91 bps/yr, NW t = -0.112`，严格按预注册协议裁定 **`NOT_CONFIRMED`** 并无条件回退冻结纯量化基线 `S1`，绝不事后调参粉饰。）
 
 ---
 
-## 1. 核心算法设计与定量迭代亮点
+## 核心交付文档直达
 
-- **极简纯 PIT 双模态输入（6 时序通道 + 8 静态特征）**：
-  - **20 日量价序列 (`X_seq: 20×6`)**：日收益率、隔夜跳空、日内振幅、收盘相对位置、对数换手率、相对 20 日均量比；
-  - **8 维公告日纯 PIT 静态特征 (`X_stat: 8`)**：`EP_TTM`、`BP_MRQ`、估值反推隐含 `ROE_TTM (PB/PE)`、`60日 ROE 改善`、`对数流通市值`、`60日动量`、`60日波动率`、`20日换手率变异系数`（彻底告别重述季报漏洞）。
-- **自建轻量架构 `TS-CSNet`（14,977 参数）**：
-  1. `1-Layer GRU (d=32)` 编码 20 日量价走势形态；
-  2. `Gated Fusion` 通过 Sigmoid 门控 $h = g \odot h^{\text{seq}} + (1 - g) \odot h^{\text{stat}}$ 动态权衡“量价 vs 基本面”，提供白盒可解释性；
-  3. `2-Head Cross-Sectional Self-Attention` 以单日全市场 ~500 只股票为完整截面 Batch 进行横向强弱校准。
-- **攻克“Jensen 不等式波动率陷阱”的无偏排序损失**：
-  - 首轮直接迁移信息检索指数型 `ListNet (softmax(y/0.5))` 时，异方差股票收益的方差项 $\sigma^2/(2\tau^2)$ 压倒均值项 $\mu/\tau$，导致模型反向买入高波动彩票股（`RankIC -4.63%`）；
-  - 修正为基于对称截面排名目标 $y^{\text{rank}}$ 的无偏复合损失：
-    $$\mathcal{L}_t = -\text{PearsonIC}(\hat{s}_t, y_t^{\text{rank}}) + 0.5 \cdot \mathcal{L}_{\text{PairwiseRankNet}}(\hat{s}_t, y_t^{\text{rank}})$$
-    并在单元测试中通过异方差零偏差蒙特卡洛检验，样本外 `RankIC` 跃升至 **`+7.63%`（年化 `ICIR +2.37`，胜率 `70.5%`）**。
-- **防泄露与实盘规范**：
-  - 年度滚动重训（3 年窗口 + 24 周早停验证）+ **精确 10 日隔离期（Purge Gap）** + 3 种子集成；
-  - `T+1` 开盘涨跌停/停牌/ST 硬约束 + A 股分段真实税费 + 基准锚定 `Soft-Tilt` 指数增强（实盘模拟支持科创板 ≥ 200 股门槛与二阶段贪心余钱补手）。
+| 文档类型 | 路径 | 核心内容 |
+|---|---|---|
+| **中文总报告（20 章完整版）** | [`TS_CSNet_V3_Final_Research_Report.md`](docs/v3/final/TS_CSNet_V3_Final_Research_Report.md) / [PDF](docs/v3/final/TS_CSNet_V3_Final_Research_Report.pdf) | 全周期方法论、独立审计、确认实验、归因容量、LLM 终篇与前瞻系统完整汇编（含 16 张高清图） |
+| **执行摘要（2–4 页精简版）** | [`TS_CSNet_V3_Executive_Summary.md`](docs/v3/final/TS_CSNet_V3_Executive_Summary.md) / [PDF](docs/v3/final/TS_CSNet_V3_Executive_Summary.pdf) | 核心结论、指标总表、确认裁决与 R1–R12 五层成熟度一览 |
+| **全链路独立审计（A1–A4 & B）** | [`01_Project_Independent_Audit.md`](docs/v3/final/01_Project_Independent_Audit.md)（分报告 [`02`](docs/v3/final/02_Data_Lineage_and_PIT_Audit.md) / [`03`](docs/v3/final/03_Model_and_Training_Audit.md) / [`04`](docs/v3/final/04_Backtest_and_Execution_Audit.md) / [`05`](docs/v3/final/05_P2_Independent_Reconstruction.md)） | 数据血缘、2021 折 CPU 比特级重训复现、约束与 4 模式执行真实性审计、独立纯 PIT P2 重建 |
+| **预注册与一次性确认实验** | [`06_Final_Preregistered_Protocol.md`](docs/v3/final/06_Final_Preregistered_Protocol.md) / [`07_Confirmation_Readiness.md`](docs/v3/final/07_Confirmation_Readiness.md) / [`08_One_Shot_Confirmation_Report.md`](docs/v3/final/08_One_Shot_Confirmation_Report.md) | 启封前冻结协议与 13/13 SHA-256 指纹、2022–2025 一次性盲验与 340 组安慰剂完整归档 |
+| **归因、容量、LLM 终篇与验收** | [`09_Final_Performance_and_Attribution.md`](docs/v3/final/09_Final_Performance_and_Attribution.md) / [`10_Robustness_and_Capacity.md`](docs/v3/final/10_Robustness_and_Capacity.md) / [`11_Financial_Text_Research_Conclusion.md`](docs/v3/final/11_Financial_Text_Research_Conclusion.md) / [`13_Final_Acceptance_Report.md`](docs/v3/final/13_Final_Acceptance_Report.md) | Brinson/风格/P2 法医归因、1M–100M 容量曲线、六大文本赛道总评、R1–R12 & Q1–Q15 裁决 |
+| **前瞻模拟、复现与局限手册** | [`12_Forward_Paper_Trading_Guide.md`](docs/v3/final/12_Forward_Paper_Trading_Guide.md) / [`17_Reproduction_Guide.md`](docs/v3/final/17_Reproduction_Guide.md) / [`18_Known_Limitations.md`](docs/v3/final/18_Known_Limitations.md) / [`Release_Notes_V3.0.md`](docs/v3/final/Release_Notes_V3.0.md) | 四账户哈希链模拟交易 CLI、一键复现指令、15 项诚实局限清单与 V3.0 发布说明 |
+| **复盘、面试题库与简历素材** | [`14_Project_Review_and_Learning.md`](docs/v3/final/14_Project_Review_and_Learning.md) / [`15_Interview_Questions_and_Answers.md`](docs/v3/final/15_Interview_Questions_and_Answers.md) / [`16_Resume_Materials.md`](docs/v3/final/16_Resume_Materials.md) | 五次演进跃迁、42 道高频量化/AI 深度面试问答与 4 档演讲稿、4 赛道简历素材 |
 
 ---
 
-## 2. 9 年样本外递进消融核心结果（2017–2025，Soft-Tilt 指数增强）
+## 1. 全周期核心业绩总览（基准：中证 500 全收益 `H00905`）
 
-| 模型 | 参数量 | 双周 RankIC | 年化 RankICIR | RankIC 胜率 | 年化收益 | 年化净超额 | 信息比率 IR | 相对最大回撤 | 年化单边换手 |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `B0_CSI500_TR` (中证500全收益) | 0 | — | — | — | +3.25% | 0.00% | 0.00 | 0.00% | 0.00x |
-| `B1_CSI500_EW` (成分股等权) | 0 | — | — | — | +3.33% | +0.08% | -0.02 | -11.80% | 0.83x |
-| `M1_Ridge` (线性岭回归) | 26 | +4.95% | +1.73 | 65.2% | +4.18% | +0.91% | +0.11 | -10.18% | 3.01x |
-| `M2_MLP_MSE` (全连接+MSE) | 2,081 | +5.88% | +1.97 | 67.4% | +4.76% | +1.47% | +0.19 | -12.84% | 3.28x |
-| `M3_GRU_MSE` (时序GRU+MSE) | 6,433 | +5.70% | +1.85 | 65.2% | +4.11% | +0.83% | +0.07 | -13.04% | 2.91x |
-| `M4_GRU_ICRank` (GRU+无偏排序) | 6,433 | **+7.48%** | **+2.27** | **68.7%** | +4.75% | +1.46% | +0.15 | -15.28% | 2.80x |
-| **`M5_TSCSNet` (主力完整模型)** | **14,977** | **+7.63%** | **+2.37** | **70.5%** | **+4.95%** | **+1.66%** | **+0.19** | **-14.62%** | **2.69x** |
+| 评估区间（样本治理性质） | 策略 ID | 年化净超额 | 信息比率 IR | 跟踪误差 TE | 事后 Beta | CAPM 纯 Alpha | 相对最大回撤 | 主动 CVaR 5% | 年化单边换手 | 年度胜率 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `2013–2025` *(13 年全历史)* | `S0_Frozen_V2` | +4.997% | 1.0607 | 4.44% | 0.9553 | +5.186% | -10.48% | -0.613% | 6.483x | 12/13 |
+| **`2013–2025`** *(13 年全历史)* | **`S1_B0_Prime` (V3.0 冻结)** | **+4.892%** | **1.0437** | **4.40%** | **0.9529** | **+5.094%** | **-9.58%** | **-0.594%** | **4.236x** | **12/13** |
+| `2016–2025` *(10 年可比)* | `S0_Frozen_V2` | +3.586% | 0.7425 | 4.46% | 0.9341 | +3.644% | -10.23% | -0.635% | 6.307x | 9/10 |
+| **`2016–2025`** *(10 年可比)* | **`S1_B0_Prime` (V3.0 冻结)** | **+3.723%** | **0.7692** | 4.57% | **0.9471** | **+3.778%** | **-9.42%** | **-0.632%** | **4.371x** | **9/10** |
+| `2022–2025` *(量化复用)* | `S0_Frozen_V2` | +0.220% | -0.0396 | 4.84% | 0.8836 | +0.320% | -10.23% | -0.707% | 6.141x | 3/4 |
+| **`2022–2025`** *(量化复用)* | **`S1_B0_Prime` (V3.0 冻结)** | **+1.144%** | **+0.1849** | **4.71%** | **0.9167** | **+1.237%** | **-9.42%** | **-0.619%** | **4.535x** | **3/4** |
+| `2022–2025` *(P2 首次盲验)* | `S2_P2_Title_Rules_HardExcl` | +1.104% | +0.1825 | 4.70% | 0.9223 | +1.198% | -9.34% | -0.617% | 4.608x | 3/4 |
+| `2026-01..12-08` *(补充非确认)* | `S1_B0_Prime` (`S0` Beta 0.62) | +3.120% | +0.2398 | 8.65% | 0.8460 | -0.604% | -12.14% | -1.217% | 4.541x | 1/1 |
 
-- **深度归因结论**：Brinson 行业内个股选择效应贡献 **`+2.36%/年`**（2017–2024 连续 8 年为正），清零尾部约 83 只弱势股贡献约 `59%` 毛超额；CAPM `Beta = 0.838`、纯 `Alpha = +1.97%/年`；在震荡市（`+2.01%`, `IR +0.39`）、下跌熊市（`+8.08%`, `IR +1.82`）和高波动市（`+2.97%`, `IR +0.45`）表现稳健。
-- **2026-11-24 实时模拟交易**：1,000 万元模拟增强基金实际建仓 `422` 只股票（市值 `994.00` 万元、仓位 `99.40%`，预估佣金滑点 `9,940` 元，现金 `5.00` 万元），自动清零排雷 `78` 只高估/亏损/过热尾部股（如华虹宏力、燕东微、芯源微等）。
-
-![递进消融对比](figures/01_ablation_overview.png)
-![Brinson行业归因](figures/05_brinson_industry_attribution.png)
-![模拟交易建仓分布](figures/08_live_paper_portfolio.png)
+![TS-CSNet V3.0 端到端架构与演进路线](outputs/v3_research/t13/figures/fig01_architecture_and_timeline.png)
+![2022–2025 一次性正式确认实验净值与回撤](outputs/v3_research/t13/figures/fig05_confirm_2022_2025_nav_and_dd.png)
 
 ---
 
-## 3. 项目目录结构
+## 2. 四大核心研究与工程贡献
 
-```text
-tscs-alpha/
-  tscs_alpha/
-    config.py        # 全局实验配置（特征、滚动窗口、超参、A股交易费用）
-    dataset.py       # 只读 PIT 数据加载与无未来函数张量构建
-    losses.py        # 自定义量化损失（MSE / PearsonIC / 无偏 Pairwise RankNet）
-    models.py        # PyTorch 自建消融模型（MLPScorer / GRUScorer / TSCSNet）
-    trainer.py       # 严格 10 日隔离期年度滚动训练器（多进程 CPU 并行 + 3 种子集成）
-    backtest.py      # 真实撮合回测引擎（Soft-Tilt 指数增强 & Top-50/100 对照）
-    plots.py         # 消融与可解释性高清绘图模块
-  scripts/
-    01_build_dataset.py                 # 构建并审计历史张量缓存
-    02_run_experiments.py               # 运行 9 年滚动消融实验（支持 --eval-only）
-    03_make_figures.py                  # 生成核心消融图表（图 1-4）
-    04_attribution_and_applicability.py # 深度持仓/Brinson/风格归因与适用性分析（图 5-7）
-    05_fetch_live_paper_data.py         # BaoStock 拉取最新中证 500 实盘快照
-    06_generate_paper_portfolio.py      # 生产版 TS-CSNet 实盘打分与 1000 万合规建仓（图 8）
-    07_build_midterm_pptx.py            # 生成 26 页原生可编辑中期汇报 PPTX 与预览图
-    08_make_slide_charts.py             # 生成 17 张大尺寸单面板 PPT 专属高清图（figures/slides/）
-  tests/
-    test_tscs_alpha.py                  # 离线单元测试（4/4 通过）
-  docs/
-    MIDTERM_PROGRESS_REPORT.md          # 课程项目中期进展报告
-    中证500量价与基本面融合增强策略_中期汇报PPT.pptx # 26 页中期汇报配套 PPT
-    ppt_design_spec.md                  # 26 页 PPT 视觉设计规范
-    DEFENSE_GUIDE.md                    # 课程答辩讲解手册
-  outputs/                              # 完整实验指标 CSV、净值曲线、生产权重与实盘模拟持仓清单
-  figures/                              # 报告综合图（00-08）与 PPT 单面板高清大图（slides/）
-```
+1. **高可信度量化基线重构与精准可复现**：克服 V1 `ListNet` 波动率陷阱，升级残差标签与 `B0_Prime` 四重理论约束（`EMA 0.30` + `Hysteresis 65/35` + `20% NTR` + `Hard Beta QP`），单边换手降 `-34.7%`；CPU 现场重训 2021 折 3 种子 `TSCSNet` 与缓存 26,000 个预测达成 `max_abs_diff = 0.000000`（`MODEL_REPRODUCIBLE_EXACT`）；1,000 万–5,000 万 RMB 容量下均值 ADV 占比 `< 0.06%`。
+2. **多源 PIT 金融文本与 LLM 严格实证**：横跨业绩预告（9.7 万条）、风险公告 PDF（1,494 篇）、年报 MD&A（2,794 对）与深交所机构调研（4,637 条）完成 `Qwen3-4B/8B-AWQ`、`BGE-M3` 与 `Qwen3-Embedding` 对照实验，落地零无操作反污染/反事实审计，并用 `L0–L13` 传导分解与 MDE 框架科学解释“为何事件/基本面层显著的 LLM 信号在长仓指增中未能转化为可交易净超额”。
+3. **一次性封存确认实验与科研诚信典范**：建立物理隔离分区与 CLI 双重令牌封存确认框架，完成含 8 组敏感性与 340 组匹配安慰剂的 `confirm_2022_2025_oneshot_v1`（11/11 文件 SHA-256 不可变封印）；面对 `P2` 确认期 `-3.91 bps`（`NOT_CONFIRMED`），严格拒绝事后调参并给出法医级事件归因，无条件回退冻结 `S1`。
+4. **防篡改前瞻模拟交易系统与回归护城河**：构建四账户同步管理的 `V3ForwardPaperAccount`（实时 3 种子 PyTorch 推理、只追加 SHA-256 哈希承诺链、幂等撮合、A 股 T+1/跌停/停牌/分红现金与历史回填硬拦截），全仓库累计 **57/57 自动化单元测试通过**。
 
 ---
 
-## 4. 一键复现命令
+## 3. 快速验证与一键复现命令
 
 ```powershell
-# 1. 运行离线单元测试（验证异方差零偏差、隔离期防泄露、涨跌停锁仓）
-python -B -m unittest discover -s tests -v
+# 1. 运行全历史 + V3.0 自动化回归测试（57/57 PASS，约 60 秒）
+python -B -m unittest tests\test_v3_t07.py tests\test_v3_t09.py tests\test_v3_t10.py tests\test_v3_t11.py tests\test_v3_t12.py tests\test_v3_t13.py -v
 
-# 2. 构建历史张量缓存（需本地已备好中证 500 PIT 历史日线与估值数据）
-python -B scripts/01_build_dataset.py
+# 2. 加密校验 2022–2025 一次性正式确认不可变归档（11/11 SHA-256 verified）
+python -B scripts\v3_t13_confirm_runner.py --mode verify_archive --archive-dir outputs\v3_research\t13\confirm_runs\confirm_2022_2025_oneshot_v1
 
-# 3. 运行 9 年滚动消融实验（或加 --eval-only 直接复用 outputs/oos_scores.npz 秒级重评）
-python -B scripts/02_run_experiments.py --eval-only
-
-# 4. 生成全部 7 张回测/归因/适用性图表
-python -B scripts/03_make_figures.py
-python -B scripts/04_attribution_and_applicability.py
-
-# 5. 拉取最新交易日中证 500 行情并生成 1,000 万元合规模拟交易建仓清单
-python -B scripts/05_fetch_live_paper_data.py
-python -B scripts/06_generate_paper_portfolio.py
+# 3. 核查前瞻模拟交易实时账户完整性（S0 / S1 / S2 / FINAL_V3）并运行离线全边界演练
+python -B scripts\v3_t13_paper_trading_cli.py update_data
+python -B scripts\v3_t13_paper_trading_cli.py verify_account --strategy-id ALL
+python -B scripts\v3_t13_paper_trading_cli.py run_rehearsal
 ```
+
+完整端到端复现步骤详见 [`docs/v3/final/17_Reproduction_Guide.md`](docs/v3/final/17_Reproduction_Guide.md)；项目历史 V1.0 课程中期资料保留于 `docs/MIDTERM_PROGRESS_REPORT.md`。
