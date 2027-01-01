@@ -1,0 +1,12 @@
+{
+  "run_id": "confirm_2022_2025_oneshot_v1",
+  "mode": "execute_confirm",
+  "auth_token": "USER_AUTH_20270101_1522_COMMIT_1dd7a23",
+  "panel_path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\confirm\\panel_confirm_2015_2025.npz",
+  "panel_sha256": "32daef3462b0fb544c7f0163d1745a51898c6bd318e5c1a9df09194f6a52b255",
+  "scores_path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\confirm\\scores_a1_confirm_2015_2025.npz",
+  "scores_sha256": "8745850f3c01ae8f4856d2598ec2f324d7d5eaf19c39380d5d15ccba5e9d5142",
+  "cninfo_raw_path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\confirm\\cninfo_risk_raw_confirm_2015_2025.parquet",
+  "cninfo_raw_sha256": "14a867cba351cda31c57d37a3ac6576977140bb9c38e2f2aeb76b08f99d6b464",
+  "git_commit": "1dd7a23213ce83ad77b7e080d14f1b8c6086733c"
+}
