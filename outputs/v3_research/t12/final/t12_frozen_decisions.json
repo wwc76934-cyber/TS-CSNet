@@ -1,0 +1,104 @@
+{
+  "stage": "TS-T12",
+  "generated_at": "2027-01-01 12:40:00",
+  "branch": "ts/v3-t12-semantic-alpha-transmission",
+  "preregistration_protocol_path": "docs/v3/TS_T12_Research_Protocol.md",
+  "preregistration_git_commit": "680e1a1d651c1d7604f31c7e3ce41865970409e8",
+  "preregistration_sha256": "556cb029fd21d7b89d7267837578b897b26912cb932c97438bf21760de680bed",
+  "governance": {
+    "dev_cutoff_date": "2021-12-31",
+    "text_confirm_2022_2025_sealed": true,
+    "prospective_2026_2027_sealed": true,
+    "gpu_cu_spent_in_t12": 0.0,
+    "last_verified_colab_cu_balance": 20.0,
+    "active_colab_assignments": 0,
+    "colab_oauth_reauth_required_for_optional_gpu_observers": true,
+    "invariant_to_50x_2022_price_perturbation": true,
+    "t13_dry_run_dev_verified": true,
+    "regression_tests_passed": "50/50 (test_v3_t07, t09, t10, t11, t12)"
+  },
+  "final_decision_code": "Decision_B",
+  "final_decision_summary": "Freeze P2_Title_Rules_HardExcl on top of B0_Prime_T09_FixedProj as the SOLE formal promotion candidate for TS-T13 (2022-2025 TEXT_CONFIRM). Do NOT promote any LLM semantic module into primary V3.0 production.",
+  "primary_frozen_candidates_for_t13": [
+    {
+      "id": "B0_Frozen_V2",
+      "role": "HISTORICAL_V2_REFERENCE",
+      "requires_gpu": false
+    },
+    {
+      "id": "C0_F0_B0_Prime_T09",
+      "role": "FROZEN_QUANT_BASELINE",
+      "dev_wf_2016_2021_ann_excess": 0.054767,
+      "dev_wf_2016_2021_ir": 1.1806,
+      "dev_wf_2016_2021_turnover_1w": 4.2611,
+      "requires_gpu": false
+    },
+    {
+      "id": "C1_P2_TitleRules",
+      "role": "SOLE_FORMAL_V3_PROMOTION_CANDIDATE",
+      "dev_wf_2016_2021_ann_excess": 0.061382,
+      "dev_wf_2016_2021_ir": 1.3306,
+      "dev_wf_2016_2021_turnover_1w": 4.4416,
+      "delta_vs_f0_bps": 66.16,
+      "delta_ir_vs_f0": 0.15,
+      "nw_p_vs_f0": 0.0009,
+      "requires_gpu": false
+    }
+  ],
+  "exploratory_secondary_observers_non_primary": [
+    {
+      "id": "C2_F4b_T11_MDA10_365d",
+      "status": "REJECTED_FOR_PRIMARY_PROMOTION",
+      "reason": "NW p=0.5078 vs P2; fails persistent event-level full-QP placebo PL4 (9/12, emp_p=0.3077); flips negative ex-Top5 stocks (-2.30bp) & LOYO drop-2021 (-6.18bp); contains 3-6bp turnover damping.",
+      "dev_wf_delta_vs_p2_bps": 19.97,
+      "dev_wf_ir": 1.3815,
+      "requires_gpu_if_observed_in_t13": true
+    },
+    {
+      "id": "T12_M7_IR_PostEMA_NegEvas_HN1",
+      "status": "REJECTED_FOR_PRIMARY_PROMOTION",
+      "reason": "Best of 8 pre-registered T12 candidates (+6.16bp, IR 1.3481, NW p=0.6331, Holm p=1.000), beats 12/12 PL1 CS random perms (emp_p=0.0769), but beaten by zero-cost lexical rule PL8c (+15.99bp, IR 1.3634) & flips negative ex-Top5 stocks (-6.21bp).",
+      "dev_wf_delta_vs_p2_bps": 6.16,
+      "dev_wf_ir": 1.3481,
+      "requires_gpu_if_observed_in_t13": true
+    },
+    {
+      "id": "PL8c_Trad_IR_LexicalRule_60td_PostEMA",
+      "status": "NON_LLM_DIAGNOSTIC_CONTROL",
+      "reason": "Zero-cost Chinese financial lexical rule on SZSE IR Q&A (+15.99bp vs P2, IR 1.3634, NW p=0.2047) outperforms all 8 LLM candidates.",
+      "dev_wf_delta_vs_p2_bps": 15.99,
+      "dev_wf_ir": 1.3634,
+      "requires_gpu_if_observed_in_t13": false
+    }
+  ],
+  "hypothesis_verdicts": {
+    "H12-1": "SUPPORTED_AT_EVENT_CS_LEVEL_WITH_CAVEATS",
+    "H12-2": "SUPPORTED",
+    "H12-3": "SUPPORTED",
+    "H12-4": "SUPPORTED_WITH_UPPER_BOUND_CAP",
+    "H12-5": "REJECTED",
+    "H12-6": "REJECTED_AT_PORTFOLIO_LEVEL"
+  },
+  "q1_to_q10_statuses": {
+    "Q1_Control_Audit_Remaining_Signal": "WEAK_EVIDENCE",
+    "Q2_Signal_HalfLife_And_365d_Dilution": "SUPPORTED",
+    "Q3_Concentration_In_NegRisk_SmallCap_LowA1": "SUPPORTED",
+    "Q4_Primary_Alpha_Transmission_Loss_Layers": "SUPPORTED",
+    "Q5_Constraints_Impact_Slow_vs_Event_Signals": "SUPPORTED",
+    "Q6_Low_DoF_Fusion_Beats_Frozen_P2": "REJECTED",
+    "Q7_Beats_10Type_Placebos_And_ZeroLLM_Baselines": "REJECTED",
+    "Q8_2019_Negative_Attribution_Mechanisms": "SUPPORTED",
+    "Q9_LLM_Production_Economic_Value_In_V3_LongOnly": "REJECTED",
+    "Q10_T13_Confirm_Protocol_And_Freeze_Readiness": "SUPPORTED"
+  },
+  "mde_power_analysis": {
+    "p2_vs_f0_implied_ann_se_bps": 20.0,
+    "p2_vs_f0_mde_80pct_bps": 56.0,
+    "f4b_vs_p2_implied_ann_se_bps": 30.2,
+    "f4b_vs_p2_mde_80pct_bps": 84.5,
+    "m7_vs_p2_implied_ann_se_bps": 12.9,
+    "m7_vs_p2_mde_80pct_bps": 36.1,
+    "m7_vs_p2_mde_80pct_holm8_bps": 46.1,
+    "long_only_deliverable_ceiling_bps": "5 to 20 bps/yr"
+  }
+}

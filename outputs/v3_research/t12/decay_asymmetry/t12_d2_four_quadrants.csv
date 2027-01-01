@@ -1,0 +1,17 @@
+track,signal,a1_group,text_group,quadrant,n,mean_ex_20d,mean_ex_60d,mean_ex_120d,hit_rate_60d,tail_loss15_60d
+MDA,MDA_NegRiskHeadwind,High_A1,Low/No_RiskHeadwind,High_A1 + Low/No_RiskHeadwind,861,0.00115,0.00394,0.02383,0.4309,0.1661
+MDA,MDA_NegRiskHeadwind,High_A1,Explicit_RiskHeadwind(<= -1),High_A1 + Explicit_RiskHeadwind(<= -1),314,-0.00311,-0.01829,-0.0168,0.3726,0.1879
+MDA,MDA_NegRiskHeadwind,Low_A1,Low/No_RiskHeadwind,Low_A1 + Low/No_RiskHeadwind,844,0.00319,-0.00746,0.00366,0.3815,0.2133
+MDA,MDA_NegRiskHeadwind,Low_A1,Explicit_RiskHeadwind(<= -1),Low_A1 + Explicit_RiskHeadwind(<= -1),377,-0.00797,-0.04382,-0.03526,0.3342,0.2546
+MDA,MDA_DirLazy,High_A1,Positive(>=+1),High_A1 + Positive(>=+1),991,0.00068,0.00021,0.01626,0.4258,0.1675
+MDA,MDA_DirLazy,High_A1,Neutral/Negative(<=0),High_A1 + Neutral/Negative(<=0),184,-0.00356,-0.01393,-0.00319,0.3587,0.1957
+MDA,MDA_DirLazy,Low_A1,Positive(>=+1),Low_A1 + Positive(>=+1),1010,0.00681,-0.00496,0.00649,0.3901,0.197
+MDA,MDA_DirLazy,Low_A1,Neutral/Negative(<=0),Low_A1 + Neutral/Negative(<=0),211,-0.03407,-0.08438,-0.08384,0.2559,0.3649
+IR,IR_NegEvasiveness,High_A1,Direct_NonEvasive,High_A1 + Direct_NonEvasive,677,0.00101,0.00846,0.01243,0.4328,0.1226
+IR,IR_NegEvasiveness,High_A1,Evasive_Deflective,High_A1 + Evasive_Deflective,701,-0.00236,-0.00475,0.00735,0.4394,0.1355
+IR,IR_NegEvasiveness,Low_A1,Direct_NonEvasive,Low_A1 + Direct_NonEvasive,834,0.00119,0.01159,0.02383,0.458,0.1475
+IR,IR_NegEvasiveness,Low_A1,Evasive_Deflective,Low_A1 + Evasive_Deflective,936,0.00089,-0.00558,-0.00594,0.3932,0.1699
+IR,IR_FwdOutlook,High_A1,Positive(>=+1),High_A1 + Positive(>=+1),1126,0.00117,0.0045,0.0128,0.444,0.1243
+IR,IR_FwdOutlook,High_A1,Neutral/Negative(<=0),High_A1 + Neutral/Negative(<=0),253,-0.00916,-0.01062,-0.00384,0.3992,0.1502
+IR,IR_FwdOutlook,Low_A1,Positive(>=+1),Low_A1 + Positive(>=+1),1478,0.00398,0.00837,0.01497,0.4378,0.1495
+IR,IR_FwdOutlook,Low_A1,Neutral/Negative(<=0),Low_A1 + Neutral/Negative(<=0),293,-0.01406,-0.02632,-0.02526,0.3549,0.2082

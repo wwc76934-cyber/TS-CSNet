@@ -278,6 +278,9 @@ def make_t07_portfolio_weight_fn(
     #   SOFT_PENALTY | NO_NEW_BUY | NO_WEIGHT_INCREASE | GRADUAL_EXIT | HARD_EXCLUDE | FORCED_EXIT_WHEN_TRADABLE
     risk_policy_hook: Optional[Any] = None,
     risk_audit_sink: Optional[List[Dict[str, Any]]] = None,
+    # TS-T12 optional post-EMA score overlay (preserves frozen A1 EMA bit-for-bit!) & layer transmission sink
+    post_ema_overlay_fn: Optional[Any] = None,
+    transmission_sink: Optional[List[Dict[str, Any]]] = None,
 ) -> WeightFn:
     """Unified, strictly causal TS-T07 portfolio constructor supporting all C3/D2/F3/F4 mechanisms."""
 
@@ -321,6 +324,12 @@ def make_t07_portfolio_weight_fn(
                 vol_strength=vol_orth_strength,
                 turn_strength=turn_orth_strength,
                 preserve_industry_neutral=(score_std_mode == "within_industry"),
+            )
+        z_pre_overlay = z.copy()
+        if post_ema_overlay_fn is not None:
+            z = np.asarray(
+                post_ema_overlay_fn(k, signal_date, panel, slots, stock_ids, z, prev_w, state),
+                dtype=np.float64,
             )
 
         wb_full = compute_base_weights_v3(panel, k, vm, method=base_method, float_mv_cap=float_mv_cap, state=state)
@@ -556,6 +565,27 @@ def make_t07_portfolio_weight_fn(
                 state.setdefault("risk_conflicts", []).extend(
                     [{"signal_date": str(signal_date), **c} for c in step_conflicts]
                 )
+
+        if transmission_sink is not None:
+            w_raw_sum = float(np.sum(w_raw))
+            w_raw_norm = (w_raw / w_raw_sum) if w_raw_sum > 1e-12 else w_raw.copy()
+            transmission_sink.append({
+                "k": int(k),
+                "signal_date": str(signal_date),
+                "slots": slots.copy(),
+                "stock_ids": stock_ids.astype(int).copy(),
+                "raw_k": raw_k.copy(),
+                "smoothed_ema": smoothed.copy(),
+                "z_pre_overlay": z_pre_overlay.copy(),
+                "z_post_overlay": z.copy(),
+                "keep_mask": (mult > 1e-12).copy(),
+                "wb": wb.copy(),
+                "w_prev_norm": w_prev_norm_early.copy(),
+                "w_raw_norm": w_raw_norm.copy(),
+                "w_after_ind": w_after_ind.copy(),
+                "w_after_beta": w_after_beta.copy(),
+                "w_final": w_final.copy(),
+            })
 
         return {int(stock_ids[i]): float(w_final[i]) for i in range(len(slots)) if w_final[i] > 1e-12}
 

@@ -1,0 +1,55 @@
+{
+  "generated_at": "2027-01-01 11:37:02",
+  "sample_split": "DEV_ONLY_LE_2021_12_31",
+  "mda_wf_total": 2789,
+  "mda_wf_2017_2021": 2777,
+  "mda_wf_missing_a1_n": 376,
+  "mda_wf_missing_a1_pct": 13.48,
+  "mda_wf_unknown_subfields_filled_zero_n": 0,
+  "ir_wf_total": 3984,
+  "ir_wf_missing_a1_n": 655,
+  "ir_wf_missing_a1_pct": 16.44,
+  "ir_wf_unknown_subfields_filled_zero_n": 0,
+  "discrepancies": [
+    {
+      "id": "A5-1",
+      "item": "MD&A Composite Formula Deviation",
+      "preregistered": "llm_dir_lazy_score + llm_new_growth_driver_strength",
+      "implemented_t11": "llm_dir_lazy_score + 0.5*llm_new_growth_driver_strength + 0.5*llm_new_risk_or_headwind_severity",
+      "severity": "MEDIUM",
+      "t12_remediation": "Re-labeled T11 F4b as historical baseline; T12_M5 & T12_M3 test exact risk-aware & pure pre-registered specs cleanly."
+    },
+    {
+      "id": "A5-2",
+      "item": "IR Composite Formula Included Extra incremental_delta",
+      "preregistered": "0.5*z(B5a_fwd) + 0.5*z(H-T10-N1)",
+      "implemented_t11": "0.5*fwd + 0.5*hn1 + 0.25*incremental_delta",
+      "severity": "MEDIUM",
+      "t12_remediation": "T12_M7 removes incremental_delta and tests clean 0.5*z(H-T10-N1) + 0.5*z(NegEvasiveness)."
+    },
+    {
+      "id": "A5-3",
+      "item": "IR Window Calendar-Day Approximation",
+      "preregistered": "60 trading days",
+      "implemented_t11": "85 calendar days (differs by 2-7 trading days across Spring Festival / National Day holidays)",
+      "severity": "LOW",
+      "t12_remediation": "Fixed permanently in `build_pit_td_text_tensor` using exact `panel.cal_dates` trading-day index."
+    },
+    {
+      "id": "A5-4",
+      "item": "T11 Partial IC Used 4 Continuous Controls + Silent Median Imputation Instead of Full 8 Unified",
+      "preregistered": "Control full 8 structured B0 PIT financial variables",
+      "implemented_t11": "Controlled only 4 variables (rev_yoy, deduct_np_yoy, log_mv, ir_count_180d) + industry FE with full-DEV median fill",
+      "severity": "HIGH",
+      "t12_remediation": "Completely audited in `t12_a1_c0_c5_control_ladder.csv` across C0-C5 including strict unified non-missing & causal OOF GBDT."
+    },
+    {
+      "id": "A5-5",
+      "item": "Bootstrap Two-Sided p-Value Unclamped Above 1.0 (p=2.0 on Identical Zero-Diff Series)",
+      "preregistered": "p in [0, 1]",
+      "implemented_t11": "protocol.py line 183 omitted `min(1.0, ...)` yielding 2.0 for F0 vs F0",
+      "severity": "LOW",
+      "t12_remediation": "Fixed in `tscs_alpha/v3/evaluation/protocol.py` + locked by unit test in `tests/test_v3_t12.py`."
+    }
+  ]
+}

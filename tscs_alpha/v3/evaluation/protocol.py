@@ -179,7 +179,7 @@ def paired_strategy_comparison(
 
     ret_lo, ret_hi = np.quantile(boot_ret_diff, [0.025, 0.975])
     ir_lo, ir_hi = np.quantile(boot_ir_diff, [0.025, 0.975])
-    ir_p = float(2.0 * min(np.mean(boot_ir_diff <= 0.0), np.mean(boot_ir_diff >= 0.0)))
+    ir_p = float(min(1.0, 2.0 * min(np.mean(boot_ir_diff <= 0.0), np.mean(boot_ir_diff >= 0.0))))
 
     return {
         "days": float(T),

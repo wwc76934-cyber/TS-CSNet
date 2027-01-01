@@ -1,0 +1,13 @@
+{
+  "checked_at": "2027-01-01 11:43:33",
+  "mode": "dry_run_dev",
+  "text_confirm_2022_2025_sealed": true,
+  "max_date_accessed": "2021-12-31",
+  "f0_ann_excess_geo": 0.054767,
+  "f0_ir": 1.1806,
+  "p2_ann_excess_geo": 0.061382,
+  "p2_ir": 1.3306,
+  "p2_vs_f0_delta_bps": 66.16,
+  "p2_vs_f0_nw_p": 0.0009,
+  "reproducibility_exact_match": true
+}

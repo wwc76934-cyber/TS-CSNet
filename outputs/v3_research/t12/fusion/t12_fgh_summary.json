@@ -1,0 +1,789 @@
+{
+  "generated_at": "2027-01-01 12:35:59",
+  "protocol_git_commit": "680e1a1d651c1d7604f31c7e3ce41865970409e8",
+  "sample_split": "DEV_WF_2016_2021_ONLY",
+  "text_confirm_2022_2025_sealed": true,
+  "best_t12_formal_candidate": {
+    "Strategy": "T12_M7_IR_PostEMA_NegEvas_HN1",
+    "Family": "F5_IR_QUALITY",
+    "Is_Formal_T12_Cand": true,
+    "Active_Cov_Pct": 23.58,
+    "Ann_Excess_Geo": 0.061998,
+    "IR": 1.3481,
+    "TE": 0.04421,
+    "Rel_MaxDD": -0.04913,
+    "Active_CVaR_5pct": -0.00628,
+    "Active_VaR_1pct": -0.00701,
+    "Downside_Active_Vol": 0.02924,
+    "Beta": 0.968,
+    "Turnover_1W": 4.4407,
+    "Excess_2017_2021": 0.04394,
+    "IR_2017_2021": 0.9195,
+    "Excess_2016_2018": 0.06512,
+    "IR_2016_2018": 1.7599,
+    "Excess_2019_2021": 0.0589,
+    "IR_2019_2021": 1.0816,
+    "Delta_vs_F0_bps": 72.31,
+    "Delta_IR_vs_F0": 0.1675,
+    "NW_p_vs_F0": 0.0019,
+    "Delta_vs_P2_bps": 6.16,
+    "Delta_IR_vs_P2": 0.0176,
+    "Delta_IR_CI95_lo_vs_P2": -0.029,
+    "Delta_IR_CI95_hi_vs_P2": 0.0695,
+    "NW_t_vs_P2": 0.477,
+    "NW_p_vs_P2": 0.6331,
+    "Boot_IR_p_vs_P2": 0.43,
+    "Delta_vs_P2_1721_bps": 4.86,
+    "NW_p_vs_P2_1721": 0.7373,
+    "Delta_vs_F4b_bps": -13.82,
+    "Delta_IR_vs_F4b": -0.0334,
+    "NW_p_vs_F4b": 0.6481,
+    "Holm_p_vs_P2_M8": 1.0,
+    "Holm_p_vs_P2_M22_MergedT11": 1.0
+  },
+  "vectorized_100seed_placebos": {
+    "F4b_MDA_365d": {
+      "real_proxy_ann_bps": 30.38,
+      "real_proxy_ir": 1.155,
+      "n_seeds": 100,
+      "CS_Random": {
+        "mean_ir": -0.0476,
+        "std_ir": 0.4777,
+        "p95_ir": 0.7432,
+        "beats_n_of_100": 100,
+        "emp_p": 0.0099
+      },
+      "Within_Ind_Exch": {
+        "mean_ir": 0.3066,
+        "std_ir": 0.2955,
+        "p95_ir": 0.7121,
+        "beats_n_of_100": 100,
+        "emp_p": 0.0099
+      },
+      "Within_Size_Liq": {
+        "mean_ir": 0.2041,
+        "std_ir": 0.4419,
+        "p95_ir": 0.997,
+        "beats_n_of_100": 98,
+        "emp_p": 0.0297
+      },
+      "Persistent_FirmLevel": {
+        "mean_ir": 0.0457,
+        "std_ir": 0.4491,
+        "p95_ir": 0.7402,
+        "beats_n_of_100": 100,
+        "emp_p": 0.0099
+      }
+    },
+    "T12_MDA_60td": {
+      "real_proxy_ann_bps": 70.76,
+      "real_proxy_ir": 1.808,
+      "n_seeds": 100,
+      "CS_Random": {
+        "mean_ir": 0.0009,
+        "std_ir": 0.7637,
+        "p95_ir": 1.2502,
+        "beats_n_of_100": 99,
+        "emp_p": 0.0198
+      },
+      "Within_Ind_Exch": {
+        "mean_ir": 0.585,
+        "std_ir": 0.3972,
+        "p95_ir": 1.2326,
+        "beats_n_of_100": 100,
+        "emp_p": 0.0099
+      },
+      "Within_Size_Liq": {
+        "mean_ir": 0.6578,
+        "std_ir": 0.6652,
+        "p95_ir": 1.6368,
+        "beats_n_of_100": 98,
+        "emp_p": 0.0297
+      },
+      "Persistent_FirmLevel": {
+        "mean_ir": 0.1028,
+        "std_ir": 0.7928,
+        "p95_ir": 1.3916,
+        "beats_n_of_100": 98,
+        "emp_p": 0.0297
+      }
+    },
+    "T12_MDA_Clean_Decay": {
+      "real_proxy_ann_bps": 28.23,
+      "real_proxy_ir": 1.5915,
+      "n_seeds": 100,
+      "CS_Random": {
+        "mean_ir": 0.167,
+        "std_ir": 0.5772,
+        "p95_ir": 1.0647,
+        "beats_n_of_100": 100,
+        "emp_p": 0.0099
+      },
+      "Within_Ind_Exch": {
+        "mean_ir": 0.6647,
+        "std_ir": 0.321,
+        "p95_ir": 1.1364,
+        "beats_n_of_100": 100,
+        "emp_p": 0.0099
+      },
+      "Within_Size_Liq": {
+        "mean_ir": 0.5786,
+        "std_ir": 0.589,
+        "p95_ir": 1.3658,
+        "beats_n_of_100": 98,
+        "emp_p": 0.0297
+      },
+      "Persistent_FirmLevel": {
+        "mean_ir": 0.0924,
+        "std_ir": 0.5442,
+        "p95_ir": 0.9718,
+        "beats_n_of_100": 99,
+        "emp_p": 0.0198
+      }
+    },
+    "T12_IR_60td": {
+      "real_proxy_ann_bps": 35.97,
+      "real_proxy_ir": 1.0293,
+      "n_seeds": 100,
+      "CS_Random": {
+        "mean_ir": 0.0164,
+        "std_ir": 0.4049,
+        "p95_ir": 0.6888,
+        "beats_n_of_100": 100,
+        "emp_p": 0.0099
+      },
+      "Within_Ind_Exch": {
+        "mean_ir": 0.4045,
+        "std_ir": 0.3508,
+        "p95_ir": 0.9528,
+        "beats_n_of_100": 95,
+        "emp_p": 0.0594
+      },
+      "Within_Size_Liq": {
+        "mean_ir": -0.1054,
+        "std_ir": 0.3643,
+        "p95_ir": 0.4806,
+        "beats_n_of_100": 100,
+        "emp_p": 0.0099
+      },
+      "Persistent_FirmLevel": {
+        "mean_ir": 0.0554,
+        "std_ir": 0.455,
+        "p95_ir": 0.7225,
+        "beats_n_of_100": 99,
+        "emp_p": 0.0198
+      }
+    }
+  },
+  "full_qp_random_placebos": {
+    "F4b_PL1_CS_Perm": {
+      "real_ir": 1.3815,
+      "n_seeds": 12,
+      "pl_mean_ir": 1.2897,
+      "pl_std_ir": 0.0442,
+      "pl_max_ir": 1.3863,
+      "pl_mean_to": 4.5084,
+      "beats_n": 11,
+      "emp_p": 0.1538
+    },
+    "F4b_PL2_Within_IndExch_Perm": {
+      "real_ir": 1.3815,
+      "n_seeds": 12,
+      "pl_mean_ir": 1.3232,
+      "pl_std_ir": 0.0427,
+      "pl_max_ir": 1.4222,
+      "pl_mean_to": 4.4935,
+      "beats_n": 11,
+      "emp_p": 0.1538
+    },
+    "F4b_PL4_Persistent_EventLevel": {
+      "real_ir": 1.3815,
+      "n_seeds": 12,
+      "pl_mean_ir": 1.3049,
+      "pl_std_ir": 0.1087,
+      "pl_max_ir": 1.4121,
+      "pl_mean_to": 4.3947,
+      "beats_n": 9,
+      "emp_p": 0.3077
+    },
+    "M7_IR_60td_PL1_CS_Perm": {
+      "real_ir": 1.3481,
+      "n_seeds": 12,
+      "pl_mean_ir": 1.2969,
+      "pl_std_ir": 0.0284,
+      "pl_max_ir": 1.3463,
+      "pl_mean_to": 4.5391,
+      "beats_n": 12,
+      "emp_p": 0.0769
+    }
+  },
+  "concentration_drop_checks": {
+    "F4b": {
+      "ann_gross_diff_bps": 19.9,
+      "ex_top5_stocks_ann_bps": -2.3,
+      "ex_top1_ind_ann_bps": 5.33,
+      "ex_top3_rebals_ann_bps": 1.55
+    },
+    "T12_M7_IR_PostEMA_NegEvas_HN1": {
+      "ann_gross_diff_bps": 5.34,
+      "ex_top5_stocks_ann_bps": -6.21,
+      "ex_top1_ind_ann_bps": 0.55,
+      "ex_top3_rebals_ann_bps": -3.5
+    }
+  },
+  "attribution_2019_f4b": {
+    "strategy": "C2_F4b_T11_MDA10_365d",
+    "yearly_gross_diff_bps": {
+      "2017": 114.02,
+      "2018": 17.25,
+      "2019": -184.63,
+      "2020": 21.23,
+      "2021": 151.54
+    },
+    "y2019_total_gross_bps": -184.63,
+    "y2019_by_freshness_bps": {
+      "FRESH_LE60TD": -105.41,
+      "STALE_GT60TD": -67.33,
+      "UNCOVERED": -11.89
+    },
+    "y2019_by_direction_bps": {
+      "OVERWEIGHT": 11.5,
+      "UNDERWEIGHT": -196.13
+    },
+    "y2019_worst5_industries_bps": {
+      "9": -55.73,
+      "19": -34.54,
+      "26": -25.91,
+      "21": -23.51,
+      "23": -20.37
+    },
+    "y2019_best5_industries_bps": {
+      "12": 10.34,
+      "22": 13.86,
+      "4": 15.32,
+      "1": 22.63,
+      "13": 26.07
+    },
+    "y2019_by_rebalance_date_bps": {
+      "2019-01-04": -0.53,
+      "2019-01-18": 6.07,
+      "2019-02-01": 3.79,
+      "2019-02-22": -9.25,
+      "2019-03-08": -38.8,
+      "2019-03-22": 0.68,
+      "2019-04-04": -7.22,
+      "2019-04-19": -54.86,
+      "2019-04-30": -37.09,
+      "2019-05-17": -11.82,
+      "2019-05-31": 4.39,
+      "2019-06-14": -4.29,
+      "2019-06-28": -27.9,
+      "2019-07-12": -2.76,
+      "2019-07-26": 8.5,
+      "2019-08-09": 10.4,
+      "2019-08-23": -3.94,
+      "2019-09-06": -1.82,
+      "2019-09-20": 6.69,
+      "2019-09-30": -0.1,
+      "2019-10-18": 0.41,
+      "2019-11-01": -6.58,
+      "2019-11-15": -17.57,
+      "2019-11-29": 27.51,
+      "2019-12-13": -33.71,
+      "2019-12-27": 5.15
+    },
+    "y2019_top10_negative_stocks": [
+      {
+        "security_id": "sz.000990",
+        "total_contrib_bps": -26.041,
+        "avg_dw_bps": -5.221923076923077,
+        "n_rebals": 26,
+        "industry_id": 9,
+        "mda_pub_date": "2019-03-15",
+        "mda_pair_id": "mda:sz.000990:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": -1.0,
+        "b0_a1_pct_rank": 0.07,
+        "pct_stale": 73.1,
+        "evidence_quotes": "公司积极应对国内外经济环境的变化，对内强化风险管理、对外努力拓展市场，并按照公司战略规划，结合实际经营情况，将生命科技相关业务从原医疗健康板块中拆分出来，目前，公司已形成了“清洁能源、功能材料、医疗健康和生命科技”四大产业板块 | 南京诚志还积极关注市场的需求变化，通过及时优化调整丁辛醇的运行方案，抓住市场机遇提高了产品的附加值，实现了该产品的全产全销"
+      },
+      {
+        "security_id": "sh.600745",
+        "total_contrib_bps": -24.017,
+        "avg_dw_bps": -24.98909090909091,
+        "n_rebals": 11,
+        "industry_id": 23,
+        "mda_pub_date": "2019-04-09",
+        "mda_pair_id": "mda:sh.600745:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": -1.0,
+        "b0_a1_pct_rank": NaN,
+        "pct_stale": 90.9,
+        "evidence_quotes": "公司与高通公司签署了5G LICENSEE 授权文件，并已经拿到高通5G 平台相关技术文档 | 在高通公司的技术支持下，公司已启动5G 相关产品的预研工作"
+      },
+      {
+        "security_id": "sz.002041",
+        "total_contrib_bps": -18.644,
+        "avg_dw_bps": -10.451666666666666,
+        "n_rebals": 6,
+        "industry_id": 19,
+        "mda_pub_date": "2019-03-22",
+        "mda_pair_id": "mda:sz.002041:2018",
+        "llm_dir_lazy": -1.0,
+        "llm_risk_headwind": -2.0,
+        "b0_a1_pct_rank": 0.802,
+        "pct_stale": 0.0,
+        "evidence_quotes": "国内玉米种子库存量大、品种同质化、价格竞争激烈，再加上套牌假冒侵权和非法经营的种子对市场地严重冲击，玉米种子需求总量和销售价格明显下降，市场竞争愈演愈烈 | 公司制种面积较上年下降68%"
+      },
+      {
+        "security_id": "sz.000732",
+        "total_contrib_bps": -16.058,
+        "avg_dw_bps": 19.615384615384617,
+        "n_rebals": 26,
+        "industry_id": 4,
+        "mda_pub_date": "2019-04-13",
+        "mda_pair_id": "mda:sz.000732:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": 0.896,
+        "pct_stale": 76.9,
+        "evidence_quotes": "公司不断丰富的产品线为客户提供更多选择，让更多人感受公司在产品和服务上的用心，同时也增强了公司产品的整体竞争力，抵御外部市场竞争风险 | 2018年，泰禾院子系产品加速布局，从2017年的‘17城31院’发展到‘22城44院’，且已在全国29城累计开发全产品系列项目90余个"
+      },
+      {
+        "security_id": "sz.002048",
+        "total_contrib_bps": -15.983,
+        "avg_dw_bps": -11.905384615384614,
+        "n_rebals": 26,
+        "industry_id": 21,
+        "mda_pub_date": "2019-07-04",
+        "mda_pair_id": "mda:sz.002048:2018",
+        "llm_dir_lazy": -2.0,
+        "llm_risk_headwind": -2.0,
+        "b0_a1_pct_rank": 0.996,
+        "pct_stale": 26.9,
+        "evidence_quotes": "2018年受宏观经济等因素影响，国内汽车的景气度逐季下降，截止目前，下降趋势没有得到转变，这对宁波华翔18、 19年的经营活动造成了较大挑战 | 2018年海外业务继续亏损中，虽然德国华翔亏损减少，美国TRIM下半年开始扭亏，但与预算相比，扭亏工作进展缓慢，2019年宁波华翔海外业务的工作重点仍将是努力减亏"
+      },
+      {
+        "security_id": "sz.002299",
+        "total_contrib_bps": -13.956000000000001,
+        "avg_dw_bps": -18.1148,
+        "n_rebals": 25,
+        "industry_id": 19,
+        "mda_pub_date": "2019-03-27",
+        "mda_pair_id": "mda:sz.002299:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": -1.0,
+        "b0_a1_pct_rank": 0.99,
+        "pct_stale": 76.0,
+        "evidence_quotes": "公司实现归属于上市公司股东净利润15.05 亿元，较去年同期上升377.79% | 公司未来将持续坚持一体化产业链发展的目标不变的前提下，进一步提高公司产品的市场占有率与竞争力"
+      },
+      {
+        "security_id": "sh.600885",
+        "total_contrib_bps": -13.602,
+        "avg_dw_bps": -19.74846153846154,
+        "n_rebals": 26,
+        "industry_id": 11,
+        "mda_pub_date": "2019-03-30",
+        "mda_pair_id": "mda:sh.600885:2018",
+        "llm_dir_lazy": 0.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": 0.832,
+        "pct_stale": 73.1,
+        "evidence_quotes": "2018 年年度报告3目录第一节释义.......................................................................................................................................4第二节公司简介和主要财务指标.................................................................................................. 4第三节公司业务概要.......................................................................................................................9第四节经营情况讨论与分析........................................................................................................ 13第五节重要事项.............................................................................................................................27第六节普通股股份变动及股东情况............................................................................................ 46第七节优先股相关情况.................................................................................................................52第八节董事、监事、高级管理人员和员工情况........................................................................53第九节公司治理.............................................................................................................................60第十节公司债券相关情况............................................................................................................ 62第十一节财务报告.............................................................................................................................63第十二节备查文件目录...................................................................................................................175"
+      },
+      {
+        "security_id": "sh.600053",
+        "total_contrib_bps": -11.337,
+        "avg_dw_bps": -15.470434782608695,
+        "n_rebals": 23,
+        "industry_id": 30,
+        "mda_pub_date": "2019-04-27",
+        "mda_pair_id": "mda:sh.600053:2018",
+        "llm_dir_lazy": -1.0,
+        "llm_risk_headwind": -1.0,
+        "b0_a1_pct_rank": 0.648,
+        "pct_stale": 69.6,
+        "evidence_quotes": "募资方面，2018 年随着《关于规范金融机构资产管理业务的指导意见》等一系列金融监管制度的发布与实施 | 加之，中美贸易摩擦不断，“募资难”已成为2018 年国内股权投资机构的共识"
+      },
+      {
+        "security_id": "sz.002372",
+        "total_contrib_bps": -11.200999999999999,
+        "avg_dw_bps": 20.431923076923077,
+        "n_rebals": 26,
+        "industry_id": 27,
+        "mda_pub_date": "2019-03-30",
+        "mda_pair_id": "mda:sz.002372:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": 0.308,
+        "pct_stale": 73.1,
+        "evidence_quotes": "2018 年，我国经济稳中求进，塑料管道行业在国家相关政策推动以及‘一带一路’、海绵城市、城市地下管网及综合管廊建设、农村人居环境整治等新市场需求的拉动下，整体运行平稳 | 2018 年公司实现营业收入45.70 亿元，比上年同期增长17.08%，完成年度目标的97.65%；成本和费用控制在34.60 亿元；利润总额11.65 亿元，比上年同期增长20.93%；归属于上市公司股东的净利润9.78 亿元，比上年同期增长19.12%"
+      },
+      {
+        "security_id": "sz.002075",
+        "total_contrib_bps": -10.683,
+        "avg_dw_bps": 18.595714285714287,
+        "n_rebals": 14,
+        "industry_id": 18,
+        "mda_pub_date": "2019-03-05",
+        "mda_pair_id": "mda:sz.002075:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": NaN,
+        "pct_stale": 100.0,
+        "evidence_quotes": "2018年公司新产品在高端客户、高端市场开发方面取得突破性进展，全年共开发全新产品30余个 | 公司积极开展高端、重点客户市场产品认证工作，为公司产品进入高端、重点客户市场奠定了基础"
+      }
+    ],
+    "y2019_top5_positive_stocks": [
+      {
+        "security_id": "sz.000761",
+        "total_contrib_bps": 16.888,
+        "avg_dw_bps": -24.88269230769231,
+        "n_rebals": 26,
+        "industry_id": 18,
+        "mda_pub_date": "2019-04-19",
+        "mda_pair_id": "mda:sz.000761:2018",
+        "llm_dir_lazy": -1.0,
+        "llm_risk_headwind": -2.0,
+        "b0_a1_pct_rank": 0.968,
+        "pct_stale": 76.9,
+        "evidence_quotes": "全年生产生铁848.74万吨，同比降低2.21%；粗钢896.03万吨，同比增长0.89%；热轧板1,148.94万吨，同比降低3.45%；冷轧板560.53万吨，同比增长3%；特钢68.01万吨，同比降低6.06% | 国内钢材市场的不确定性增大，虽然国家将继续加码供给侧结构性改革和基础设施建设，但钢铁产能的持续释放和上下游利润的合理调整，以及中美贸易摩擦所形成的市场回流，也将对钢材价格形成一定冲击"
+      },
+      {
+        "security_id": "sh.600155",
+        "total_contrib_bps": 15.983,
+        "avg_dw_bps": 4.108571428571429,
+        "n_rebals": 21,
+        "industry_id": 30,
+        "mda_pub_date": "2019-04-12",
+        "mda_pair_id": "mda:sh.600155:2018",
+        "llm_dir_lazy": -1.0,
+        "llm_risk_headwind": -1.0,
+        "b0_a1_pct_rank": 0.04,
+        "pct_stale": 71.4,
+        "evidence_quotes": "证券市场持续走低，上证综指全年下跌24.7%，两融余额较年初下滑26%，IPO、再融资规模同比下降40%和28% | 主营业务分产品情况分产品证券经纪业务492,047,839.98 447,909,112.26 23.97 减少3.50 个百分点信用交易业务204,238,118.58 344,571,974.89 -68.71 -12.88 198.73 减少119.51 个百分点"
+      },
+      {
+        "security_id": "sh.601098",
+        "total_contrib_bps": 14.059999999999999,
+        "avg_dw_bps": -13.513846153846155,
+        "n_rebals": 26,
+        "industry_id": 13,
+        "mda_pub_date": "2019-04-23",
+        "mda_pair_id": "mda:sh.601098:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": 0.48,
+        "pct_stale": 76.9,
+        "evidence_quotes": "打造产品集群天闻数媒形成以ECO 云开放平台为基础，以AiClass 云课堂、AiSchool 智慧校园、AiCloud 教育云、校比邻APP、ECR 资源云平台为核心应用的“智慧教育生态树”完整业态布局 | 《时间简史（插图本）》再次热销，4 月排畅销榜第3 名，累计销量超140 万册"
+      },
+      {
+        "security_id": "sz.000656",
+        "total_contrib_bps": 9.870999999999999,
+        "avg_dw_bps": 22.772499999999997,
+        "n_rebals": 12,
+        "industry_id": 4,
+        "mda_pub_date": "2019-03-26",
+        "mda_pair_id": "mda:sz.000656:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": -0.2,
+        "b0_a1_pct_rank": 0.346,
+        "pct_stale": 50.0,
+        "evidence_quotes": "公司自上市以来，充分使用各种资本市场融资工具，在行业内率先发行物业收入和购房尾款资产证券化产品，创新使用物业资产支持票据 | 公司进一步提出 “四位一体、协同发展”的战略发展方向，在持续巩固成渝地区市场优势地位的同时，逐渐加大其他区域投资，实现全国均衡布局"
+      },
+      {
+        "security_id": "sz.300159",
+        "total_contrib_bps": 7.821,
+        "avg_dw_bps": -28.443461538461538,
+        "n_rebals": 26,
+        "industry_id": 1,
+        "mda_pub_date": "2019-04-16",
+        "mda_pair_id": "mda:sz.300159:2018",
+        "llm_dir_lazy": -1.0,
+        "llm_risk_headwind": -1.0,
+        "b0_a1_pct_rank": 0.52,
+        "pct_stale": 73.1,
+        "evidence_quotes": "公司全年经营业绩出现下滑 | 主流农机产品市场趋于饱和，保有量继续扩张的可能性有限"
+      }
+    ]
+  },
+  "attribution_2019_best_t12": {
+    "strategy": "T12_M7_IR_PostEMA_NegEvas_HN1",
+    "yearly_gross_diff_bps": {
+      "2016": 11.25,
+      "2017": 17.93,
+      "2018": -9.35,
+      "2019": 7.73,
+      "2020": 25.52,
+      "2021": -21.03
+    },
+    "y2019_total_gross_bps": 7.73,
+    "y2019_by_freshness_bps": {
+      "FRESH_LE60TD": -3.39,
+      "STALE_GT60TD": 14.94,
+      "UNCOVERED": -3.83
+    },
+    "y2019_by_direction_bps": {
+      "OVERWEIGHT": 29.38,
+      "UNDERWEIGHT": -21.66
+    },
+    "y2019_worst5_industries_bps": {
+      "14": -6.55,
+      "23": -5.48,
+      "1": -5.22,
+      "11": -4.43,
+      "27": -3.89
+    },
+    "y2019_best5_industries_bps": {
+      "28": 4.46,
+      "6": 4.56,
+      "5": 5.07,
+      "24": 10.66,
+      "12": 17.14
+    },
+    "y2019_by_rebalance_date_bps": {
+      "2019-01-04": -0.3,
+      "2019-01-18": 5.53,
+      "2019-02-01": -4.21,
+      "2019-02-22": -3.22,
+      "2019-03-08": -3.48,
+      "2019-03-22": -0.3,
+      "2019-04-04": -1.82,
+      "2019-04-19": -0.62,
+      "2019-04-30": 0.81,
+      "2019-05-17": 2.67,
+      "2019-05-31": -1.2,
+      "2019-06-14": 2.49,
+      "2019-06-28": -19.92,
+      "2019-07-12": 3.92,
+      "2019-07-26": 2.77,
+      "2019-08-09": 1.93,
+      "2019-08-23": 0.3,
+      "2019-09-06": -1.04,
+      "2019-09-20": -0.42,
+      "2019-09-30": 0.22,
+      "2019-10-18": 3.99,
+      "2019-11-01": 2.44,
+      "2019-11-15": -3.7,
+      "2019-11-29": 3.83,
+      "2019-12-13": 12.99,
+      "2019-12-27": 4.08
+    },
+    "y2019_top10_negative_stocks": [
+      {
+        "security_id": "sz.002387",
+        "total_contrib_bps": -7.296,
+        "avg_dw_bps": -10.245714285714286,
+        "n_rebals": 14,
+        "industry_id": 23,
+        "mda_pub_date": "2019-04-29",
+        "mda_pair_id": "mda:sz.002387:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": NaN,
+        "pct_stale": 78.6,
+        "evidence_quotes": "公司进军新兴产业领域，期望借助资本市场的力量，进一步整合优势资源，开拓电子元器件产品市场，提升公司在产业中的综合竞争力 | 公司AMOLED产品当前主要面向以智能手机和智能穿戴设备为代表的智能移动终端及其他高端应用市场"
+      },
+      {
+        "security_id": "sh.600745",
+        "total_contrib_bps": -6.968,
+        "avg_dw_bps": -7.662727272727273,
+        "n_rebals": 11,
+        "industry_id": 23,
+        "mda_pub_date": "2019-04-09",
+        "mda_pair_id": "mda:sh.600745:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": -1.0,
+        "b0_a1_pct_rank": NaN,
+        "pct_stale": 90.9,
+        "evidence_quotes": "公司与高通公司签署了5G LICENSEE 授权文件，并已经拿到高通5G 平台相关技术文档 | 在高通公司的技术支持下，公司已启动5G 相关产品的预研工作"
+      },
+      {
+        "security_id": "sz.002382",
+        "total_contrib_bps": -5.66,
+        "avg_dw_bps": -1.7828571428571423,
+        "n_rebals": 14,
+        "industry_id": 12,
+        "mda_pub_date": "2019-04-13",
+        "mda_pair_id": "mda:sz.002382:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": NaN,
+        "pct_stale": 92.9,
+        "evidence_quotes": "公司以发行股份及支付现金的方式收购的CB Cardio Holdings II Limited和CB Cardio Holdings V Limited自2018年6月1日起纳入公司合并报表范围，对公司业绩产生积极影响 | 柏盛国际是全球第四大心脏支架研发、生产和销售企业，排名仅次于雅培、波士顿科学和美敦力，在EMEA（欧洲，中东、非洲）地区市场份额达到10%以上"
+      },
+      {
+        "security_id": "sh.600862",
+        "total_contrib_bps": -4.999,
+        "avg_dw_bps": -3.9646153846153847,
+        "n_rebals": 26,
+        "industry_id": 1,
+        "mda_pub_date": "2019-03-19",
+        "mda_pair_id": "mda:sh.600862:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": -0.2,
+        "b0_a1_pct_rank": 0.176,
+        "pct_stale": 73.1,
+        "evidence_quotes": "航空工业复材积极面对军品生产交付任务的压力，完善管理模式，加强能力计划平衡和采购、检验环节的资源合理配置，深化ERP 系统应用，强化供应商管理；并开展提升产品质量稳定性、降低制造成本和提高产品合格率技术攻关，产品质量和生产效率显著提升 | 航空工业复材民机项目突破了机身壁板自动化制造和大型壁板装配技术，按节点完成了CR929 前机身右/左/上三块全尺寸大型壁板交付，交付其他试验件35"
+      },
+      {
+        "security_id": "sh.603806",
+        "total_contrib_bps": -4.566,
+        "avg_dw_bps": -5.013846153846154,
+        "n_rebals": 26,
+        "industry_id": 11,
+        "mda_pub_date": "2019-02-28",
+        "mda_pair_id": "mda:sh.603806:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": 0.828,
+        "pct_stale": 76.9,
+        "evidence_quotes": "公司全年共计销售光伏封装胶膜5.81 亿平米，比上年同期增长0.69%； | 技术进步推动“平价上网”时代到来近年来，光伏发电在产业规模持续扩大的同时，技术水平也在加速进步"
+      },
+      {
+        "security_id": "sz.002078",
+        "total_contrib_bps": -4.492,
+        "avg_dw_bps": -1.8734615384615385,
+        "n_rebals": 26,
+        "industry_id": 14,
+        "mda_pub_date": "2019-04-16",
+        "mda_pair_id": "mda:sz.002078:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": -0.2,
+        "b0_a1_pct_rank": 0.872,
+        "pct_stale": 73.1,
+        "evidence_quotes": "公司生产规模持续扩张，经营业绩也保持了稳步增长，公司向高质量发展持续迈进 | 公司38#机20万吨高档特种纸项目，创下了太阳纸业项目建设有史以来的最快纪录，也创下了造纸行业项目建设的世界纪录"
+      },
+      {
+        "security_id": "sz.002385",
+        "total_contrib_bps": -4.269,
+        "avg_dw_bps": 2.119230769230769,
+        "n_rebals": 13,
+        "industry_id": 19,
+        "mda_pub_date": "",
+        "mda_pair_id": "",
+        "llm_dir_lazy": NaN,
+        "llm_risk_headwind": NaN,
+        "b0_a1_pct_rank": NaN,
+        "pct_stale": 0.0,
+        "evidence_quotes": ""
+      },
+      {
+        "security_id": "sh.600707",
+        "total_contrib_bps": -4.102,
+        "avg_dw_bps": -9.254999999999999,
+        "n_rebals": 14,
+        "industry_id": 23,
+        "mda_pub_date": "2019-03-30",
+        "mda_pair_id": "mda:sh.600707:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": -0.2,
+        "b0_a1_pct_rank": NaN,
+        "pct_stale": 92.9,
+        "evidence_quotes": "2018 年，随着公司G8.6 液晶面板项目全面建成并达产，形成了全球唯一的具有‘面板+基板’上下游产业联动效应的业务布局，产业链配套优势逐步显现 | 公司坚持走自主研发创新之路，已建成平板显示玻璃工艺技术国家实验室，在建液晶基板玻璃创新大楼及液晶面板创新中心"
+      },
+      {
+        "security_id": "sz.002092",
+        "total_contrib_bps": -4.061,
+        "avg_dw_bps": 4.108636363636363,
+        "n_rebals": 22,
+        "industry_id": 9,
+        "mda_pub_date": "2019-03-27",
+        "mda_pair_id": "mda:sz.002092:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": 0.858,
+        "pct_stale": 72.7,
+        "evidence_quotes": "公司先后获得国务院给予的工业界最高奖项“中国工业大奖” | 中泰矿冶电石出炉机器人系统被科技部列入国家重点研发计划“智能机器人”重点专项研发项目"
+      },
+      {
+        "security_id": "sz.000732",
+        "total_contrib_bps": -3.873,
+        "avg_dw_bps": 1.7144,
+        "n_rebals": 25,
+        "industry_id": 4,
+        "mda_pub_date": "2019-04-13",
+        "mda_pair_id": "mda:sz.000732:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": 0.896,
+        "pct_stale": 76.0,
+        "evidence_quotes": "公司不断丰富的产品线为客户提供更多选择，让更多人感受公司在产品和服务上的用心，同时也增强了公司产品的整体竞争力，抵御外部市场竞争风险 | 2018年，泰禾院子系产品加速布局，从2017年的‘17城31院’发展到‘22城44院’，且已在全国29城累计开发全产品系列项目90余个"
+      }
+    ],
+    "y2019_top5_positive_stocks": [
+      {
+        "security_id": "sz.002353",
+        "total_contrib_bps": 8.866999999999999,
+        "avg_dw_bps": 13.178823529411764,
+        "n_rebals": 17,
+        "industry_id": 24,
+        "mda_pub_date": "2019-04-10",
+        "mda_pair_id": "mda:sz.002353:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": 0.8,
+        "pct_stale": 70.6,
+        "evidence_quotes": "公司作为国内民营完井增产设备龙头企业，抓住机遇，深耕国内市场，做优做精海外市场，以客户为中心，满足新老客户需求，报告期内钻完井设备订单同比大幅增长 | 公司在研发和技术创新方面持续加大投入，推出一批技术水平更高、经济性更强的产品"
+      },
+      {
+        "security_id": "sz.000564",
+        "total_contrib_bps": 4.7,
+        "avg_dw_bps": -4.45875,
+        "n_rebals": 24,
+        "industry_id": 6,
+        "mda_pub_date": "2019-04-30",
+        "mda_pair_id": "mda:sz.000564:2018",
+        "llm_dir_lazy": -1.0,
+        "llm_risk_headwind": -1.0,
+        "b0_a1_pct_rank": 0.99,
+        "pct_stale": 83.3,
+        "evidence_quotes": "公司实现营业收入1,631,604.69万元，较上年同期下降41.29%，实现净利润75,908.61万元，较上年同期下降48.51% | 国内经济增速放缓，激"
+      },
+      {
+        "security_id": "sz.002414",
+        "total_contrib_bps": 4.241,
+        "avg_dw_bps": 6.4861538461538455,
+        "n_rebals": 26,
+        "industry_id": 23,
+        "mda_pub_date": "2019-03-26",
+        "mda_pair_id": "mda:sz.002414:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": 0.778,
+        "pct_stale": 76.9,
+        "evidence_quotes": "公司抓住传统军工业务恢复性增长的契机，继续巩固既有型号产品的稳定、持续供货，凭借技术领先优势在多个竞标项目中取得良好成绩 | 公司利用晶圆级模组的低功耗、低成本、小型化等特色，在众多行业深挖具有一定技术实力的战略合作伙伴，共同开发新产品和新市场，目前多个项目已进入正式的产品开发阶段"
+      },
+      {
+        "security_id": "sz.002221",
+        "total_contrib_bps": 3.885,
+        "avg_dw_bps": -2.4742307692307692,
+        "n_rebals": 26,
+        "industry_id": 28,
+        "mda_pub_date": "2019-04-19",
+        "mda_pair_id": "mda:sz.002221:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": 0.152,
+        "pct_stale": 76.9,
+        "evidence_quotes": "公司确立了以LPG销售为基础，以LPG深加工及氢能发展为方向的发展格局 | 宁波新材料项目（二期）包括66万吨/年丙烷脱氢制丙烯装置及相关配套项目等正加紧建设中，预计2019年底建成"
+      },
+      {
+        "security_id": "sz.000813",
+        "total_contrib_bps": 3.871,
+        "avg_dw_bps": -3.081052631578947,
+        "n_rebals": 19,
+        "industry_id": 12,
+        "mda_pub_date": "2019-04-27",
+        "mda_pair_id": "mda:sz.000813:2018",
+        "llm_dir_lazy": 2.0,
+        "llm_risk_headwind": 0.0,
+        "b0_a1_pct_rank": 0.624,
+        "pct_stale": 78.9,
+        "evidence_quotes": "2018年公司继续实行代理商推广模式，随着‘两票制’政策深入推进，公司直接开户经销商大幅增加，截止报告期末达400余家 | 2018年，主打产品‘阿乐’总体入库量较去年同期增长13.69%；2018年主要品种‘阿乐’成品率达98.02%，较去年提高0.46%，综合成品率达到95.73%，较去年提高1.57%"
+      }
+    ]
+  },
+  "invariant_to_50x_2022_price_perturbation": true,
+  "elapsed_sec": 2798.6
+}
