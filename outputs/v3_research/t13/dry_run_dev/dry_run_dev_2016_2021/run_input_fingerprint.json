@@ -1,0 +1,12 @@
+{
+  "run_id": "dry_run_dev_2016_2021",
+  "mode": "dry_run_dev",
+  "auth_token": "",
+  "panel_path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\dev\\panel_dev_2009_2021.npz",
+  "panel_sha256": "3f64192daeef279e16d54f1aa551a25b89077e0a89226d9a99e4b2334d9b7521",
+  "scores_path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\dev\\scores_a1_dev_2009_2021.npz",
+  "scores_sha256": "b8e9e9936de7aad6b1883cf70156ee5402ff251892f03be9baffade8bba89e6d",
+  "cninfo_raw_path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\dev\\cninfo_risk_raw_dev_2010_2021.parquet",
+  "cninfo_raw_sha256": "9467f0cb519d8309e5eaee84d8cb6173adbf4e581a3e6ea14ea662333624e7dc",
+  "git_commit": "8828af7378f4c3c329b1b693f935de92b7ccb4f7"
+}

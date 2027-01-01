@@ -1,0 +1,17 @@
+{
+  "run_id": "dry_run_dev_2016_2021",
+  "archived_at": "2027-01-01 15:17:11",
+  "files": {
+    "final_verdict.json": "7863e01c1c2ff98d5c6ca8e1e0270b96b93221ebf47af304ecbae9176be5af55",
+    "full_continuous_daily_nav.csv": "c272e54738efcad64ec3c9ed93cf8579c72db78165b11c4d1240fbb01374b15b",
+    "placebo_20_formal.csv": "66c3e3372adccf9db60c2509d526eef0932398e44a9f904799d7a08932df097d",
+    "placebos_all_results.csv": "772c512b52ce52cea8177f2436e006e855fbdb0648e3c4a3209231cfe4df12d2",
+    "placebos_checkpoint.jsonl": "fce0f981c61b7ca3c0e84a1f05a43f16b5316b5170718c9065c7da015f472e6a",
+    "primary_daily_nav.csv": "84c1d61541f392c470d58db12bd1b7be4f87f9eb5bc18499dc3b9fd8ea637053",
+    "rebal_weights_archive.json": "8cd1562fdc904542a15e01111b46cb4db4d3c51a83415b5287ae2f49464a20e5",
+    "run_input_fingerprint.json": "43060eae031caa6c628a4f110bf5fd974640bbb525db3c44ba0f559a31d57853",
+    "s2_risk_triggers_audit.csv": "ad422009c4b67d1fc138a6aafa731b235a4e6fdc83b4c4dfb6dd03e97ecf03ae",
+    "stress_and_sensitivity.csv": "c0463c92265bccc88020ea387f2e845487a7df4357aa10c90b160a7185981892",
+    "yearly_comparison.csv": "995ad1f8007cd34eb15ac5d90cc1183b287771ef52cf36a8481d645a00666018"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "generated_at": "2027-01-01 14:44:03",
+  "governance_assertion": "METADATA_ONLY_ZERO_2022_2025_RETURNS_IC_OR_NAV_COMPUTED",
+  "universe_mapping_2022_2025": {
+    "n_confirm_schedule_weeks": 203,
+    "n_unique_active_csi500_stocks_2022_2025": 894,
+    "cninfo_org_id_map_size": 6275,
+    "active_2022_2025_stocks_missing_from_cninfo_org_map": [],
+    "cninfo_universe_coverage_pct": 100.0,
+    "a1_score_finite_coverage_2022_2025_pct": 100.0
+  },
+  "cninfo_raw_shard_completeness": {
+    "fxts": {
+      "shards": 172,
+      "complete": 172,
+      "incomplete": 0,
+      "mismatch": 0,
+      "reported_total": 29029,
+      "unique_fetched": 29029
+    },
+    "bcgz": {
+      "shards": 172,
+      "complete": 172,
+      "incomplete": 0,
+      "mismatch": 0,
+      "reported_total": 15750,
+      "unique_fetched": 15750
+    },
+    "cqdq": {
+      "shards": 172,
+      "complete": 172,
+      "incomplete": 0,
+      "mismatch": 0,
+      "reported_total": 2625,
+      "unique_fetched": 2625
+    },
+    "tbclts": {
+      "shards": 172,
+      "complete": 172,
+      "incomplete": 0,
+      "mismatch": 0,
+      "reported_total": 3438,
+      "unique_fetched": 3438
+    }
+  },
+  "confirm_2022_2025_p2_event_metadata": {
+    "producer_stats": {
+      "producer_version": "p2_standalone_pure_pit_v1.0",
+      "dedup_mode": "severity_priority",
+      "pipeline_mode": "close_only",
+      "date_only_rule": "after_close",
+      "n_dedup_raw_notices": 12816,
+      "n_material_all_a_shares": 3587,
+      "n_material_source_category_dependent_all": 661,
+      "n_mapped_to_panel_stock_codes": 12686,
+      "n_non_other_mapped_with_t_avail": 10752,
+      "n_material_mapped_with_t_avail": 3570,
+      "n_material_source_cat_dependent_mapped": 654,
+      "material_events_sha256_16": "bb3323b42ed12360"
+    },
+    "n_2021_late_warmup_material_events": 69,
+    "n_2022_2025_non_other_mapped_events": 10379,
+    "n_2022_2025_material_mapped_events": 3501,
+    "n_2022_2025_material_unique_stocks": 538,
+    "yearly_material_counts": {
+      "2022": 950,
+      "2023": 924,
+      "2024": 977,
+      "2025": 650
+    },
+    "primary_category_counts": {
+      "DELISTING_ST_WARNING": 2594,
+      "CLARIFICATION_NEGATIVE": 329,
+      "ACCOUNTING_CORRECTION": 238,
+      "REGULATORY_INVESTIGATION": 120,
+      "REGULATORY_PENALTY_INQUIRY": 118,
+      "DEBT_DEFAULT_GUARANTEE": 55,
+      "CONTROLLER_PLEDGE_RISK": 33,
+      "MAJOR_LITIGATION_ARBITRATION": 7,
+      "IMPAIRMENT_LOSS_SHOCK": 7
+    },
+    "source_category_counts": {
+      "fxts": 1668,
+      "tbclts": 1187,
+      "cqdq": 332,
+      "bcgz": 314
+    },
+    "source_category_dependent_material_count": 631
+  }
+}
