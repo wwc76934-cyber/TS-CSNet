@@ -171,6 +171,24 @@ def t11_colab_imported_dir(*parts: str) -> Path:
     return t11_data_dir("colab_imported", *parts)
 
 
+def t12_out_dir(*parts: str) -> Path:
+    """Writable output directory under outputs/v3_research/t12/."""
+    p = PROJECT_ROOT / "outputs" / "v3_research" / "t12"
+    for part in parts:
+        p = p / part
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def t12_data_dir(*parts: str) -> Path:
+    """Writable gitignored data directory under data/text_t12/."""
+    p = PROJECT_ROOT / "data" / "text_t12"
+    for part in parts:
+        p = p / part
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
 def panel_13y_path() -> Path:
     return resolve_readonly("outputs/v2_research/b_extended/panel_extended_2009_2025.npz")
 
