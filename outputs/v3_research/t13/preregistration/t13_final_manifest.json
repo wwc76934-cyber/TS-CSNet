@@ -1,0 +1,287 @@
+{
+  "protocol_id": "TS-T13-FINAL-CONFIRM-V1.0",
+  "frozen_at": "2027-01-01 15:20:01",
+  "git_branch": "ts/v3-t13-final-validation-and-release",
+  "pre_commit_git_head": "5482af98218732f6946bcc838e631fd049c5b260",
+  "t12_preregistration_commit": "680e1a1d651c1d7604f31c7e3ce41865970409e8",
+  "t12_decision_commit": "8828af7378f4c3c329b1b693f935de92b7ccb4f7",
+  "status": "READY_FOR_CONFIRMATION_AWAITING_EXPLICIT_HUMAN_AUTHORIZATION",
+  "seal_status": {
+    "text_confirm_2022_2025_sealed": true,
+    "observed_2026_excluded_from_confirm": true,
+    "gpu_cu_budget_for_t13": 0.0
+  },
+  "strategies_frozen": {
+    "S0": {
+      "id": "S0_Frozen_V2",
+      "version": "V2.0_Final",
+      "role": "Historical version comparison",
+      "params": {
+        "ema_alpha": 0.5,
+        "orth_strength": 0.35,
+        "tilt_mode": "exp",
+        "gamma": 1.5,
+        "cap_mult": 6.0,
+        "tail_drop_pct": 0.5,
+        "ind_dev_cap": 0.015,
+        "max_stock_weight": 0.03
+      }
+    },
+    "S1": {
+      "id": "S1_B0_Prime_T09_FixedProj",
+      "version": "V3.0_Quant_Baseline",
+      "role": "Primary frozen pure-quant control",
+      "params": {
+        "ema_alpha": 0.3,
+        "hyst_buy_pct": 0.65,
+        "hyst_sell_pct": 0.35,
+        "ntr_rel": 0.2,
+        "beta_method": "ewma_shrunk",
+        "beta_halflife": 40.0,
+        "beta_bounds": [
+          0.95,
+          1.05
+        ],
+        "beta_ctrl_mode": "hard_qp",
+        "exact_ind_projection": true,
+        "ind_dev_cap": 0.015,
+        "max_stock_weight": 0.03
+      }
+    },
+    "S2": {
+      "id": "S2_P2_Title_Rules_HardExcl",
+      "version": "V3.0_Primary_Confirm_Candidate",
+      "role": "Sole formal promotion candidate (P2 deterministic risk increment on S1)",
+      "risk_producer_version": "p2_standalone_pure_pit_v1.0",
+      "risk_categories": [
+        "fxts",
+        "tbclts",
+        "cqdq",
+        "bcgz"
+      ],
+      "dedup_mode": "severity_priority",
+      "pit_rule": {
+        "pipeline_mode": "close_only",
+        "date_only_rule": "after_close"
+      },
+      "lookback_td": 20,
+      "action": "HARD_EXCLUDE"
+    }
+  },
+  "model_and_feature_version": {
+    "model_architecture": "M5_TSCSNet (GRU32 + Static32 + GatedFusion + 2HeadCSAttn + FFN, 14,977 params)",
+    "training_protocol": "3-seed (42/102/202) rolling 3y train + 24w val + strict < purge gap on PIT residual label (Ind+MV+Vol+Beta)",
+    "feature_version": "F0_Full14 (6x20d seq + 8 PIT static)",
+    "reproducibility_status": "MODEL_REPRODUCIBLE_EXACT (verified live on 2021 fold: max_abs_diff=0.0, val_res_ic=0.07007)"
+  },
+  "universe_and_benchmark": {
+    "universe": "Dynamic PIT CSI 500 constituents (500/week, zero survivorship bias)",
+    "benchmark_return": "H00905 (CSI 500 Total Return Index)",
+    "internal_weight_proxy": "raw_float_mv_cap2 (2% capped circulating MV; official daily CSI weights unavailable)"
+  },
+  "evaluation_protocol": {
+    "sample_boundary_confirm": [
+      "2022-01-01",
+      "2025-12-31"
+    ],
+    "sample_nature": "Reused Historical Evaluation for Quant (S0/S1); First-Time Unsealed Confirmation for P2 Text Increment (S2 - S1)",
+    "rebalance_calendar": "Biweekly stride=2 continuous parity from 2016-01-01 through 2025-12-31",
+    "warmup_rule_primary": "Continuous Warm-Start (2015 Beta warmup + 2016-2021 EMA/Hysteresis/Holdings/NTR/20td P2 state carried seamlessly into 2022-01-04; NAV rebased to 1.0 at 2021-12-31 close)",
+    "warmup_rule_sensitivity": "Cold-Start fresh cash initialized on 2022-01-04",
+    "execution_rule_primary": "open_prev_w_open_exec (exact continuity with frozen V2/T07-T12)",
+    "execution_rule_sensitivity": [
+      "close_prev_w_open_exec",
+      "close_preorder_100lot_open_exec",
+      "close_prev_w_close_exec"
+    ],
+    "fee_schedule_primary": {
+      "buy": 0.001,
+      "sell_pre_20230828": 0.002,
+      "sell_post_20230828": 0.0015
+    },
+    "stress_fee_scenarios": [
+      "1.5x_flat_22.5bp",
+      "2.0x_flat_30bp",
+      "flat_20bp"
+    ],
+    "annualization_days": 242,
+    "newey_west_lag": 10,
+    "bootstrap_params": {
+      "method": "moving_block_bootstrap",
+      "block_len": 10,
+      "n_boot": 1000,
+      "seed": 202607
+    }
+  },
+  "primary_hypothesis": {
+    "id": "H-T13-Primary",
+    "statement": "S2_P2_Title_Rules_HardExcl delivers independent, economically meaningful, risk-controlled net active improvement over frozen S1_B0_Prime_T09_FixedProj on 2022-2025.",
+    "decision_thresholds_all_7_required": {
+      "G1_ann_excess_diff": "> 0 bps",
+      "G2_delta_ir": "> 0",
+      "G3_nw_onesided_p": "< 0.05 (lag=10, H1: S2 - S1 > 0)",
+      "G4_rel_maxdd": "S2 >= S1 (negative drawdown; less severe / not worse)",
+      "G5_active_cvar5": "S2 >= S1 (negative 5% left tail; less severe / not worse)",
+      "G6_turnover_diff": "Turnover(S2) - Turnover(S1) <= +0.30x",
+      "G7_formal20_placebo": "(1 + n_ge) / (1 + 20) < 0.05 on matched equal-count random exclusions (seeds 7001..7020)"
+    },
+    "allowed_verdicts": [
+      "PASS",
+      "NOT_CONFIRMED",
+      "INVALIDATED"
+    ]
+  },
+  "placebo_design": {
+    "formal_20_seeds": [
+      7001,
+      7002,
+      7003,
+      7004,
+      7005,
+      7006,
+      7007,
+      7008,
+      7009,
+      7010,
+      7011,
+      7012,
+      7013,
+      7014,
+      7015,
+      7016,
+      7017,
+      7018,
+      7019,
+      7020
+    ],
+    "supplementary_200_random_seeds": [
+      8001,
+      8200,
+      200
+    ],
+    "supplementary_matched_types": [
+      "same_industry",
+      "same_cap_liq",
+      "same_a1_score",
+      "matched_held_status",
+      "turnover_matched",
+      "persistent_event_level"
+    ],
+    "supplementary_matched_seeds": [
+      9001,
+      9002,
+      9003,
+      9004,
+      9005,
+      9006,
+      9007,
+      9008,
+      9009,
+      9010,
+      9011,
+      9012,
+      9013,
+      9014,
+      9015,
+      9016,
+      9017,
+      9018,
+      9019,
+      9020
+    ]
+  },
+  "preregistered_r1_r12_acceptance_matrix": {
+    "R1_Data_Credibility": "0 survivorship/future-universe violations; PIT industry verified; >=99.5% universe/CNINFO coverage; proxies disclosed",
+    "R2_Temporal_Causality": "0 purge-gap violations; 0 feature/label/P2 lookahead; 50x future-price perturbation invariant",
+    "R3_Model_Reproducibility": "Live fold retraining Pearson >= 0.99 vs cache (MODEL_REPRODUCIBLE_EXACT)",
+    "R4_Alpha_Predictive_Power": "PASS: full & 2022-2025 A1 OOS biweekly RankIC > 3.0% & ICIR > 1.0; CONDITIONAL: > 1.5%; FAIL: <= 1.5%",
+    "R5_Portfolio_Economic_Value": "PASS: 2016-2025 net excess >= 2.5% & IR >= 0.60 AND 2022-2025 net excess >= 1.0% & IR >= 0.25; CONDITIONAL: positive in both below target; FAIL: negative in 2022-2025",
+    "R6_Cross_Period_Stability": "PASS: yearly win rate >= 70% full & >= 50% in 2022-2025, LOYO all > 0, ex-Top5 stocks > 0",
+    "R7_Risk_Control": "PASS: ex-post Beta in [0.93, 1.07], TE <= 6.0%, Rel MaxDD >= -12%, 0 hard risk exclusion target leakage",
+    "R8_Execution_Realism_Capacity": "PASS: turnover <= 5.0x, conservation < 1e-8, net positive under 1.5x cost & 100-lot pre-order & 10M RMB ADV < 2%",
+    "R9_Statistical_Credibility": "PASS: full-period HAC p < 0.05 AND P2 passes all 7 confirm gates; CONDITIONAL: full-period valid but P2 NOT_CONFIRMED",
+    "R10_Engineering_Integrity": "PASS: standalone P2, physical isolation, immutable archive, 100% unit tests passing, reproducible CLI",
+    "R11_Forward_Paper_Trading": "PASS: live retrainable model, idempotent multi-account append-only hash-chained ledger, daily/rebal reports verified",
+    "R12_Financial_Text_Research": "PASS: PIT multi-source corpus, contamination controls, honest attribution of negative LLM vs deterministic P2 results"
+  },
+  "input_fingerprints": {
+    "confirm_panel": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\confirm\\panel_confirm_2015_2025.npz",
+      "sha256": "32daef3462b0fb544c7f0163d1745a51898c6bd318e5c1a9df09194f6a52b255",
+      "size_bytes": 228765754
+    },
+    "confirm_scores_a1": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\confirm\\scores_a1_confirm_2015_2025.npz",
+      "sha256": "8745850f3c01ae8f4856d2598ec2f324d7d5eaf19c39380d5d15ccba5e9d5142",
+      "size_bytes": 1039555
+    },
+    "confirm_cninfo_raw": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\confirm\\cninfo_risk_raw_confirm_2015_2025.parquet",
+      "sha256": "14a867cba351cda31c57d37a3ac6576977140bb9c38e2f2aeb76b08f99d6b464",
+      "size_bytes": 4248427
+    },
+    "dev_panel": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\dev\\panel_dev_2009_2021.npz",
+      "sha256": "3f64192daeef279e16d54f1aa551a25b89077e0a89226d9a99e4b2334d9b7521",
+      "size_bytes": 270622592
+    },
+    "dev_scores_a1": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\dev\\scores_a1_dev_2009_2021.npz",
+      "sha256": "b8e9e9936de7aad6b1883cf70156ee5402ff251892f03be9baffade8bba89e6d",
+      "size_bytes": 856568
+    },
+    "dev_cninfo_raw": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\dev\\cninfo_risk_raw_dev_2010_2021.parquet",
+      "sha256": "9467f0cb519d8309e5eaee84d8cb6173adbf4e581a3e6ea14ea662333624e7dc",
+      "size_bytes": 3872526
+    },
+    "observed_2026_panel": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\observed_2026\\panel_observed_2026.npz",
+      "sha256": "1277b0ebdc5d5299375da4bfff83fe83389c7d08bed4a7a01295e8c2eb055a2c",
+      "size_bytes": 18006054
+    },
+    "observed_2026_scores_a1": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\t13_isolated\\observed_2026\\scores_a1_observed_2026.npz",
+      "sha256": "160a54f759155fb68331969a6d1e8bb18fd404222426b6641cd1853449294973",
+      "size_bytes": 87597
+    },
+    "p2_producer_code": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\tscs_alpha\\v3\\risk_portfolio\\p2_producer.py",
+      "sha256": "6d4c4c102a25acd269cd66cac2c4ceb89ab14f7da8f41086be4d67e04f17ed79",
+      "size_bytes": 10972
+    },
+    "confirm_runner_code": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\scripts\\v3_t13_confirm_runner.py",
+      "sha256": "37d652020daf7b54768c08bfba6686ab38b094c627e3938ee9381f4e74f0233c",
+      "size_bytes": 54728
+    },
+    "audit_engine_code": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\tscs_alpha\\v3\\audit_engine.py",
+      "sha256": "6e04fe45dc8069424bbcc3774bc442a35b89638c7e4631e8e4a6e082be794289",
+      "size_bytes": 23904
+    },
+    "turnover_opt_code": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\tscs_alpha\\v3\\portfolio\\turnover_opt.py",
+      "sha256": "1f6d33e10a1e08551192e72033ae2aedb8babf3e36ea6e277ecc0bc0fe971261",
+      "size_bytes": 29801
+    },
+    "risk_analyzer_code": {
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\tscs_alpha\\v3\\event_risk\\risk_analyzer.py",
+      "sha256": "8db837614f1b18ce1048c39f04afcd94f783c12de769e0424e2575232335d9e3",
+      "size_bytes": 13568
+    }
+  },
+  "output_schema_required_files": [
+    "run_input_fingerprint.json",
+    "primary_daily_nav.csv",
+    "full_continuous_daily_nav.csv",
+    "s2_risk_triggers_audit.csv",
+    "rebal_weights_archive.json",
+    "stress_and_sensitivity.csv",
+    "placebo_20_formal.csv",
+    "placebos_all_results.csv",
+    "yearly_comparison.csv",
+    "final_verdict.json",
+    "archive_sha256_manifest.json"
+  ]
+}
