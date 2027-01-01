@@ -1,0 +1,192 @@
+{
+  "generated_at": "2027-01-01 14:42:01",
+  "any_purge_gap_violation_2013_2025": false,
+  "residual_label_future_perturbation_invariant": true,
+  "purge_audit_table": [
+    {
+      "test_year": 2013,
+      "n_train_weeks": 124,
+      "n_val_weeks": 24,
+      "n_test_weeks": 51,
+      "max_train_label_end": "2012-06-25",
+      "min_val_signal_date": "2012-06-29",
+      "max_val_label_end": "2012-12-31",
+      "min_test_signal_date": "2013-01-04",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    },
+    {
+      "test_year": 2014,
+      "n_train_weeks": 124,
+      "n_val_weeks": 24,
+      "n_test_weeks": 53,
+      "max_train_label_end": "2013-07-01",
+      "min_val_signal_date": "2013-07-05",
+      "max_val_label_end": "2013-12-30",
+      "min_test_signal_date": "2014-01-03",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    },
+    {
+      "test_year": 2015,
+      "n_train_weeks": 126,
+      "n_val_weeks": 24,
+      "n_test_weeks": 52,
+      "max_train_label_end": "2014-07-07",
+      "min_val_signal_date": "2014-07-11",
+      "max_val_label_end": "2015-01-05",
+      "min_test_signal_date": "2015-01-09",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    },
+    {
+      "test_year": 2016,
+      "n_train_weeks": 128,
+      "n_val_weeks": 24,
+      "n_test_weeks": 50,
+      "max_train_label_end": "2015-07-06",
+      "min_val_signal_date": "2015-07-10",
+      "max_val_label_end": "2016-01-04",
+      "min_test_signal_date": "2016-01-08",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    },
+    {
+      "test_year": 2017,
+      "n_train_weeks": 127,
+      "n_val_weeks": 24,
+      "n_test_weeks": 51,
+      "max_train_label_end": "2016-06-27",
+      "min_val_signal_date": "2016-07-01",
+      "max_val_label_end": "2017-01-03",
+      "min_test_signal_date": "2017-01-06",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    },
+    {
+      "test_year": 2018,
+      "n_train_weeks": 125,
+      "n_val_weeks": 24,
+      "n_test_weeks": 51,
+      "max_train_label_end": "2017-06-26",
+      "min_val_signal_date": "2017-06-30",
+      "max_val_label_end": "2018-01-02",
+      "min_test_signal_date": "2018-01-05",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    },
+    {
+      "test_year": 2019,
+      "n_train_weeks": 124,
+      "n_val_weeks": 24,
+      "n_test_weeks": 51,
+      "max_train_label_end": "2018-06-25",
+      "min_val_signal_date": "2018-06-29",
+      "max_val_label_end": "2019-01-02",
+      "min_test_signal_date": "2019-01-04",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    },
+    {
+      "test_year": 2020,
+      "n_train_weeks": 125,
+      "n_val_weeks": 24,
+      "n_test_weeks": 52,
+      "max_train_label_end": "2019-07-01",
+      "min_val_signal_date": "2019-07-05",
+      "max_val_label_end": "2019-12-30",
+      "min_test_signal_date": "2020-01-03",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    },
+    {
+      "test_year": 2021,
+      "n_train_weeks": 126,
+      "n_val_weeks": 24,
+      "n_test_weeks": 52,
+      "max_train_label_end": "2020-07-06",
+      "min_val_signal_date": "2020-07-10",
+      "max_val_label_end": "2021-01-04",
+      "min_test_signal_date": "2021-01-08",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    },
+    {
+      "test_year": 2022,
+      "n_train_weeks": 127,
+      "n_val_weeks": 24,
+      "n_test_weeks": 50,
+      "max_train_label_end": "2021-07-05",
+      "min_val_signal_date": "2021-07-09",
+      "max_val_label_end": "2022-01-04",
+      "min_test_signal_date": "2022-01-07",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    },
+    {
+      "test_year": 2023,
+      "n_train_weeks": 126,
+      "n_val_weeks": 24,
+      "n_test_weeks": 50,
+      "max_train_label_end": "2022-06-27",
+      "min_val_signal_date": "2022-07-01",
+      "max_val_label_end": "2023-01-03",
+      "min_test_signal_date": "2023-01-06",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    },
+    {
+      "test_year": 2024,
+      "n_train_weeks": 124,
+      "n_val_weeks": 24,
+      "n_test_weeks": 51,
+      "max_train_label_end": "2023-06-26",
+      "min_val_signal_date": "2023-06-30",
+      "max_val_label_end": "2024-01-02",
+      "min_test_signal_date": "2024-01-05",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    },
+    {
+      "test_year": 2025,
+      "n_train_weeks": 123,
+      "n_val_weeks": 24,
+      "n_test_weeks": 52,
+      "max_train_label_end": "2024-07-01",
+      "min_val_signal_date": "2024-07-05",
+      "max_val_label_end": "2024-12-30",
+      "min_test_signal_date": "2025-01-03",
+      "strict_purge_train_val_ok": true,
+      "strict_purge_val_test_ok": true
+    }
+  ],
+  "live_2021_fold_reproduction": {
+    "model_name": "M5_TSCSNet",
+    "target_mode": "residual_ind_mv_vol_beta",
+    "seeds": [
+      42,
+      102,
+      202
+    ],
+    "num_params": 14977,
+    "elapsed_sec": 190.82,
+    "repro_val_res_ic": 0.07007,
+    "cached_meta_val_res_ic": 0.07007,
+    "n_2021_weeks_compared": 52,
+    "mean_cs_pearson_vs_cached": 1.0,
+    "mean_cs_spearman_vs_cached": 1.0,
+    "mean_abs_score_diff": 0.0,
+    "max_abs_score_diff": 0.0,
+    "cached_2021_mean_raw_rank_ic": 0.06498,
+    "repro_2021_mean_raw_rank_ic": 0.06498,
+    "reproducibility_classification": "MODEL_REPRODUCIBLE_EXACT"
+  },
+  "live_2025end_checkpoint": {
+    "exists": true,
+    "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\outputs\\live_tscsnet_2025end.pt",
+    "type": "dict",
+    "keys": [
+      "state_dicts"
+    ]
+  }
+}

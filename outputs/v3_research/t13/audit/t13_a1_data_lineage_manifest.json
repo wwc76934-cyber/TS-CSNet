@@ -1,0 +1,347 @@
+{
+  "generated_at": "2027-01-01 14:42:43",
+  "weekend_rows_in_calendar": 0,
+  "industry_pit_audit": {
+    "path": "D:\\QuantProjects\\tscs-alpha\\data\\v2_extended\\reference\\industry_map_pit.parquet",
+    "exists": true,
+    "rows": 12429,
+    "unique_codes": 5859,
+    "unique_industries": 31,
+    "min_start_date": "1990-01-01",
+    "max_start_date": "2026-11-20",
+    "distinct_start_dates": 2019,
+    "codes_with_multiple_industries": 910,
+    "codes_with_multiple_rows": 3774,
+    "top_start_dates": {
+      "2021-07-30": 3068,
+      "2014-02-21": 1066,
+      "2011-10-10": 388,
+      "2022-07-29": 259,
+      "2017-06-29": 193,
+      "2019-07-24": 186,
+      "2008-06-02": 184,
+      "2007-07-02": 157
+    },
+    "is_genuinely_time_varying_pit": true
+  },
+  "bars_audit_warnings": [
+    "﻿warning",
+    "sz.302132: raw/hfq row count aligned (391 vs 122)",
+    "sz.001872: raw/hfq row count aligned (1525 vs 1482)",
+    "sz.001914: raw/hfq row count aligned (1287 vs 1261)"
+  ],
+  "panel_13y_integrity": {
+    "cal_range": [
+      "2009-01-05",
+      "2025-12-31"
+    ],
+    "n_cal_days": 4130,
+    "n_unique_historical_stocks": 1681,
+    "unique_sids_dev_2013_2021": 1193,
+    "unique_sids_conf_2022_2025": 894,
+    "sids_exited_after_dev": 585,
+    "sids_entered_in_conf": 286,
+    "delisted_or_exited_before_2025_end": 1083,
+    "delisted_or_exited_in_dev": 775,
+    "dev_valid_mask_min_med_max": [
+      499,
+      500,
+      500
+    ],
+    "dev_sig_eligible_min_med_max": [
+      287,
+      482,
+      500
+    ],
+    "conf_valid_mask_min_med_max": [
+      500,
+      500,
+      500
+    ],
+    "conf_sig_eligible_min_med_max": [
+      497,
+      500,
+      500
+    ],
+    "unknown_industry_rate_dev_pct": 0.0,
+    "unknown_industry_rate_conf_pct": 0.0,
+    "float_mv_nan_rate_dev_pct": 2.2778,
+    "float_mv_nan_rate_conf_pct": 0.002,
+    "trailing_amt_nan_rate_dev_pct": 2.7206,
+    "x_seq_nan_rate_dev_pct": 0.0,
+    "x_stat_nan_rate_dev_pct": 0.0
+  },
+  "panel_2026_meta": {
+    "cal_range": [
+      "2025-01-02",
+      "2026-12-08"
+    ],
+    "cal_days": 468,
+    "signal_range": [
+      "2026-01-09",
+      "2026-12-04"
+    ],
+    "n_signals": 47,
+    "n_stocks": 553,
+    "sha256": "1277b0ebdc5d5299375da4bfff83fe83389c7d08bed4a7a01295e8c2eb055a2c"
+  },
+  "cninfo_metadata_audit": {
+    "fxts": {
+      "2010_2025": {
+        "file": "cninfo_fxts_2010_2025.parquet",
+        "sha256": "8fe5997deb72ed30ad4fd156bb325ab5b8acd01cbf43c8b7d32affbaf6bf26c8",
+        "rows": 26747,
+        "unique_document_id": 26747,
+        "duplicate_document_id": 0,
+        "unique_stocks": 1643,
+        "min_pub_date": "2010-01-05",
+        "max_pub_date": "2025-12-31",
+        "datetime_precision_pct": 11.33,
+        "yearly_counts": {
+          "2010": 468,
+          "2011": 369,
+          "2012": 470,
+          "2013": 784,
+          "2014": 1063,
+          "2015": 3467,
+          "2016": 1204,
+          "2017": 1115,
+          "2018": 1371,
+          "2019": 1952,
+          "2020": 2746,
+          "2021": 2901,
+          "2022": 2150,
+          "2023": 1724,
+          "2024": 2723,
+          "2025": 2240
+        },
+        "empty_months_2022_2025": []
+      },
+      "2026": {
+        "file": "cninfo_fxts_2026.parquet",
+        "sha256": "06e0b101f37c67b3ccde7f5b00b1caaeaaad150b7c54379f900022ec3abcdea6",
+        "rows": 2223,
+        "unique_document_id": 2223,
+        "duplicate_document_id": 0,
+        "unique_stocks": 730,
+        "min_pub_date": "2026-01-01",
+        "max_pub_date": "2026-12-24",
+        "datetime_precision_pct": 3.69,
+        "yearly_counts": {
+          "2026": 2223
+        },
+        "empty_months_2022_2025": []
+      }
+    },
+    "tbclts": {
+      "2010_2025": {
+        "file": "cninfo_tbclts_2010_2025.parquet",
+        "sha256": "ba3442bd5645f526335de9f0b909bf5e23f5e6b1e34f6dbead833031996a441f",
+        "rows": 3164,
+        "unique_document_id": 3164,
+        "duplicate_document_id": 0,
+        "unique_stocks": 444,
+        "min_pub_date": "2010-01-04",
+        "max_pub_date": "2025-12-31",
+        "datetime_precision_pct": 25.63,
+        "yearly_counts": {
+          "2010": 205,
+          "2011": 199,
+          "2012": 197,
+          "2013": 169,
+          "2014": 124,
+          "2015": 98,
+          "2016": 43,
+          "2017": 86,
+          "2018": 196,
+          "2019": 184,
+          "2020": 244,
+          "2021": 222,
+          "2022": 365,
+          "2023": 282,
+          "2024": 259,
+          "2025": 291
+        },
+        "empty_months_2022_2025": []
+      },
+      "2026": {
+        "file": "cninfo_tbclts_2026.parquet",
+        "sha256": "0f5c9a9b2e4264bb096b3eec87f18a0fec288bd6c8ba5a17377501ba81c36dfb",
+        "rows": 240,
+        "unique_document_id": 240,
+        "duplicate_document_id": 0,
+        "unique_stocks": 58,
+        "min_pub_date": "2026-01-09",
+        "max_pub_date": "2026-12-23",
+        "datetime_precision_pct": 2.92,
+        "yearly_counts": {
+          "2026": 240
+        },
+        "empty_months_2022_2025": []
+      }
+    },
+    "cqdq": {
+      "2010_2025": {
+        "file": "cninfo_cqdq_2010_2025.parquet",
+        "sha256": "9df8a17eebd49401213c7cb58aa7a93654a97fe47f60a066bc060da52d846a94",
+        "rows": 2598,
+        "unique_document_id": 2598,
+        "duplicate_document_id": 0,
+        "unique_stocks": 1072,
+        "min_pub_date": "2010-01-05",
+        "max_pub_date": "2025-12-26",
+        "datetime_precision_pct": 40.72,
+        "yearly_counts": {
+          "2010": 176,
+          "2011": 194,
+          "2012": 211,
+          "2013": 267,
+          "2014": 250,
+          "2015": 184,
+          "2016": 220,
+          "2017": 217,
+          "2018": 186,
+          "2019": 148,
+          "2020": 105,
+          "2021": 101,
+          "2022": 132,
+          "2023": 110,
+          "2024": 80,
+          "2025": 17
+        },
+        "empty_months_2022_2025": [
+          "2025-05",
+          "2025-07",
+          "2025-11"
+        ]
+      },
+      "2026": {
+        "file": "cninfo_cqdq_2026.parquet",
+        "sha256": "e60103906eabbb02858f721e04b80cc02d53f1b6dcd63afe82df8367daabfee9",
+        "rows": 24,
+        "unique_document_id": 24,
+        "duplicate_document_id": 0,
+        "unique_stocks": 21,
+        "min_pub_date": "2026-02-12",
+        "max_pub_date": "2026-12-15",
+        "datetime_precision_pct": 33.33,
+        "yearly_counts": {
+          "2026": 24
+        },
+        "empty_months_2022_2025": []
+      }
+    },
+    "bcgz": {
+      "2010_2025": {
+        "file": "cninfo_bcgz_2010_2025.parquet",
+        "sha256": "8880a0a05d63374301a4361d7dd35edcde235b6656cd6258a21546e355f017d9",
+        "rows": 15513,
+        "unique_document_id": 15513,
+        "duplicate_document_id": 0,
+        "unique_stocks": 1576,
+        "min_pub_date": "2010-01-04",
+        "max_pub_date": "2025-12-30",
+        "datetime_precision_pct": 24.3,
+        "yearly_counts": {
+          "2010": 365,
+          "2011": 445,
+          "2012": 575,
+          "2013": 906,
+          "2014": 1381,
+          "2015": 1748,
+          "2016": 1879,
+          "2017": 1642,
+          "2018": 1543,
+          "2019": 1100,
+          "2020": 879,
+          "2021": 835,
+          "2022": 815,
+          "2023": 666,
+          "2024": 461,
+          "2025": 273
+        },
+        "empty_months_2022_2025": []
+      },
+      "2026": {
+        "file": "cninfo_bcgz_2026.parquet",
+        "sha256": "18209f9b71cbed48048767cf6d9a7a510f115b281551074ab42f1a292a8d6ac3",
+        "rows": 229,
+        "unique_document_id": 229,
+        "duplicate_document_id": 0,
+        "unique_stocks": 192,
+        "min_pub_date": "2026-01-01",
+        "max_pub_date": "2026-12-24",
+        "datetime_precision_pct": 5.24,
+        "yearly_counts": {
+          "2026": 229
+        },
+        "empty_months_2022_2025": []
+      }
+    }
+  },
+  "lineage_manifest": [
+    {
+      "asset_id": "D1_Market_Panel_13Y",
+      "data_source": "BaoStock + CSI500 PIT Members + Shenwan L1 Industry Map",
+      "dataset_version": "v2_panel_20261209_r1 (B-Extended-13y)",
+      "path": "D:\\QuantProjects\\tscs-alpha\\outputs\\v2_research\\b_extended\\panel_extended_2009_2025.npz",
+      "coverage": "2009-01-05..2025-12-31 (4130 trading days, 1681 unique historical constituents)",
+      "available_at": "signal_date close (15:00) for features; exec_date open (09:30) for execution",
+      "snapshot": "2026-12-10 10:23:20",
+      "transformations": "Weekend strip, open-only tradability, accurate STAR/ChiNext/ST limits, bounded 20d valuation ffill, CS winsorized z-score",
+      "consumer": "TS-CSNet A1 Trainer, S0/S1/S2 Backtest Engines",
+      "fingerprint_sha256": "511ed42f2a606aba76ccb2a5e23764bc08ddb85b88059dbfdf7e61387f103127",
+      "known_limitations": [
+        "Valuation-implied ROE = PB_MRQ / PE_TTM (not direct financial-statement ROE)",
+        "CSI 500 benchmark base weight uses raw_float_mv_cap2 proxy (official daily CSI weights unavailable)",
+        "Industry map PIT check: 910 codes with >1 industry across 2019 distinct start_dates"
+      ]
+    },
+    {
+      "asset_id": "D2_A1_OOS_Scores_13Y",
+      "data_source": "TS-CSNet M5 3-Seed Rolling Walk-Forward (Residual Label Ind+MV+Vol+Beta)",
+      "dataset_version": "t04b_v2_upgrade (num_params=14977, seeds=42/102/202)",
+      "path": "D:\\QuantProjects\\tscs-alpha\\outputs\\v2_research\\t04b_v2_upgrade\\res_label_oos_scores_13y.npz",
+      "coverage": "2013-01-04..2025-12-26 (666 weekly cross-sections)",
+      "available_at": "signal_date close (15:00)",
+      "snapshot": "2026-12-10 (res_label_train_meta.json)",
+      "transformations": "3-seed ensemble mean + cross-sectional z-score per signal_date",
+      "consumer": "S0_Frozen_V2, S1_B0_Prime_T09_FixedProj, S2_P2_Title_Rules_HardExcl",
+      "fingerprint_sha256": "c2e1775f339265a02ec657632fda3eb560d6fb72d732dd23baa17b4c7342c3e9",
+      "known_limitations": [
+        "Historical per-year .pt checkpoints were not persisted on disk (only 2025end live .pt and OOS score cache); reproducibility verified directly via TS-T13-A2 live fold retraining"
+      ]
+    },
+    {
+      "asset_id": "D3_Market_Panel_2026_Observed",
+      "data_source": "BaoStock + CSI500 2026 Members",
+      "dataset_version": "holdout_2026",
+      "path": "D:\\QuantProjects\\tscs-alpha\\outputs\\v2_research\\holdout_2026\\panel_holdout_2026.npz",
+      "coverage": "2025-01-02..2026-12-08 (47 signals 2026-01-09..2026-12-04)",
+      "available_at": "signal_date close",
+      "snapshot": "2026-12-08",
+      "transformations": "Same V2PanelData schema",
+      "consumer": "TS-T13-F supplementary previously-observed 2026 review ONLY (excluded from confirmation)",
+      "fingerprint_sha256": "1277b0ebdc5d5299375da4bfff83fe83389c7d08bed4a7a01295e8c2eb055a2c",
+      "known_limitations": [
+        "Incomplete 2026 year: ends 2026-12-08; previously observed during V2/T06 audits"
+      ]
+    },
+    {
+      "asset_id": "D4_CNINFO_Risk_Notices_2010_2026",
+      "data_source": "CNINFO Official Disclosure API (fxts, tbclts, cqdq, bcgz)",
+      "dataset_version": "TS-T07 CninfoV2 Sharded Resumable Index",
+      "path": "C:\\Users\\18137\\.gemini\\antigravity\\worktrees\\tscs-alpha\\ts_t07_baseline_and\\data\\text_t07\\normalized",
+      "coverage": "2010-01-04..2025-12-31 (48,022 raw rows across 4 categories) + 2026 partial (2,716 rows)",
+      "available_at": "Strict 3-clock PIT (`first_tradable_date(..., pipeline_mode='close_only', date_only_rule='after_close')`)",
+      "snapshot": "TS-T07 normalized parquets",
+      "transformations": "Deterministic dedup by document_id + frozen 10-category regex/source_category risk classifier",
+      "consumer": "TS-T13-B Standalone P2 Producer (`S2_P2_Title_Rules_HardExcl`)",
+      "fingerprint_sha256": "c7c1b6d80f61f2d356c505ecb7e26e414b83600f7d6f0a284c08ac0137a9bbc2",
+      "known_limitations": [
+        "Includes date-only timestamps on older records (conservatively mapped via date_only_rule='after_close')",
+        "Category `bcgz` includes routine typo corrections filtered out by `OTHER_NON_MATERIAL` rule"
+      ]
+    }
+  ]
+}

@@ -189,6 +189,24 @@ def t12_data_dir(*parts: str) -> Path:
     return p
 
 
+def t13_out_dir(*parts: str) -> Path:
+    """Writable output directory under outputs/v3_research/t13/."""
+    p = PROJECT_ROOT / "outputs" / "v3_research" / "t13"
+    for part in parts:
+        p = p / part
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def t13_data_dir(*parts: str) -> Path:
+    """Writable gitignored data directory under data/t13_isolated/."""
+    p = PROJECT_ROOT / "data" / "t13_isolated"
+    for part in parts:
+        p = p / part
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
 def panel_13y_path() -> Path:
     return resolve_readonly("outputs/v2_research/b_extended/panel_extended_2009_2025.npz")
 
